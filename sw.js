@@ -20,9 +20,9 @@ CacheStorage.prototype.match=function(){return sm.apply(this,arguments).then(cle
 })();
 
 /* ── ClockNest service worker ── */
-var VERSION='1.0.0';
+var VERSION='1.1.0';
 var CACHE='clocknest-'+VERSION;
-var FILES=["./", "manifest.json", "privacy_policy.html", "bg-day.webp", "bg-night.webp", "icon-192.png", "icon-512.png", "logo.webp", "scene-breakfast.webp", "scene-dinner.webp", "scene-lunch.webp", "scene-play.webp", "scene-school.webp", "scene-sleep.webp", "scene-teeth.webp", "scene-wake.webp", "tiki-happy.webp", "tiki-hold.webp", "tiki-medal.webp", "tiki-point.webp", "tiki-sleep.webp", "tiki-think.webp", "tiki-wave.webp"];
+var FILES=["./", "manifest.json", "privacy_policy.html", "bg-day.webp", "bg-night.webp", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "logo.webp", "scene-breakfast.webp", "scene-dinner.webp", "scene-lunch.webp", "scene-play.webp", "scene-school.webp", "scene-sleep.webp", "scene-teeth.webp", "scene-wake.webp", "shot-1.webp", "shot-2.webp", "shot-3.webp", "tiki-happy.webp", "tiki-hold.webp", "tiki-medal.webp", "tiki-point.webp", "tiki-sleep.webp", "tiki-think.webp", "tiki-wave.webp"];
 
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){

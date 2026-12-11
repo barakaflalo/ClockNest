@@ -250,10 +250,54 @@ body.day .toast{background:#fff;color:#111}
 .holdbox.noimg img{display:none}.holdbox.noimg .holdclock{position:static;transform:none;width:100%}
 .holdclock .ck-rim{fill:transparent}
 
+.ck-num.rom{font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:700}
+.clock-mini .ck-num.rom{font-size:15px}
+.ck-bar{stroke:var(--faceInk);stroke-width:6}
+
+.pchip{margin-top:.35rem;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:.2rem .7rem;font-size:.88rem;font-weight:700}
+.daily{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;background:var(--card);border:1px dashed var(--accent);border-radius:1.1rem;padding:.7rem .9rem;margin:-.3rem 0 1rem}
+.daily>span{font-size:1.8rem}.daily div{flex:1}.daily b{display:block}.daily small{color:var(--muted)}
+.daily em{font-style:normal;font-weight:800;color:var(--onacc);background:var(--accent);border-radius:999px;padding:.3rem .9rem}
+.daily.done{border-style:solid;border-color:var(--line);opacity:.85}
+.tbanner{border-color:var(--minC);background:color-mix(in srgb,var(--minC) 16%,var(--card))}
+
+.prow{display:flex;align-items:center;gap:.5rem;margin:.45rem 0}
+.pbtn{flex:1;display:flex;align-items:center;gap:.7rem;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.55rem .8rem}
+.prow.on .pbtn{border-color:var(--accent)}
+.pbtn b{display:block}.pbtn small{color:var(--muted)}
+.pav{font-size:1.9rem;line-height:1}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.av{font-size:1.7rem;background:var(--card);border:2px solid var(--line);border-radius:.9rem;padding:.3rem 0}
+.av.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--card))}
+.tm-sec{fill:color-mix(in srgb,var(--secC) 80%,transparent)}
+.tm-left{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:2.6rem;font-weight:800;direction:ltr;margin-top:.4rem}
+.dslots{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.6rem 0}
+.dslot{position:relative;aspect-ratio:1/1.15;background:var(--card2);border:2px dashed var(--line);border-radius:.9rem;padding:.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.dslot img{width:100%;flex:1;min-height:0;object-fit:contain}
+.dslot .dn{position:absolute;top:.15rem;inset-inline-start:.35rem;font-weight:800;color:var(--accent);font-size:.85rem}
+.dslot.ok{border:2px solid var(--good)}.dslot.no{border:2px solid var(--bad)}
+.dslot .mini{width:2.4rem;position:absolute;bottom:1.1rem;inset-inline-end:.15rem}
+.dslot small{font-size:.75rem;font-weight:800}
+.dpool{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.6rem 0 1rem}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:.25rem;display:flex;flex-direction:column;align-items:center}
+.dcard img{width:100%;aspect-ratio:1;object-fit:contain}
+.dcard small{font-size:.72rem;color:var(--muted);line-height:1.2}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
+.mcard{aspect-ratio:3/4;background:linear-gradient(135deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:.9rem;display:grid;place-items:center;padding:.25rem;transition:transform .2s}
+.mcard img{width:60%;opacity:.85;border-radius:.6rem}
+.mcard.up{background:var(--face);border-color:var(--accent);color:#1d2433}
+.mcard .mini{width:100%}
+.mcard b.t{font-size:1.3rem;font-family:"DejaVu Sans Mono",Consolas,monospace;direction:ltr}
+.mcard .mw{font-size:.78rem;font-weight:700;line-height:1.25}
+.mcard.done{opacity:.55;border-color:var(--good)}
+.set-row{flex-wrap:wrap}
+.grid>.big:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:44rem){.grid>.big:last-child:nth-child(odd){grid-column:auto}}
+
 </style>
 </head>
 <body>
-<section class="sc" id="sc-home"></section><section class="sc" id="sc-units"></section><section class="sc" id="sc-unit"></section><section class="sc" id="sc-lesson"></section><section class="sc" id="sc-quiz"></section><section class="sc" id="sc-result"></section><section class="sc" id="sc-play"></section><section class="sc" id="sc-exam"></section><section class="sc" id="sc-progress"></section><section class="sc" id="sc-settings"></section><section class="sc" id="sc-about"></section>
+<section class="sc" id="sc-home"></section><section class="sc" id="sc-units"></section><section class="sc" id="sc-unit"></section><section class="sc" id="sc-lesson"></section><section class="sc" id="sc-quiz"></section><section class="sc" id="sc-result"></section><section class="sc" id="sc-play"></section><section class="sc" id="sc-exam"></section><section class="sc" id="sc-progress"></section><section class="sc" id="sc-settings"></section><section class="sc" id="sc-about"></section><section class="sc" id="sc-timer"></section><section class="sc" id="sc-games"></section><section class="sc" id="sc-memory"></section><section class="sc" id="sc-dayorder"></section><section class="sc" id="sc-realclock"></section><section class="sc" id="sc-parents"></section><section class="sc" id="sc-sheets"></section>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <noscript>ClockNest needs JavaScript.</noscript>
 <script>
@@ -460,6 +504,118 @@ shareText:'ClockNest: تعلّم قراءة الساعة مجانًا مع ال�
 g1:'مرحبًا! أنا تيكي 🦉. سأعلّمك قراءة الساعة خطوة بخطوة.',g2:'في "مسار التعلّم" 9 خطوات: درس قصير وتدريب واختبار.',g3:'يمكنك سحب العقارب بإصبعك. جرّب ذلك في "الساعة الحرّة"!',g4:'اضغط 🔊 لتسمع كيف نقول الوقت.',g5:'في الاختبارات تجمع نجومًا وأوسمة، وإن أخطأت أشرح لك السبب.',g6:'في الإعدادات يمكنك تغيير اللغة والألوان وحجم النص. بالتوفيق!',skip:'تخطٍّ',letsGo:'هيا نبدأ!'
 };
 
+/* ClockNest 1.1 · strings for the new features */
+Object.assign(LANG.he,{
+smart:'תרגול חכם',smartSub:'מתרגלים בדיוק מה שקשה',smartDone:'סיימתם תרגול חכם!',smartNoData:'עוד אין מספיק נתונים, אז נתחיל בתרגול כללי. אחרי כמה מבחנים התרגול יתמקד במה שקשה לכם.',
+daily:'אתגר יומי',dailySub:'5 שאלות חדשות כל יום',dailyDone:'האתגר היומי הושלם!',dailyDoneToday:'האתגר של היום הושלם ({n}/5)',dailyTomorrow:'אתגר חדש מחכה מחר',dStreakN:'{n} ימים ברצף',go:'יאללה',
+games:'משחקים',gamesSub:'היום של טיקי, זיכרון ועוד',timer:'טיימר לילדים',timerSub:'רואים את הזמן נגמר',parents:'להורים ולמורים',parentsSub:'דפי עבודה ודוח',
+learners:'לומדים',learnersSub:'{n} לומדים במכשיר הזה',learnersHelp:'לכל לומד יש כוכבים, תגים והתקדמות משלו.',current:'פעיל עכשיו',edit:'עריכה',addLearner:'לומד חדש',editLearner:'עריכת לומד',deleteLearner:'מחיקת הלומד',deleteLearnerQ:'למחוק את {n} וכל ההתקדמות שלו?',deleted:'נמחק',save:'שמירה',saved:'נשמר',manage:'ניהול',hello:'שלום',
+st_classic:'רגיל',st_roman:'רומי',st_quarters:'12·3·6·9',st_none:'בלי מספרים',st_station:'תחנה',
+q_roman:'איזה מספר זה?',ex_roman:'{r} = {n}.',
+weakTitle:'כדאי לחזק',weakN:'{e} טעויות מתוך {n}',weakNone:'עוד אין מספיק תשובות כדי לדעת. אחרי כמה מבחנים כאן יופיע מה כדאי לחזק.',strongAt:'חזק ב',
+sk_hour:'שעות עגולות',sk_half:'"וחצי"',sk_qpast:'"ורבע"',sk_qto:'"רבע ל..."',sk_m5past:'דקות אחרי השעה (5, 10, 20...)',sk_m5to:'דקות "ל..." (עשרים ל, עשר ל...)',sk_m1:'קריאה לפי כל דקה',sk_set:'הזזת מחוגים',sk_type:'כתיבה בשעון דיגיטלי',sk_listen:'הבנת השעה מהשמיעה',sk_h24:'שעון 24 שעות',sk_period:'בוקר, צהריים וערב',sk_elapsed:'"בעוד..."',sk_duration:'כמה זמן עבר',sk_roman:'ספרות רומיות',sk_styles:'שעונים מיוחדים',sk_digital:'דיגיטלי ↔ מחוגים',sk_concepts:'הכרות עם השעון',
+report:'דוח התקדמות',reportSub:'סיכום קצר לשליחה להורה או למורה',reportSend:'שליחת דוח (וואטסאפ)',reportPdf:'דוח להדפסה / PDF',reportPdfSub:'כל השלבים, הכוכבים והחוזקות',reportTitle:'דוח התקדמות ClockNest',passedN:'{n}/{t} שלבים',stPassed:'שלבים שעברו',bestShort:'שיא',
+timerIntro:'בוחרים כמה זמן, והאזור האדום מתכווץ עד שהזמן נגמר. אפשר גם לגרור על השעון.',minShort:'דק׳',timerStart:'התחלה',timerPause:'השהיה',timerResume:'המשך',timerStop:'עצירה',timerStopQ:'לעצור את הטיימר?',timerLeft:'נשארו {t}',timerEnds:'ייגמר ב',timerPaused:'מושהה',timerEnd:'הזמן נגמר!',timerEndSay:'הזמן נגמר!',timerEndSayL:'הזמן נגמר! {l}',timerStartSay:'הטיימר התחיל. {n} דקות.',timerNote:'הטיימר עובד כשהאפליקציה פתוחה, והמסך נשאר דולק בזמן שהוא רץ.',
+act_sleep:'עד השינה',act_play:'זמן משחק',act_homework:'שיעורי בית',act_shower:'מקלחת',act_meal:'ארוחה',act_screen:'זמן מסך',act_other:'אחר',
+dayOrder:'היום של טיקי',dayOrderSub:'מסדרים את היום לפי הסדר',dayIntro:'עזרו לי לסדר את היום שלי! הקישו על התמונות לפי הסדר, מהבוקר עד הלילה. נגיעה בתמונה שכבר הונחה מחזירה אותה.',dayWon:'כל הכבוד! זה בדיוק היום שלי. ליד כל תמונה מופיעה השעה שבה זה קורה.',dayPartial:'{n} מתוך {t} במקום הנכון. הירוקות נכונות, נסו להזיז את האדומות.',bestTries:'שיא: {n} ניסיונות',
+dl_wake:'קם',dl_breakfast:'בוקר',dl_school:'בית ספר',dl_lunch:'צהריים',dl_play:'משחק',dl_dinner:'ערב',dl_teeth:'שיניים',dl_sleep:'שינה',
+memory:'זיכרון שעונים',memorySub:'מוצאים זוגות: שעון ושעה',memoryIntro:'הופכים שני קלפים. אם השעון והשעה מתאימים, הם נשארים פתוחים. בחרו רמה:',mem_easy:'קל',mem_easySub:'שעות עגולות וחצאים · 6 זוגות',mem_mid:'בינוני',mem_midSub:'רבעים וחמישיות · 8 זוגות',mem_hard:'קשה',mem_hardSub:'כל דקה, השעה במילים · 8 זוגות',
+movesN:'{n} מהלכים',pairsN:'{n}/{t} זוגות',memWon:'מצאתם את כל הזוגות!',memStats:'{m} מהלכים · {s} שניות',bestMoves:'שיא: {n} מהלכים',levels:'רמות',
+realClock:'השעון שבבית',realClockSub:'מעתיקים שעון אמיתי',realIntro:'חפשו שעון אמיתי: על הקיר, בתנור, בטלפון או בשעון יד. הזיזו את המחוגים כאן כך שיראו בדיוק את השעה שאתם רואים שם.',realOk:'מדויק! קראתם נכון את השעון שבבית',realNo:'כמעט! הזזתי את המחוגים לשעה הנכונה',realNow:'עכשיו השעה',realDiff:'הפרש של {n} דקות',realOkN:'{n} הצלחות',
+sheets:'דפי עבודה להדפסה',sheetsSub:'שעונים לתרגול על נייר, עם דף תשובות',sheetsIntro:'יוצרים דף עבודה חדש בכל פעם. אפשר להדפיס או לשמור כ-PDF.',wsLevel:'שלב',wsKind:'סוג',ws_read:'כתבו את השעה',ws_draw:'ציירו מחוגים',ws_mix:'מעורב',wsCount:'מספר שעונים',wsAns:'להוסיף דף תשובות',printSheet:'הדפסה / שמירה כ-PDF',wsNote:'בחלון ההדפסה בוחרים מדפסת, או "שמירה כ-PDF".',
+wsName:'שם',wsDate:'תאריך',answers:'תשובות',wsInsRead:'כתבו מתחת לכל שעון מה השעה.',wsInsDraw:'ציירו בכל שעון את המחוגים: קצר לשעות, ארוך לדקות.',wsInsMix:'כתבו מה השעה, או ציירו את המחוגים לפי השעה שכתובה.',
+tipsTitle:'טיפים להורים ולמורים',tips:'10 דקות ביום עדיפות על שעה פעם בשבוע. האתגר היומי בנוי בדיוק לזה.|שאלו "מה השעה?" במהלך היום, מול שעון אמיתי בבית.|חגגו הצלחות קטנות. כוכב אחד בשלב זה כבר התקדמות.|ילדים שמתבלבלים בין המחוגים יכולים לחזור לשלב 1. זה בסדר גמור.|הטיימר עוזר לילדים "לראות" כמה זה 10 דקות.',
+b_daily7:'שבוע אתגרים',bd_daily7:'7 אתגרים יומיים ברצף',b_memory:'זיכרון של פיל',bd_memory:'ניצחתם במשחק הזיכרון',b_dayorder:'מסדר יום',bd_dayorder:'סידרתם את היום של טיקי בניסיון הראשון',b_realclock:'קורא שעונים',bd_realclock:'3 פעמים העתקתם נכון שעון אמיתי'
+});
+Object.assign(LANG.en,{
+smart:'Smart practice',smartSub:'Practice exactly what’s hard',smartDone:'Smart practice done!',smartNoData:'Not enough data yet, so we’ll start with general practice. After a few quizzes it will focus on what’s hard for you.',
+daily:'Daily challenge',dailySub:'5 new questions every day',dailyDone:'Daily challenge complete!',dailyDoneToday:'Today’s challenge done ({n}/5)',dailyTomorrow:'A new challenge awaits tomorrow',dStreakN:'{n}-day streak',go:'Go',
+games:'Games',gamesSub:'Tiki’s day, memory and more',timer:'Kids’ timer',timerSub:'See time running out',parents:'Parents & teachers',parentsSub:'Worksheets and report',
+learners:'Learners',learnersSub:'{n} learners on this device',learnersHelp:'Each learner has their own stars, badges and progress.',current:'active now',edit:'Edit',addLearner:'New learner',editLearner:'Edit learner',deleteLearner:'Delete learner',deleteLearnerQ:'Delete {n} and all their progress?',deleted:'Deleted',save:'Save',saved:'Saved',manage:'Manage',hello:'Hi',
+st_classic:'Classic',st_roman:'Roman',st_quarters:'12·3·6·9',st_none:'No numbers',st_station:'Station',
+q_roman:'Which number is this?',ex_roman:'{r} = {n}.',
+weakTitle:'Worth practicing',weakN:'{e} mistakes of {n}',weakNone:'Not enough answers yet. After a few quizzes you’ll see what to practice here.',strongAt:'Strong at',
+sk_hour:'O’clock',sk_half:'Half past',sk_qpast:'Quarter past',sk_qto:'Quarter to',sk_m5past:'Minutes past (5, 10, 20…)',sk_m5to:'Minutes to (twenty to, ten to…)',sk_m1:'Reading every minute',sk_set:'Setting the hands',sk_type:'Writing digital time',sk_listen:'Understanding spoken time',sk_h24:'24-hour time',sk_period:'Morning, afternoon, evening',sk_elapsed:'"In … minutes"',sk_duration:'How long it took',sk_roman:'Roman numerals',sk_styles:'Special clocks',sk_digital:'Digital ↔ analog',sk_concepts:'Clock basics',
+report:'Progress report',reportSub:'A short summary to send to a parent or teacher',reportSend:'Send report (WhatsApp)',reportPdf:'Printable report / PDF',reportPdfSub:'All steps, stars and strengths',reportTitle:'ClockNest progress report',passedN:'{n}/{t} steps',stPassed:'Steps passed',bestShort:'Best',
+timerIntro:'Pick a duration and the red area shrinks until time is up. You can also drag on the dial.',minShort:'min',timerStart:'Start',timerPause:'Pause',timerResume:'Resume',timerStop:'Stop',timerStopQ:'Stop the timer?',timerLeft:'{t} left',timerEnds:'Ends at',timerPaused:'Paused',timerEnd:'Time’s up!',timerEndSay:'Time is up!',timerEndSayL:'Time is up! {l}',timerStartSay:'Timer started. {n} minutes.',timerNote:'The timer works while the app is open, and keeps the screen on while running.',
+act_sleep:'Until bedtime',act_play:'Play time',act_homework:'Homework',act_shower:'Shower',act_meal:'Meal',act_screen:'Screen time',act_other:'Other',
+dayOrder:'Tiki’s day',dayOrderSub:'Put the day in order',dayIntro:'Help me put my day in order! Tap the pictures from morning to night. Tap a placed picture to take it back.',dayWon:'Well done! That’s exactly my day. Each picture now shows the time it happens.',dayPartial:'{n} of {t} in the right place. Green ones are right; try moving the red ones.',bestTries:'Best: {n} tries',
+dl_wake:'Wake up',dl_breakfast:'Breakfast',dl_school:'School',dl_lunch:'Lunch',dl_play:'Play',dl_dinner:'Dinner',dl_teeth:'Teeth',dl_sleep:'Sleep',
+memory:'Clock memory',memorySub:'Find pairs: clock and time',memoryIntro:'Flip two cards. If the clock and the time match, they stay open. Pick a level:',mem_easy:'Easy',mem_easySub:'O’clock and half past · 6 pairs',mem_mid:'Medium',mem_midSub:'Quarters and fives · 8 pairs',mem_hard:'Hard',mem_hardSub:'Every minute, time in words · 8 pairs',
+movesN:'{n} moves',pairsN:'{n}/{t} pairs',memWon:'You found all the pairs!',memStats:'{m} moves · {s} seconds',bestMoves:'Best: {n} moves',levels:'Levels',
+realClock:'The clock at home',realClockSub:'Copy a real clock',realIntro:'Find a real clock: on the wall, the oven, a phone or a watch. Move the hands here to show exactly the time you see there.',realOk:'Spot on! You read the clock at home correctly',realNo:'Almost! I moved the hands to the right time',realNow:'The time now is',realDiff:'{n} minutes off',realOkN:'{n} successes',
+sheets:'Printable worksheets',sheetsSub:'Clocks to practice on paper, with an answer page',sheetsIntro:'A new worksheet every time. Print it or save it as PDF.',wsLevel:'Step',wsKind:'Type',ws_read:'Write the time',ws_draw:'Draw the hands',ws_mix:'Mixed',wsCount:'Number of clocks',wsAns:'Add an answer page',printSheet:'Print / save as PDF',wsNote:'In the print window choose a printer or "Save as PDF".',
+wsName:'Name',wsDate:'Date',answers:'Answers',wsInsRead:'Write the time under each clock.',wsInsDraw:'Draw the hands on each clock: short for hours, long for minutes.',wsInsMix:'Write the time, or draw the hands for the time shown.',
+tipsTitle:'Tips for parents and teachers',tips:'10 minutes a day beats an hour once a week — the daily challenge is built for that.|Ask "what time is it?" during the day, in front of a real clock.|Celebrate small wins — one star is progress.|Children who mix up the hands can go back to step 1. That’s fine.|The timer helps children "see" how long 10 minutes is.',
+b_daily7:'Challenge week',bd_daily7:'7 daily challenges in a row',b_memory:'Elephant memory',bd_memory:'Won the memory game',b_dayorder:'Day planner',bd_dayorder:'Ordered Tiki’s day on the first try',b_realclock:'Clock reader',bd_realclock:'Copied a real clock correctly 3 times'
+});
+Object.assign(LANG.ru,{
+smart:'Умная тренировка',smartSub:'Тренируем именно трудное',smartDone:'Умная тренировка завершена!',smartNoData:'Пока мало данных — начнём с общей тренировки. После нескольких тестов она сосредоточится на трудном.',
+daily:'Задание дня',dailySub:'5 новых вопросов каждый день',dailyDone:'Задание дня выполнено!',dailyDoneToday:'Задание дня выполнено ({n}/5)',dailyTomorrow:'Новое задание завтра',dStreakN:'{n} дн. подряд',go:'Вперёд',
+games:'Игры',gamesSub:'День Тики, память и другое',timer:'Детский таймер',timerSub:'Видно, как кончается время',parents:'Родителям и учителям',parentsSub:'Рабочие листы и отчёт',
+learners:'Ученики',learnersSub:'{n} учеников на устройстве',learnersHelp:'У каждого ученика свои звёзды, значки и прогресс.',current:'сейчас',edit:'Изменить',addLearner:'Новый ученик',editLearner:'Изменить ученика',deleteLearner:'Удалить ученика',deleteLearnerQ:'Удалить {n} и весь прогресс?',deleted:'Удалено',save:'Сохранить',saved:'Сохранено',manage:'Управление',hello:'Привет',
+st_classic:'Обычные',st_roman:'Римские',st_quarters:'12·3·6·9',st_none:'Без цифр',st_station:'Вокзал',
+q_roman:'Какое это число?',ex_roman:'{r} = {n}.',
+weakTitle:'Стоит подтянуть',weakN:'{e} ошибок из {n}',weakNone:'Пока мало ответов. После нескольких тестов здесь появится, что подтянуть.',strongAt:'Сильные стороны',
+sk_hour:'Ровно',sk_half:'Половина',sk_qpast:'Четверть',sk_qto:'Без четверти',sk_m5past:'Минуты после часа (5, 10, 20…)',sk_m5to:'«Без …» (без двадцати, без десяти…)',sk_m1:'Каждая минута',sk_set:'Установка стрелок',sk_type:'Запись цифрами',sk_listen:'Время на слух',sk_h24:'24-часовой формат',sk_period:'Утро, день, вечер',sk_elapsed:'«Через …»',sk_duration:'Сколько прошло',sk_roman:'Римские цифры',sk_styles:'Необычные часы',sk_digital:'Цифры ↔ стрелки',sk_concepts:'Основы часов',
+report:'Отчёт о прогрессе',reportSub:'Короткая сводка для родителя или учителя',reportSend:'Отправить (WhatsApp)',reportPdf:'Отчёт для печати / PDF',reportPdfSub:'Все шаги, звёзды и сильные стороны',reportTitle:'Отчёт ClockNest',passedN:'{n}/{t} шагов',stPassed:'Пройдено шагов',bestShort:'Рекорд',
+timerIntro:'Выберите время — красная часть уменьшается, пока время не выйдет. Можно тянуть по циферблату.',minShort:'мин',timerStart:'Старт',timerPause:'Пауза',timerResume:'Продолжить',timerStop:'Стоп',timerStopQ:'Остановить таймер?',timerLeft:'Осталось {t}',timerEnds:'Закончится в',timerPaused:'Пауза',timerEnd:'Время вышло!',timerEndSay:'Время вышло!',timerEndSayL:'Время вышло! {l}',timerStartSay:'Таймер запущен. {n} минут.',timerNote:'Таймер работает, пока приложение открыто; экран не гаснет.',
+act_sleep:'До сна',act_play:'Игра',act_homework:'Уроки',act_shower:'Душ',act_meal:'Еда',act_screen:'Экран',act_other:'Другое',
+dayOrder:'День Тики',dayOrderSub:'Расставьте день по порядку',dayIntro:'Помогите расставить мой день! Нажимайте на картинки с утра до ночи. Нажатие на поставленную картинку возвращает её.',dayWon:'Молодцы! Это мой день. Теперь у каждой картинки видно время.',dayPartial:'{n} из {t} на месте. Зелёные верны, переставьте красные.',bestTries:'Рекорд: {n} попыток',
+dl_wake:'Подъём',dl_breakfast:'Завтрак',dl_school:'Школа',dl_lunch:'Обед',dl_play:'Игра',dl_dinner:'Ужин',dl_teeth:'Зубы',dl_sleep:'Сон',
+memory:'Память на часы',memorySub:'Пары: часы и время',memoryIntro:'Переверните две карты. Если часы и время совпадают — они остаются открытыми. Выберите уровень:',mem_easy:'Легко',mem_easySub:'Ровно и половина · 6 пар',mem_mid:'Средне',mem_midSub:'Четверти и пятёрки · 8 пар',mem_hard:'Сложно',mem_hardSub:'Каждая минута, словами · 8 пар',
+movesN:'{n} ходов',pairsN:'{n}/{t} пар',memWon:'Все пары найдены!',memStats:'{m} ходов · {s} секунд',bestMoves:'Рекорд: {n} ходов',levels:'Уровни',
+realClock:'Часы дома',realClockSub:'Повторите настоящие часы',realIntro:'Найдите настоящие часы: на стене, на плите, в телефоне. Поставьте здесь стрелки точно на то время, которое видите.',realOk:'Точно! Вы правильно прочитали часы',realNo:'Почти! Я поставил стрелки на верное время',realNow:'Сейчас',realDiff:'разница {n} мин',realOkN:'{n} успехов',
+sheets:'Рабочие листы',sheetsSub:'Часы для тренировки на бумаге, с ответами',sheetsIntro:'Каждый раз новый лист. Печать или сохранение в PDF.',wsLevel:'Шаг',wsKind:'Тип',ws_read:'Напишите время',ws_draw:'Нарисуйте стрелки',ws_mix:'Смешанно',wsCount:'Сколько часов',wsAns:'Добавить ответы',printSheet:'Печать / PDF',wsNote:'В окне печати выберите принтер или «Сохранить как PDF».',
+wsName:'Имя',wsDate:'Дата',answers:'Ответы',wsInsRead:'Напишите под каждыми часами время.',wsInsDraw:'Нарисуйте стрелки: короткую — часы, длинную — минуты.',wsInsMix:'Напишите время или нарисуйте стрелки.',
+tipsTitle:'Советы родителям и учителям',tips:'10 минут в день лучше часа раз в неделю — для этого есть задание дня.|Спрашивайте «который час?» у настоящих часов.|Радуйтесь маленьким успехам — одна звезда уже прогресс.|Если путаются стрелки, можно вернуться к шагу 1.|Таймер помогает «увидеть», сколько длятся 10 минут.',
+b_daily7:'Неделя заданий',bd_daily7:'7 заданий дня подряд',b_memory:'Слоновья память',bd_memory:'Победа в игре на память',b_dayorder:'Распорядок',bd_dayorder:'День Тики с первой попытки',b_realclock:'Чтец часов',bd_realclock:'3 раза верно повторили настоящие часы'
+});
+Object.assign(LANG.es,{
+smart:'Práctica inteligente',smartSub:'Practica justo lo difícil',smartDone:'¡Práctica inteligente terminada!',smartNoData:'Aún no hay datos suficientes: empezamos con práctica general. Tras unos exámenes se centrará en lo difícil.',
+daily:'Reto diario',dailySub:'5 preguntas nuevas cada día',dailyDone:'¡Reto diario completado!',dailyDoneToday:'Reto de hoy hecho ({n}/5)',dailyTomorrow:'Mañana hay un reto nuevo',dStreakN:'{n} días seguidos',go:'Vamos',
+games:'Juegos',gamesSub:'El día de Tiki, memoria y más',timer:'Temporizador infantil',timerSub:'Ver cómo se acaba el tiempo',parents:'Padres y docentes',parentsSub:'Fichas e informe',
+learners:'Alumnos',learnersSub:'{n} alumnos en este dispositivo',learnersHelp:'Cada alumno tiene sus estrellas, insignias y progreso.',current:'activo',edit:'Editar',addLearner:'Nuevo alumno',editLearner:'Editar alumno',deleteLearner:'Borrar alumno',deleteLearnerQ:'¿Borrar a {n} y todo su progreso?',deleted:'Borrado',save:'Guardar',saved:'Guardado',manage:'Gestionar',hello:'Hola',
+st_classic:'Clásico',st_roman:'Romano',st_quarters:'12·3·6·9',st_none:'Sin números',st_station:'Estación',
+q_roman:'¿Qué número es este?',ex_roman:'{r} = {n}.',
+weakTitle:'Para reforzar',weakN:'{e} errores de {n}',weakNone:'Aún no hay respuestas suficientes. Tras unos exámenes verás aquí qué reforzar.',strongAt:'Fuerte en',
+sk_hour:'En punto',sk_half:'Y media',sk_qpast:'Y cuarto',sk_qto:'Menos cuarto',sk_m5past:'Minutos después (5, 10, 20…)',sk_m5to:'"Menos…" (menos veinte, menos diez…)',sk_m1:'Cada minuto',sk_set:'Colocar manecillas',sk_type:'Escribir en digital',sk_listen:'Entender la hora oída',sk_h24:'Formato 24 horas',sk_period:'Mañana, tarde, noche',sk_elapsed:'"Dentro de…"',sk_duration:'Cuánto tiempo pasó',sk_roman:'Números romanos',sk_styles:'Relojes especiales',sk_digital:'Digital ↔ analógico',sk_concepts:'Básicos del reloj',
+report:'Informe de progreso',reportSub:'Resumen breve para enviar a padres o docentes',reportSend:'Enviar informe (WhatsApp)',reportPdf:'Informe imprimible / PDF',reportPdfSub:'Todos los pasos, estrellas y fortalezas',reportTitle:'Informe de progreso ClockNest',passedN:'{n}/{t} pasos',stPassed:'Pasos superados',bestShort:'Récord',
+timerIntro:'Elige un tiempo y la zona roja se encoge hasta que se acaba. También puedes arrastrar en la esfera.',minShort:'min',timerStart:'Iniciar',timerPause:'Pausa',timerResume:'Seguir',timerStop:'Parar',timerStopQ:'¿Parar el temporizador?',timerLeft:'Quedan {t}',timerEnds:'Termina a las',timerPaused:'En pausa',timerEnd:'¡Se acabó el tiempo!',timerEndSay:'¡Se acabó el tiempo!',timerEndSayL:'¡Se acabó el tiempo! {l}',timerStartSay:'Temporizador en marcha. {n} minutos.',timerNote:'Funciona con la app abierta y mantiene la pantalla encendida.',
+act_sleep:'Hasta dormir',act_play:'Juego',act_homework:'Deberes',act_shower:'Ducha',act_meal:'Comida',act_screen:'Pantallas',act_other:'Otro',
+dayOrder:'El día de Tiki',dayOrderSub:'Ordena el día',dayIntro:'¡Ayúdame a ordenar mi día! Toca las imágenes de la mañana a la noche. Toca una ya colocada para quitarla.',dayWon:'¡Muy bien! Ese es mi día. Ahora cada imagen muestra su hora.',dayPartial:'{n} de {t} en su sitio. Las verdes están bien; mueve las rojas.',bestTries:'Récord: {n} intentos',
+dl_wake:'Despertar',dl_breakfast:'Desayuno',dl_school:'Escuela',dl_lunch:'Almuerzo',dl_play:'Juego',dl_dinner:'Cena',dl_teeth:'Dientes',dl_sleep:'Dormir',
+memory:'Memoria de relojes',memorySub:'Parejas: reloj y hora',memoryIntro:'Gira dos cartas. Si el reloj y la hora coinciden, se quedan abiertas. Elige nivel:',mem_easy:'Fácil',mem_easySub:'En punto y media · 6 parejas',mem_mid:'Medio',mem_midSub:'Cuartos y de 5 en 5 · 8 parejas',mem_hard:'Difícil',mem_hardSub:'Cada minuto, en palabras · 8 parejas',
+movesN:'{n} movimientos',pairsN:'{n}/{t} parejas',memWon:'¡Encontraste todas las parejas!',memStats:'{m} movimientos · {s} segundos',bestMoves:'Récord: {n} movimientos',levels:'Niveles',
+realClock:'El reloj de casa',realClockSub:'Copia un reloj real',realIntro:'Busca un reloj real: en la pared, el horno, un móvil o un reloj de pulsera. Mueve aquí las manecillas para mostrar la hora que ves.',realOk:'¡Exacto! Leíste bien el reloj de casa',realNo:'¡Casi! Moví las manecillas a la hora correcta',realNow:'Ahora son las',realDiff:'{n} minutos de diferencia',realOkN:'{n} aciertos',
+sheets:'Fichas imprimibles',sheetsSub:'Relojes para practicar en papel, con solucionario',sheetsIntro:'Una ficha nueva cada vez. Imprímela o guárdala como PDF.',wsLevel:'Paso',wsKind:'Tipo',ws_read:'Escribe la hora',ws_draw:'Dibuja manecillas',ws_mix:'Mixto',wsCount:'Número de relojes',wsAns:'Añadir solucionario',printSheet:'Imprimir / guardar PDF',wsNote:'En la ventana de impresión elige impresora o "Guardar como PDF".',
+wsName:'Nombre',wsDate:'Fecha',answers:'Soluciones',wsInsRead:'Escribe la hora debajo de cada reloj.',wsInsDraw:'Dibuja las manecillas: corta para horas, larga para minutos.',wsInsMix:'Escribe la hora o dibuja las manecillas.',
+tipsTitle:'Consejos para padres y docentes',tips:'10 minutos al día valen más que una hora a la semana: el reto diario sirve para eso.|Pregunta "¿qué hora es?" frente a un reloj real.|Celebra los pequeños logros: una estrella ya es avance.|Si confunden las manecillas, pueden volver al paso 1.|El temporizador ayuda a "ver" cuánto son 10 minutos.',
+b_daily7:'Semana de retos',bd_daily7:'7 retos diarios seguidos',b_memory:'Memoria de elefante',bd_memory:'Ganaste el juego de memoria',b_dayorder:'Organizador',bd_dayorder:'Ordenaste el día de Tiki al primer intento',b_realclock:'Lector de relojes',bd_realclock:'Copiaste bien un reloj real 3 veces'
+});
+Object.assign(LANG.ar,{
+smart:'تدريب ذكي',smartSub:'نتدرّب على الصعب تحديدًا',smartDone:'انتهى التدريب الذكي!',smartNoData:'لا توجد بيانات كافية بعد، لذا نبدأ بتدريب عام. بعد بضعة اختبارات سيركّز على ما يصعب عليك.',
+daily:'تحدّي اليوم',dailySub:'5 أسئلة جديدة كل يوم',dailyDone:'اكتمل تحدّي اليوم!',dailyDoneToday:'تحدّي اليوم مكتمل ({n}/5)',dailyTomorrow:'تحدٍّ جديد ينتظرك غدًا',dStreakN:'{n} أيام متتالية',go:'هيا',
+games:'ألعاب',gamesSub:'يوم تيكي والذاكرة وأكثر',timer:'مؤقّت للأطفال',timerSub:'نرى الوقت وهو ينتهي',parents:'للأهل والمعلّمين',parentsSub:'أوراق عمل وتقرير',
+learners:'المتعلّمون',learnersSub:'{n} متعلّمين على هذا الجهاز',learnersHelp:'لكل متعلّم نجومه وأوسمته وتقدّمه.',current:'نشط الآن',edit:'تعديل',addLearner:'متعلّم جديد',editLearner:'تعديل المتعلّم',deleteLearner:'حذف المتعلّم',deleteLearnerQ:'حذف {n} وكل تقدّمه؟',deleted:'تم الحذف',save:'حفظ',saved:'تم الحفظ',manage:'إدارة',hello:'مرحبًا',
+st_classic:'عادية',st_roman:'رومانية',st_quarters:'12·3·6·9',st_none:'بلا أرقام',st_station:'محطة',
+q_roman:'ما هذا الرقم؟',ex_roman:'{r} = {n}.',
+weakTitle:'يستحق التقوية',weakN:'{e} أخطاء من {n}',weakNone:'لا توجد إجابات كافية بعد. بعد بضعة اختبارات سيظهر هنا ما يجب تقويته.',strongAt:'نقاط القوة',
+sk_hour:'الساعات الكاملة',sk_half:'والنصف',sk_qpast:'والربع',sk_qto:'إلا ربعًا',sk_m5past:'الدقائق بعد الساعة (5، 10، 20…)',sk_m5to:'"إلا…" (إلا ثلثًا، إلا عشر…)',sk_m1:'كل دقيقة',sk_set:'ضبط العقارب',sk_type:'الكتابة الرقمية',sk_listen:'فهم الوقت بالسمع',sk_h24:'نظام 24 ساعة',sk_period:'صباحًا وظهرًا ومساءً',sk_elapsed:'"بعد…"',sk_duration:'كم مضى من الوقت',sk_roman:'الأرقام الرومانية',sk_styles:'ساعات خاصة',sk_digital:'رقمي ↔ عقارب',sk_concepts:'أساسيات الساعة',
+report:'تقرير التقدّم',reportSub:'ملخص قصير يُرسل إلى الأهل أو المعلّم',reportSend:'إرسال التقرير (واتساب)',reportPdf:'تقرير للطباعة / PDF',reportPdfSub:'كل الخطوات والنجوم ونقاط القوة',reportTitle:'تقرير تقدّم ClockNest',passedN:'{n}/{t} خطوات',stPassed:'خطوات مجتازة',bestShort:'الأفضل',
+timerIntro:'اختر المدة فتتقلّص المنطقة الحمراء حتى ينتهي الوقت. ويمكنك السحب على القرص.',minShort:'د',timerStart:'ابدأ',timerPause:'إيقاف مؤقت',timerResume:'متابعة',timerStop:'إيقاف',timerStopQ:'إيقاف المؤقّت؟',timerLeft:'بقي {t}',timerEnds:'ينتهي عند',timerPaused:'متوقف مؤقتًا',timerEnd:'انتهى الوقت!',timerEndSay:'انتهى الوقت!',timerEndSayL:'انتهى الوقت! {l}',timerStartSay:'بدأ المؤقّت. {n} دقيقة.',timerNote:'يعمل المؤقّت والتطبيق مفتوح، وتبقى الشاشة مضاءة أثناء التشغيل.',
+act_sleep:'حتى النوم',act_play:'وقت اللعب',act_homework:'الواجبات',act_shower:'الاستحمام',act_meal:'الوجبة',act_screen:'وقت الشاشة',act_other:'أخرى',
+dayOrder:'يوم تيكي',dayOrderSub:'رتّب اليوم بالترتيب',dayIntro:'ساعدني في ترتيب يومي! اضغط على الصور من الصباح حتى الليل. الضغط على صورة موضوعة يعيدها.',dayWon:'أحسنت! هذا يومي تمامًا. الآن تظهر الساعة بجانب كل صورة.',dayPartial:'{n} من {t} في المكان الصحيح. الخضراء صحيحة، حرّك الحمراء.',bestTries:'الأفضل: {n} محاولات',
+dl_wake:'استيقاظ',dl_breakfast:'فطور',dl_school:'مدرسة',dl_lunch:'غداء',dl_play:'لعب',dl_dinner:'عشاء',dl_teeth:'أسنان',dl_sleep:'نوم',
+memory:'ذاكرة الساعات',memorySub:'أزواج: ساعة ووقت',memoryIntro:'اقلب بطاقتين. إن تطابقت الساعة والوقت تبقيان مفتوحتين. اختر المستوى:',mem_easy:'سهل',mem_easySub:'تمامًا والنصف · 6 أزواج',mem_mid:'متوسط',mem_midSub:'الأرباع والخمسات · 8 أزواج',mem_hard:'صعب',mem_hardSub:'كل دقيقة، الوقت بالكلمات · 8 أزواج',
+movesN:'{n} حركات',pairsN:'{n}/{t} أزواج',memWon:'وجدت كل الأزواج!',memStats:'{m} حركات · {s} ثانية',bestMoves:'الأفضل: {n} حركات',levels:'المستويات',
+realClock:'ساعة البيت',realClockSub:'انسخ ساعة حقيقية',realIntro:'ابحث عن ساعة حقيقية: على الحائط أو الفرن أو الهاتف. حرّك العقارب هنا لتُظهر الوقت الذي تراه هناك تمامًا.',realOk:'دقيق! قرأت ساعة البيت بشكل صحيح',realNo:'قريب! حرّكت العقارب إلى الوقت الصحيح',realNow:'الساعة الآن',realDiff:'فرق {n} دقيقة',realOkN:'{n} نجاحات',
+sheets:'أوراق عمل للطباعة',sheetsSub:'ساعات للتدريب على الورق مع ورقة إجابات',sheetsIntro:'ورقة جديدة في كل مرة. اطبعها أو احفظها PDF.',wsLevel:'الخطوة',wsKind:'النوع',ws_read:'اكتب الوقت',ws_draw:'ارسم العقارب',ws_mix:'مختلط',wsCount:'عدد الساعات',wsAns:'إضافة ورقة إجابات',printSheet:'طباعة / حفظ PDF',wsNote:'في نافذة الطباعة اختر الطابعة أو "حفظ بتنسيق PDF".',
+wsName:'الاسم',wsDate:'التاريخ',answers:'الإجابات',wsInsRead:'اكتب الوقت تحت كل ساعة.',wsInsDraw:'ارسم العقارب في كل ساعة: القصير للساعات والطويل للدقائق.',wsInsMix:'اكتب الوقت أو ارسم العقارب حسب الوقت المكتوب.',
+tipsTitle:'نصائح للأهل والمعلّمين',tips:'10 دقائق يوميًا أفضل من ساعة أسبوعيًا، وتحدّي اليوم مصمَّم لذلك.|اسألوا "كم الساعة؟" أمام ساعة حقيقية.|احتفلوا بالنجاحات الصغيرة، فنجمة واحدة تقدّم.|من يخلط بين العقارب يمكنه العودة إلى الخطوة 1.|يساعد المؤقّت الأطفال على "رؤية" مدة 10 دقائق.',
+b_daily7:'أسبوع التحدّيات',bd_daily7:'7 تحدّيات يومية متتالية',b_memory:'ذاكرة الفيل',bd_memory:'فزت في لعبة الذاكرة',b_dayorder:'منظّم اليوم',bd_dayorder:'رتّبت يوم تيكي من المحاولة الأولى',b_realclock:'قارئ الساعات',bd_realclock:'نسخت ساعة حقيقية بشكل صحيح 3 مرات'
+});
+
 /* ClockNest · time → words in 5 languages
    tw(lang, h24, m) -> {main, alt, period, digital12, digital24}
    main  = the natural spoken phrase ("רבע לתשע")
@@ -479,7 +635,7 @@ var TW = (function(){
   function hePeriod(h){ if(h===0&&true)return 'בלילה'; if(h<5)return 'בלילה'; if(h<12)return 'בבוקר'; if(h<15)return 'בצהריים'; if(h<18)return 'אחר הצהריים'; if(h<22)return 'בערב'; return 'בלילה'; }
   function he(h,m){
     var H=HE_H[h12(h)], N=HE_H[h12(h+1)], main;
-    if(m===0) main=(h===12?'שתים עשרה בצהריים':h===0?'חצות — שתים עשרה בלילה':H+' בדיוק');
+    if(m===0) main=(h===0?'חצות — שתים עשרה בלילה':H+' בדיוק');
     else if(m===15) main=H+' ורבע';
     else if(m===30) main=H+' וחצי';
     else if(m===45) main='רבע ל'+N;
@@ -496,7 +652,7 @@ var TW = (function(){
   function enPeriod(h){ if(h<5)return 'at night'; if(h<12)return 'in the morning'; if(h<18)return 'in the afternoon'; if(h<22)return 'in the evening'; return 'at night'; }
   function en(h,m){
     var H=enNum(h12(h)), N=enNum(h12(h+1)), main;
-    if(m===0) main=(h===12?'twelve o’clock — noon':h===0?'twelve o’clock — midnight':H+' o’clock');
+    if(m===0) main=(h===0?'twelve o’clock — midnight':H+' o’clock');
     else if(m===15) main='quarter past '+H;
     else if(m===30) main='half past '+H;
     else if(m===45) main='quarter to '+N;
@@ -584,7 +740,7 @@ var TW = (function(){
     var r=tw(lang,h,m), main=r.main;
     if(lang==='es'){ main=(/^la una/.test(main)?'Es ':'Son ')+main;
       return main+(withPeriod?' '+r.period:''); }
-    var p = withPeriod && !(m===0&&(h===0||h===12)) ? ' '+r.period : '';
+    var p = withPeriod && !(m===0&&h===0) ? ' '+r.period : '';
     return (SAY[lang]||SAY.en)+main+p;
   }
   return {tw:tw, sentence:sentence, h12:h12, pad:pad};
@@ -597,6 +753,7 @@ var Clock = (function(){
   function adiff(a,b){ var d=Math.abs(norm(a)-norm(b)); return d>180?360-d:d; }
   function pt(r,a){ var t=(a-90)*Math.PI/180; return [r*Math.cos(t), r*Math.sin(t)]; }
   function f(n){ return Math.round(n*100)/100; }
+  var ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 
   function create(host, o){
     o=o||{}; var id='ck'+(++uid);
@@ -616,14 +773,16 @@ var Clock = (function(){
       s+='<circle class="ck-face" r="'+R+'"/>';
       s+='<g class="ck-deco" id="'+id+'d"></g>';
       // ticks
-      for(var i=0;i<60;i++){ var big=i%5===0, a=i*6, p1=pt(R-(big?11:6),a), p2=pt(R-2,a);
+      var sty0=o.style||'classic', bar=(sty0==='station'||sty0==='none');
+      for(var i=0;i<60;i++){ var big=i%5===0, a=i*6, p1=pt(R-(big?(bar?22:11):6),a), p2=pt(R-2,a);
         if(o.mini&&!big)continue;
-        s+='<line class="'+(big?'ck-tk5':'ck-tk')+'" x1="'+f(p1[0])+'" y1="'+f(p1[1])+'" x2="'+f(p2[0])+'" y2="'+f(p2[1])+'"/>'; }
-      // numbers
-      var hl=o.highlight||[];
+        s+='<line class="'+(big?(bar?'ck-bar':'ck-tk5'):'ck-tk')+'" x1="'+f(p1[0])+'" y1="'+f(p1[1])+'" x2="'+f(p2[0])+'" y2="'+f(p2[1])+'"/>'; }
+      // numbers (face styles: classic · roman · quarters · none · station)
+      var hl=o.highlight||[], sty=o.style||'classic';
       for(var n=1;n<=12;n++){ var q=pt(o.mini?74:76,n*30);
         if(hl.indexOf(n)>=0) s+='<circle class="ck-hl" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="15"/>';
-        s+='<text class="ck-num'+(hl.indexOf(n)>=0?' on':'')+'" x="'+f(q[0])+'" y="'+f(q[1])+'">'+n+'</text>'; }
+        var lab = sty==='roman'?ROMAN[n] : (sty==='none'||sty==='station')?'' : (sty==='quarters'&&n%3)?'' : n;
+        if(lab!=='') s+='<text class="ck-num'+(sty==='roman'?' rom':'')+(hl.indexOf(n)>=0?' on':'')+'" x="'+f(q[0])+'" y="'+f(q[1])+'">'+lab+'</text>'; }
       // minute ring
       if(o.minuteRing){ for(var k=0;k<12;k++){ var mm=k*5, r=pt(117,k*30);
         s+='<text class="ck-mr" x="'+f(r[0])+'" y="'+f(r[1])+'">'+(mm<10?'0'+mm:mm)+'</text>'; } }
@@ -713,7 +872,11 @@ var Clock = (function(){
       opts:o
     };
   }
-  return {create:create};
+  /* static SVG string (worksheets / print): hands optional */
+  function svg(h,m,o){ o=o||{}; var host=document.createElement('div'); var c=create(host,Object.assign({},o,{h:h,m:m}));
+    if(o.noHands){ ['hh','mh'].forEach(function(k){ var g=c.el.querySelector('[id$="'+k+'"]'); if(g)g.remove(); }); }
+    var x=c.el.outerHTML; return x; }
+  return {create:create, svg:svg, ROMAN:ROMAN};
 })();
 
 /* ClockNest · "Tiki" the owl — drawn in code; replaced by tiki-<pose>.webp when the image exists */
@@ -854,6 +1017,18 @@ var UNITS=[
  {owl:'think',c:{h:3,m:45,quarters:true},t:L('"כמה זמן עבר?" מ-3:00 עד 3:45 הארוך עבר שלושה רבעים, כלומר 45 דקות.','"How long?" From 3:00 to 3:45 the long hand passed three quarters: 45 minutes.','«Сколько прошло?» С 3:00 до 3:45 длинная прошла три четверти — 45 минут.','"¿Cuánto pasó?" De 3:00 a 3:45 la larga recorrió tres cuartos: 45 minutos.','"كم مضى؟" من 3:00 حتى 3:45 قطع الطويل ثلاثة أرباع، أي 45 دقيقة.')},
  {owl:'point',c:{h:7,m:45},demo:'cross',t:L('עוברים את ה-12? 7:45 ועוד חצי שעה = 8:15. כשהארוך עובר את ה-12, מתחילה שעה חדשה.','Crossing 12? 7:45 plus half an hour = 8:15. When the long hand passes 12, a new hour begins.','Переходим через 12? 7:45 + полчаса = 8:15. Когда длинная проходит 12, начинается новый час.','¿Pasamos el 12? 7:45 + media hora = 8:15. Cuando la larga pasa el 12, empieza una nueva hora.','نتجاوز 12؟ 7:45 + نصف ساعة = 8:15. عندما يتجاوز الطويل 12 تبدأ ساعة جديدة.')}
  ]}
+,
+{id:'u10', ex:[10,10], style:'roman', title:L('שעונים מכל הסוגים','All kinds of clocks','Разные часы','Relojes de todo tipo','ساعات بكل الأشكال'),
+ sub:L('רומיים, בלי מספרים, תחנה','Roman, no numbers, station','Римские, без цифр, вокзальные','Romanos, sin números, estación','رومانية، بلا أرقام، محطة'),
+ slides:[
+ {owl:'point',c:{h:10,m:10,style:'roman'},t:L('יש שעונים עם ספרות רומיות, כמו שכתבו מספרים ברומא העתיקה: I הוא 1, V הוא 5 ו-X הוא 10.','Some clocks use Roman numerals: I = 1, V = 5, X = 10. That’s how numbers were written in ancient Rome.','На некоторых часах римские цифры: I = 1, V = 5, X = 10. Так писали числа в Древнем Риме.','Algunos relojes usan números romanos: I = 1, V = 5, X = 10. Así se escribían los números en la antigua Roma.','بعض الساعات تستخدم الأرقام الرومانية: I = 1، V = 5، X = 10. هكذا كُتبت الأرقام في روما القديمة.')},
+ {owl:'think',c:{h:10,m:10,style:'roman',highlight:[4,9]},t:L('כשאות קטנה באה לפני אות גדולה, מורידים: IV הוא 4 (אחד לפני חמש), ו-IX הוא 9 (אחד לפני עשר). בחלק מהשעונים כותבים IIII במקום IV.','A small letter before a bigger one means subtract: IV = 4 (one before five), IX = 9 (one before ten). Some clocks write IIII instead of IV.','Меньшая цифра перед большей — вычитаем: IV = 4, IX = 9. На некоторых часах пишут IIII вместо IV.','Una letra pequeña antes de una grande resta: IV = 4, IX = 9. Algunos relojes ponen IIII en vez de IV.','الرمز الصغير قبل الكبير يعني الطرح: IV = 4، IX = 9. بعض الساعات تكتب IIII بدل IV.')},
+ {owl:'point',c:{h:3,m:0,style:'roman',highlight:[12,3,6,9]},say:true,t:L('XII תמיד למעלה, VI למטה, III בצד ימין ו-IX בצד שמאל, בדיוק כמו בשעון רגיל. קוראים את המחוגים אותו דבר.','XII is always at the top, VI at the bottom, III on the right and IX on the left — just like a regular clock. Read the hands the same way.','XII всегда наверху, VI внизу, III справа, IX слева — как на обычных часах. Стрелки читаются так же.','XII siempre arriba, VI abajo, III a la derecha y IX a la izquierda, igual que un reloj normal. Las manecillas se leen igual.','XII دائمًا في الأعلى، وVI في الأسفل، وIII يمينًا، وIX يسارًا، تمامًا كالساعة العادية. ونقرأ العقارب بالطريقة نفسها.')},
+ {owl:'wave',c:{h:2,m:20,style:'quarters'},say:true,t:L('יש שעונים רק עם 12, 3, 6 ו-9. את השאר משלימים בראש: בין 12 ל-3 נמצאים 1 ו-2, אחד אחרי השני.','Some clocks show only 12, 3, 6 and 9. Fill in the rest in your head: 1 and 2 sit between 12 and 3.','На некоторых часах только 12, 3, 6 и 9. Остальное додумываем: между 12 и 3 — 1 и 2.','Algunos relojes solo tienen 12, 3, 6 y 9. El resto se imagina: entre el 12 y el 3 están el 1 y el 2.','بعض الساعات تُظهر 12 و3 و6 و9 فقط. نكمل الباقي في رؤوسنا: بين 12 و3 يقع 1 و2.')},
+ {owl:'think',c:{h:4,m:40,style:'none'},say:true,t:L('בהרבה שעוני יד אין מספרים בכלל, רק קווים. הקו העבה למעלה הוא 12, וסופרים את הקווים העבים בכיוון השעון: 1, 2, 3...','Many watches have no numbers at all, only marks. The thick mark at the top is 12; count the thick marks clockwise: 1, 2, 3…','На многих наручных часах цифр нет, только чёрточки. Толстая вверху — это 12; считаем толстые по часовой: 1, 2, 3…','Muchos relojes de pulsera no tienen números, solo marcas. La gruesa de arriba es el 12; cuenta las gruesas en sentido horario: 1, 2, 3…','كثير من ساعات اليد بلا أرقام، فقط خطوط. الخط السميك في الأعلى هو 12، ونعدّ الخطوط السميكة باتجاه عقارب الساعة: 1، 2، 3…')},
+ {owl:'point',c:{h:7,m:25,style:'station'},say:true,t:L('שעון תחנת רכבת: פסים עבים לשעות וקווים דקים לדקות. קוראים אותו בדיוק כמו כל שעון.','A station clock: thick bars for hours and thin marks for minutes. You read it like any other clock.','Вокзальные часы: толстые полосы — часы, тонкие — минуты. Читаются как обычные.','Reloj de estación: barras gruesas para las horas y finas para los minutos. Se lee como cualquier reloj.','ساعة المحطة: أشرطة سميكة للساعات وخطوط رفيعة للدقائق. نقرؤها مثل أيّ ساعة.')},
+ {owl:'happy',c:{h:3,m:0,style:'none'},task:{h:3,m:45,snap:5},t:L('נסו! בשעון בלי מספרים, הזיזו את המחוגים לרבע לארבע.','Try it! On a clock without numbers, set the hands to quarter to four.','Попробуйте! На часах без цифр поставьте без четверти четыре.','¡Pruébalo! En un reloj sin números, pon las cuatro menos cuarto.','جرّب! على ساعة بلا أرقام، اضبط العقارب على الرابعة إلا ربعًا.')}
+ ]}
 ];
 
 /* ClockNest · question generators + quiz flow */
@@ -868,10 +1043,12 @@ var Q=(function(){
   function tb(s){return '<bdi class="t">'+s+'</bdi>';}
 
   /* ---------- time sets ---------- */
-  var MSET={u1:[0],u2:[0],u3:[0,30],u4:[0,15,30,45],u5:'5',u6:'1',u7:'1',u8:'5',u9:'5'};
+  var MSET={u1:[0],u2:[0],u3:[0,30],u4:[0,15,30,45],u5:'5',u6:'1',u7:'1',u8:'5',u9:'5',u10:'5'};
+  var FORCE=null; // smart practice: force a minute category
+  var STYLES=['roman','none','station','quarters'];
   function allowedM(u,m){ var s=MSET[u]||'5'; if(s==='5')return m%5===0; if(s==='1')return true; return s.indexOf(m)>=0; }
   function randM(u){ var s=MSET[u]||'5'; if(s==='5')return ri(0,11)*5; if(s==='1'){var m=ri(0,59); if(m%5===0&&Math.random()<.6)m=(m+ri(1,4))%60; return m;} return pick(s); }
-  function randT(u){ return {h:ri(1,12),m:randM(u)}; }
+  function randT(u){ return {h:ri(1,12),m:FORCE?FORCE():randM(u)}; }
   function distract(u,h,m,n){
     var c=[], seen={}; seen[key(h,m)]=1;
     function add(H,M){ H=((H-1)%12+12)%12+1; if(M<0||M>59||!allowedM(u,M))return; var k=key(H,M); if(seen[k])return; seen[k]=1; c.push({h:H,m:M}); }
@@ -923,14 +1100,14 @@ var Q=(function(){
 
   /* ---------- question builders ---------- */
   function qRead(u){ var t=randT(u), ds=distract(u,t.h,t.m,3), opts=shuffle([t].concat(ds));
-    return {type:'mc', prompt:T('q_read'), clock:{h:t.h,m:t.m}, hintClock:true, sayT:t,
+    return {type:'mc', prompt:T('q_read'), clock:{h:t.h,m:t.m,style:u==='u10'?pick(STYLES):undefined}, hintClock:true, sayT:t, t:t,
       opts:opts.map(function(o){return {html:optTime(o,fmtOf(u)),ok:o===t};}), explain:explainTime(t.h,t.m)}; }
   function qWords(u){ var t=randT(u), ds=distract(u,t.h,t.m,3), opts=shuffle([t].concat(ds));
-    return {type:'mc', one:true, prompt:T('q_words'), clock:{h:t.h,m:t.m}, hintClock:true,
+    return {type:'mc', one:true, prompt:T('q_words'), clock:{h:t.h,m:t.m}, hintClock:true, sayT:t, t:t,
       opts:opts.map(function(o){return {html:esc(words(o.h,o.m)),ok:o===t};}), explain:explainTime(t.h,t.m)}; }
   function qFind(u,useWords){ var t=randT(u), ds=distract(u,t.h,t.m,3), opts=shuffle([t].concat(ds));
-    var w = useWords==null ? (u!=='u7'&&Math.random()<.5) : useWords;
-    return {type:'mc', clocks:true, prompt:T('q_find'), big: w? esc(words(t.h,t.m)) : tb(d12(t.h,t.m)),
+    var w = useWords==null ? (u!=='u7'&&Math.random()<.5) : useWords, sty=u==='u10'?pick(STYLES):'';
+    return {type:'mc', clocks:true, sayT:t, t:t, style:sty, prompt:T('q_find'), big: w? esc(words(t.h,t.m)) : tb(d12(t.h,t.m)),
       opts:opts.map(function(o){return {clock:o,ok:o===t};}), explain:explainTime(t.h,t.m)}; }
   function qListen(u){ var q=qFind(u,true); q.listen=q.opts.filter(function(o){return o.ok;})[0].clock; q.prompt=T('q_listen'); q.bigHidden=true; return q; }
   function qSet(u){ var t=randT(u), s;
@@ -939,9 +1116,11 @@ var Q=(function(){
     if(lockMinute){ s.m=0; }
     var w = (u==='u7')? false : Math.random()<.5;
     return {type:'set', prompt:T('q_set'), big: w? esc(words(t.h,t.m)) : tb(d12(t.h,t.m)), target:t, start:s,
-      snap:(u==='u6'||u==='u7')?1:5, lockMinute:lockMinute, explain:explainTime(t.h,t.m)}; }
+      snap:(u==='u6'||u==='u7')?1:5, lockMinute:lockMinute, style:u==='u10'?pick(['none','roman','station']):'', t:t, explain:explainTime(t.h,t.m)}; }
   function qType(u){ var t=randT(u==='u7'?'u6':u);
-    return {type:'type', prompt:T('q_type'), clock:{h:t.h,m:t.m}, hintClock:true, target:t, explain:explainTime(t.h,t.m)}; }
+    return {type:'type', prompt:T('q_type'), clock:{h:t.h,m:t.m}, hintClock:true, target:t, t:t, explain:explainTime(t.h,t.m)}; }
+  function qRoman(){ var n=ri(1,12), c=[n], u={}; u[n]=1; while(c.length<4){ var x=pick([n+1,n-1,n+5,n-5,n+10-n%10,ri(1,12),11-n+1,n===4?6:n===9?11:ri(1,12)]); if(x>=1&&x<=12&&!u[x]){u[x]=1;c.push(x);} }
+    return {type:'mc', prompt:T('q_roman'), big:'<span style="font-family:Georgia,serif">'+Clock.ROMAN[n]+'</span>', clock:{h:n===12?12:n,m:0,style:'roman',highlight:[n]}, opts:shuffle(c).map(function(x){return {html:'<span class="t">'+x+'</span>',ok:x===n};}), explain:T('ex_roman',{r:Clock.ROMAN[n],n:n})}; }
 
   // unit 1 — concepts
   function qConcept(){
@@ -1011,49 +1190,102 @@ var Q=(function(){
     u6:['read','read','read','type','type','find','find','set','set','listen'],
     u7:['find','find','find','read','read','read','type','type','set','set'],
     u8:['conv24','conv24','conv24','conv12','conv12','scene','scene','scene','period','period'],
-    u9:['later','later','later','later','later','later','howlong','howlong','howlong','howlong']
+    u9:['later','later','later','later','later','later','howlong','howlong','howlong','howlong'],
+    u10:['read','read','read','find','find','roman','roman','set','set','read']
   };
-  function make(kind,u){
+  function make0(kind,u){
     switch(kind){
       case 'read':return qRead(u); case 'words':return qWords(u); case 'find':return qFind(u);
       case 'listen':return (App.canSpeak()&&App.S.voice)?qListen(u):qFind(u,true);
       case 'set':return qSet(u); case 'type':return qType(u);
       case 'conv24':return qConv24(); case 'conv12':return qConv12(); case 'scene':return qScene(); case 'period':return qPeriod();
-      case 'later':return qLater(); case 'howlong':return qHowLong();
+      case 'later':return qLater(); case 'howlong':return qHowLong(); case 'roman':return qRoman();
     }
   }
-  function unitSet(u){ if(u==='u1') return qConcept().slice(0,10); return shuffle(COMP[u]).map(function(k){return make(k,u);}); }
-  function one(u){ if(u==='u1') return qConcept()[0]; return make(pick(COMP[u]),u); }
+  function make(kind,u){ var q=make0(kind,u); q.skills=tags(q,kind,u); return q; }
+  /* ---------- skills (smart practice) ---------- */
+  function mcat(m){ return m===0?'hour':m===30?'half':m===15?'qpast':m===45?'qto':m%5?'m1':m<30?'m5past':'m5to'; }
+  function tags(q,kind,u){ var t=[];
+    if(q.t) t.push(mcat(q.t.m));
+    if(kind==='set'||kind==='type'||kind==='listen') t.push(kind);
+    if(kind==='conv24'||kind==='conv12') t.push('h24'); if(kind==='period'||kind==='scene') t.push('period');
+    if(kind==='later') t.push('elapsed'); if(kind==='howlong') t.push('duration'); if(kind==='roman') t.push('roman');
+    if(u==='u10'&&kind!=='roman') t.push('styles'); if(u==='u7') t.push('digital'); if(u==='u1') t.push('concepts');
+    return t; }
+  var SK_UNIT={hour:'u2',half:'u3',qpast:'u4',qto:'u4',m5past:'u5',m5to:'u5',m1:'u6'};
+  var SK_M={hour:function(){return 0;},half:function(){return 30;},qpast:function(){return 15;},qto:function(){return 45;},
+    m5past:function(){return pick([5,10,20,25]);},m5to:function(){return pick([35,40,50,55]);},m1:function(){var m; do{m=ri(1,59);}while(m%5===0); return m;}};
+  function bySkill(sk){
+    if(SK_M[sk]){ FORCE=SK_M[sk]; try{ var u=sk==='m1'?'u6':'u5'; return make(pick(['read','read','find','words','set']),u); } finally{ FORCE=null; } }
+    var M={set:['set','u5'],type:['type','u6'],listen:['listen','u5'],h24:[pick(['conv24','conv12']),'u8'],period:[pick(['period','scene']),'u8'],elapsed:['later','u9'],duration:['howlong','u9'],roman:['roman','u10'],styles:['read','u10'],digital:[pick(['find','read','type']),'u7']};
+    if(sk==='concepts') return unitSet('u1')[0];
+    var x=M[sk]||['read','u5']; return make(x[0],x[1]);
+  }
+  function weakList(skills){ // [{k,err,n}] worst first
+    return Object.keys(skills||{}).map(function(k){ var h=skills[k]||[], n=h.length, e=h.filter(function(x){return !x;}).length; return {k:k,n:n,err:e,rate:n?e/n:0}; })
+      .filter(function(x){return x.n>=2&&x.err>0;}).sort(function(a,b){return b.rate-a.rate||b.err-a.err;}); }
+  function smart(skills,units){
+    var w=weakList(skills).slice(0,3), out=[];
+    for(var i=0;i<10;i++){
+      if(w.length&&Math.random()<.75){ var k=w[Math.min(w.length-1,Math.floor(Math.pow(Math.random(),1.6)*w.length))].k; out.push(bySkill(k)); }
+      else { var u=pick(units&&units.length?units:['u2','u3','u4']); out.push(u==='u1'?unitSet('u1')[0]:make(pick(COMP[u]),u)); }
+    }
+    return out; }
+  /* daily challenge: same 5 questions for everyone on a given day (seeded) */
+  function daily(day,units){ var seed=0; for(var i=0;i<day.length;i++) seed=(seed*31+day.charCodeAt(i))>>>0;
+    var orig=Math.random; Math.random=function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+    try{ var us=units&&units.length?units:['u2','u3','u4'], out=[]; for(var k=0;k<5;k++){ var u=us[k%us.length]; out.push(u==='u1'?unitSet('u1')[k]:make(pick(COMP[u]),u)); } return out; } finally{ Math.random=orig; } }
+  function unitSet(u){ if(u==='u1') return qConcept().slice(0,10).map(function(q){q.skills=['concepts'];return q;}); return shuffle(COMP[u]).map(function(k){return make(k,u);}); }
+  function one(u){ if(u==='u1') return unitSet('u1')[0]; return make(pick(COMP[u]),u); }
   var LEVELS={beg:['u2','u3','u4'],mid:['u4','u5','u7'],adv:['u6','u7','u8','u9']};
   function exam(level){ var us=LEVELS[level], out=[]; for(var i=0;i<20;i++){ var u=us[i%us.length]; out.push(make(pick(COMP[u]),u)); } return shuffle(out); }
   function quick(){ return Math.random()<.5? qRead('u5') : qFind('u5',false); }
 
-  return {unitSet:unitSet, one:one, exam:exam, quick:quick, explainTime:explainTime, d12:d12, d24:d24, tb:tb, dur:dur};
+  return {unitSet:unitSet, one:one, exam:exam, quick:quick, smart:smart, daily:daily, weakList:weakList, bySkill:bySkill, ri:ri, pick:pick, shuffle:shuffle, explainTime:explainTime, d12:d12, d24:d24, tb:tb, dur:dur};
 })();
 
 /* ClockNest · app shell */
-var VERSION='1.0.0';
+var VERSION='1.1.0';
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 var App=(function(){
   var KEY='clocknest_v1';
-  var DEF_S={lang:'he',theme:'gold',day:false,name:'',voice:true,rate:0.9,sfx:true,vib:true,fs:0,h24:false,anim:true,guideSeen:false};
-  var DEF_P={units:{},answered:0,correct:0,lastDay:'',streak:0,chBest:0,exams:{},badges:{},lessons:{}};
+  var DEF_S={lang:'he',theme:'gold',day:false,voice:true,rate:0.9,sfx:true,vib:true,fs:0,h24:false,anim:true,guideSeen:false};
+  var DEF_P={units:{},answered:0,correct:0,lastDay:'',streak:0,chBest:0,exams:{},badges:{},lessons:{},skills:{},daily:{},dStreak:0,dLast:'',games:{},setOk:0};
+  var AVATARS=['🦉','🦊','🐻','🐼','🐯','🐸','🐵','🐰','🦄','🐧','🐢','🦁'];
   var mem={};
   function safeGet(k){try{return localStorage.getItem(k);}catch(e){return mem[k]||null;}}
   function safeSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){mem[k]=v;toast(T('saveFail'));return false;}}
   function safeParse(s,fb){try{var o=JSON.parse(s);return o&&typeof o==='object'?o:fb;}catch(e){return fb;}}
+  function fixP(P){ P=Object.assign(JSON.parse(JSON.stringify(DEF_P)),P&&typeof P==='object'?P:{});
+    ['units','exams','badges','lessons','skills','daily','games'].forEach(function(k){ if(!P[k]||typeof P[k]!=='object')P[k]={}; }); return P; }
   var D=safeParse(safeGet(KEY),{});
-  var S=Object.assign({},DEF_S,D.S||{}), P=Object.assign({},DEF_P,D.P||{});
-  ['units','exams','badges','lessons'].forEach(function(k){ if(!P[k]||typeof P[k]!=='object')P[k]={}; });
+  var S=Object.assign({},DEF_S,D.S||{});
+  var profiles, cur;
+  if(Array.isArray(D.profiles)&&D.profiles.length){ profiles=D.profiles.map(function(p,i){return {id:String(p.id||('p'+(i+1))),name:String(p.name||'').slice(0,30),av:p.av||AVATARS[0],P:fixP(p.P)};}); cur=D.cur; }
+  else { profiles=[{id:'p1',name:String((D.S&&D.S.name)||'').slice(0,30),av:AVATARS[0],P:fixP(D.P)}]; cur='p1'; } // v1 -> v2
+  delete S.name;
+  if(!profiles.some(function(p){return p.id===cur;})) cur=profiles[0].id;
   if(!LANG[S.lang])S.lang='he';
   var persisted=false;
-  function save(){ safeSet(KEY,JSON.stringify({v:1,S:S,P:P}));
+  function prof(){ return profiles.filter(function(p){return p.id===cur;})[0]; }
+  function save(){ safeSet(KEY,JSON.stringify({v:2,S:S,profiles:profiles,cur:cur}));
     if(!persisted&&navigator.storage&&navigator.storage.persist){persisted=true;try{navigator.storage.persist();}catch(e){}} }
-  return {S:S,P:P,save:save,get lang(){return S.lang;},KEY:KEY,DEF_S:DEF_S,DEF_P:DEF_P,safeParse:safeParse,
+  return {S:S,save:save,get lang(){return S.lang;},get P(){return prof().P;},KEY:KEY,DEF_S:DEF_S,safeParse:safeParse,AVATARS:AVATARS,
+    prof:prof, profiles:function(){return profiles;},
+    switchTo:function(id){ if(profiles.some(function(p){return p.id===id;})){cur=id;save();} },
+    addProfile:function(name,av){ var id='p'+Date.now().toString(36); profiles.push({id:id,name:String(name||'').slice(0,30),av:av||AVATARS[profiles.length%AVATARS.length],P:fixP({})}); cur=id; save(); return id; },
+    updateProfile:function(id,name,av){ profiles.forEach(function(p){ if(p.id===id){ p.name=String(name||'').slice(0,30); if(av)p.av=av; } }); save(); },
+    removeProfile:function(id){ if(profiles.length<2)return false; profiles=profiles.filter(function(p){return p.id!==id;}); if(cur===id)cur=profiles[0].id; save(); return true; },
     canSpeak:function(){return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';},
-    reset:function(newP){ Object.keys(P).forEach(function(k){delete P[k];}); Object.assign(P,JSON.parse(JSON.stringify(DEF_P)),newP||{}); save(); },
+    reset:function(newP){ prof().P=fixP(newP||{}); save(); },
+    exportAll:function(){ return {S:S,profiles:profiles,cur:cur}; },
+    importAll:function(o){ // accepts v2 {profiles} or v1 {P}
+      if(Array.isArray(o.profiles)&&o.profiles.length){ profiles=o.profiles.map(function(p,i){return {id:String(p.id||('p'+(i+1))),name:String(p.name||'').slice(0,30),av:p.av||AVATARS[0],P:fixP(p.P)};}); cur=o.cur; if(!profiles.some(function(p){return p.id===cur;}))cur=profiles[0].id; }
+      else { prof().P=fixP(o.P); if(o.user&&!prof().name) prof().name=String(o.user).slice(0,30); }
+      if(o.S){ Object.keys(o.S).forEach(function(k){ if(k in DEF_S) S[k]=o.S[k]; }); }
+      S.guideSeen=true; save(); },
     setS:function(newS){ Object.keys(S).forEach(function(k){delete S[k];}); Object.assign(S,DEF_S,newS||{}); save(); }};
 })();
 
@@ -1179,41 +1411,47 @@ function curUnit(){ return UNITS.filter(function(u){return u.id===curUnitId;})[0
 function unitP(id){ return App.P.units[id]||{}; }
 function nextUnit(){ for(var i=0;i<UNITS.length;i++){ if(!(unitP(UNITS[i].id).stars>0)) return UNITS[i]; } return null; }
 function miniClock(host,h,m,o){ return Clock.create(host,Object.assign({h:h,m:m,mini:true},o||{})); }
-function mountMinis(root){ (root||document).querySelectorAll('[data-mini]').forEach(function(el){ var p=el.getAttribute('data-mini').split(':'); miniClock(el,+p[0],+p[1],{dayIcon:p[2]==='d'}); }); }
+function mountMinis(root){ (root||document).querySelectorAll('[data-mini]').forEach(function(el){ var p=el.getAttribute('data-mini').split(':'); miniClock(el,+p[0],+p[1],{dayIcon:p[2]==='d',style:p[3]||undefined}); }); }
 
 /* ---------- screens ---------- */
 var RENDER={}, homeTimer=0, homeClock=null;
 RENDER.home=function(){
-  var nm=App.S.name?esc(App.S.name):'', nu=nextUnit(), hr=new Date().getHours();
+  var pr=App.prof(), nm=pr.name?esc(pr.name):'', nu=nextUnit(), hr=new Date().getHours();
   var greet = hr<5?T('hiNight'):hr<12?T('hiMorning'):hr<18?T('hiDay'):T('hiEvening');
   var h='<div class="hdr"><div class="brand" style="flex:1"><img class="logo" src="logo.webp" alt=""><div><b>ClockNest</b><small>'+esc(T('tagline'))+'</small></div></div>'+
     '<button class="ibtn" data-act="theme" aria-label="'+esc(T('theme'))+'">🎨</button><button class="ibtn" data-act="go" data-arg="about" aria-label="'+esc(T('about'))+'">ℹ️</button><button class="ibtn" data-act="go" data-arg="settings" aria-label="'+esc(T('settings'))+'">⚙️</button></div><div class="wrap">';
   h+='<div class="hero"><button class="holdbox" data-act="playNow" aria-label="'+esc(T('nowTime'))+'"><img src="tiki-hold.webp" alt="" onerror="this.parentNode.classList.add(\'noimg\')"><div class="holdclock" id="homeClock"></div></button>'+
-     '<div class="bubble">'+esc(greet)+(nm?', '+nm:'')+'! 👋<br><span class="muted" id="homeNow"></span></div></div>';
+     '<div class="bubble">'+esc(greet)+(nm?', '+nm:'')+'! 👋<br><span class="muted" id="homeNow"></span><br><button class="pchip" data-act="profiles">'+pr.av+' '+esc(nm||T('learner'))+' ▾</button></div></div>';
+  if(typeof Timer!=='undefined'&&Timer.running()) h+='<button class="cont tbanner" data-act="go" data-arg="timer"><i style="font-size:2rem;font-style:normal">⏳</i><div><b id="homeTimer">'+esc(Timer.leftText())+'</b><span>'+esc(Timer.labelText())+'</span></div></button>';
   if(nu){ var up=unitP(nu.id), idx=UNITS.indexOf(nu)+1;
-    h+='<button class="cont" data-act="openUnit" data-arg="'+nu.id+'"><div class="mini" data-mini="'+nu.ex[0]+':'+nu.ex[1]+'"></div><div><span>'+esc(up.lesson?T('continueQuiz'):T('continueLearn'))+' · '+esc(T('unitN',{n:idx}))+'</span><b>'+esc(TL(nu.title))+'</b><span>'+esc(TL(nu.sub))+'</span></div></button>';
+    h+='<button class="cont" data-act="openUnit" data-arg="'+nu.id+'"><div class="mini" data-mini="'+nu.ex[0]+':'+nu.ex[1]+'::'+(nu.style||'')+'"></div><div><span>'+esc(up.lesson?T('continueQuiz'):T('continueLearn'))+' · '+esc(T('unitN',{n:idx}))+'</span><b>'+esc(TL(nu.title))+'</b><span>'+esc(TL(nu.sub))+'</span></div></button>';
   } else h+='<button class="cont" data-act="go" data-arg="progress"><i style="font-size:2.6rem;font-style:normal">🏆</i><div><b>'+esc(T('allDone'))+'</b><span>'+esc(T('allDoneSub'))+'</span></div></button>';
-  h+='<div class="grid">'+
-    '<button class="big" data-act="go" data-arg="units"><i>🧭</i>'+esc(T('path'))+'<small>'+esc(T('pathSub'))+'</small></button>'+
-    '<button class="big" data-act="go" data-arg="play"><i>🕰️</i>'+esc(T('freeClock'))+'<small>'+esc(T('freeClockSub'))+'</small></button>'+
-    '<button class="big" data-act="go" data-arg="exam"><i>📝</i>'+esc(T('exam'))+'<small>'+esc(T('examSub'))+'</small></button>'+
-    '<button class="big" data-act="challenge"><i>⚡</i>'+esc(T('challenge'))+'<small>'+esc(T('challengeSub'))+'</small></button>'+
-    '<button class="big" data-act="playNow"><i>⌚</i>'+esc(T('nowTime'))+'<small>'+esc(T('nowTimeSub'))+'</small></button>'+
-    '<button class="big" data-act="go" data-arg="progress"><i>⭐</i>'+esc(T('progress'))+'<small>'+esc(T('progressSub',{n:totalStars(),t:UNITS.length*3}))+'</small></button>'+
+  var P=App.P, dk=todayKey(), dd=P.daily[dk];
+  h+= dd==null ? '<button class="daily" data-act="dailyGo"><span>🎯</span><div><b>'+esc(T('daily'))+'</b><small>'+esc(T('dailySub'))+(P.dStreak&&P.dLast===dayKey(new Date(Date.now()-864e5))?' · 🔥 '+esc(T('dStreakN',{n:P.dStreak})):'')+'</small></div><em>'+esc(T('go'))+'</em></button>'
+    : '<div class="daily done"><span>✅</span><div><b>'+esc(T('dailyDoneToday',{n:dd}))+'</b><small>🔥 '+esc(T('dStreakN',{n:P.dStreak||1}))+' · '+esc(T('dailyTomorrow'))+'</small></div></div>';
+  var tiles=[['go','units','🧭','path','pathSub'],['smartGo','','🧠','smart','smartSub'],['go','games','🎲','games','gamesSub'],
+    ['go','play','🕰️','freeClock','freeClockSub'],['go','timer','⏳','timer','timerSub'],['go','exam','📝','exam','examSub'],
+    ['challenge','','⚡','challenge','challengeSub'],['go','progress','⭐','progress',''],['go','parents','👩‍🏫','parents','parentsSub']];
+  h+='<div class="grid">'+tiles.map(function(t){ return '<button class="big" data-act="'+t[0]+'"'+(t[1]?' data-arg="'+t[1]+'"':'')+'><i>'+t[2]+'</i>'+esc(T(t[3]))+'<small>'+esc(t[4]?T(t[4]):T('progressSub',{n:totalStars(),t:UNITS.length*3}))+'</small></button>'; }).join('')+
   '</div><div class="foot"><span class="badge">AppNest</span><br>ClockNest v'+VERSION+' · © AppNest 2026</div></div>';
   $('sc-home').innerHTML=h; mountMinis($('sc-home'));
   homeClock=Clock.create($('homeClock'),{mini:true,h:0,m:0});
-  function tick(){ var d=new Date(); homeClock.set(d.getHours(),d.getMinutes(),false); var n=$('homeNow'); if(n)n.innerHTML=esc(T('nowIs'))+' '+Q.tb(App.S.h24?Q.d24(d.getHours(),d.getMinutes()):Q.d12(d.getHours(),d.getMinutes())); }
-  tick(); clearInterval(homeTimer); homeTimer=setInterval(tick,15000);
+  function tick(){ var d=new Date(); homeClock.set(d.getHours(),d.getMinutes(),false); var n=$('homeNow'); if(n)n.innerHTML=esc(T('nowIs'))+' '+Q.tb(App.S.h24?Q.d24(d.getHours(),d.getMinutes()):Q.d12(d.getHours(),d.getMinutes()));
+    var ht=$('homeTimer'); if(ht&&typeof Timer!=='undefined') ht.textContent=Timer.leftText(); }
+  tick(); clearInterval(homeTimer); homeTimer=setInterval(tick,1000);
   if(!App.S.guideSeen) setTimeout(function(){ if(!App.S.guideSeen&&curSc==='home'&&!ovs.length) openGuide(); },400);
 };
+function dayKey(d){ return d.getFullYear()+'-'+TW.pad(d.getMonth()+1)+'-'+TW.pad(d.getDate()); }
+function todayKey(){ return dayKey(new Date()); }
+function reachedUnits(){ var out=[]; UNITS.forEach(function(u,i){ if(unitP(u.id).stars>0||unitP(u.id).lesson) out.push(u.id); }); var nu=nextUnit(); if(nu&&out.indexOf(nu.id)<0)out.push(nu.id);
+  out=out.filter(function(x){return x!=='u1';}); if(!out.length) out=['u2']; return out; }
 leaving.home=function(){ clearInterval(homeTimer); };
 function totalStars(){ var n=0; UNITS.forEach(function(u){ n+=unitP(u.id).stars||0; }); return n; }
 
 RENDER.units=function(){
   var nu=nextUnit(), h=hdr(T('path'))+'<div class="wrap"><p class="muted">'+esc(T('pathIntro'))+'</p>';
   UNITS.forEach(function(u,i){ var p=unitP(u.id);
-    h+='<button class="unit'+(p.stars>0?' done':'')+(nu===u?' next':'')+'" data-act="openUnit" data-arg="'+u.id+'"><span class="num">'+(i+1)+'</span><div class="mini" data-mini="'+u.ex[0]+':'+u.ex[1]+(u.id==='u8'?':d':'')+'"></div><div class="u-t"><b>'+esc(TL(u.title))+'</b><span>'+esc(TL(u.sub))+'</span></div>'+starsHTML(p.stars||0)+'</button>'; });
+    h+='<button class="unit'+(p.stars>0?' done':'')+(nu===u?' next':'')+'" data-act="openUnit" data-arg="'+u.id+'"><span class="num">'+(i+1)+'</span><div class="mini" data-mini="'+u.ex[0]+':'+u.ex[1]+':'+(u.id==='u8'?'d':'')+':'+(u.style||'')+'"></div><div class="u-t"><b>'+esc(TL(u.title))+'</b><span>'+esc(TL(u.sub))+'</span></div>'+starsHTML(p.stars||0)+'</button>'; });
   $('sc-units').innerHTML=h+'</div>'; mountMinis($('sc-units'));
 };
 RENDER.unit=function(){
@@ -1224,7 +1462,7 @@ RENDER.unit=function(){
      '<button class="big" data-act="unitQuiz"><i>✅</i>'+esc(T('quiz'))+'<small>'+esc(T('quizSub'))+'</small></button></div>';
   if(idx<UNITS.length) h+='<button class="btn wide" style="margin-top:1rem" data-act="openUnit" data-arg="'+UNITS[idx].id+'">'+esc(T('nextUnit'))+' '+(RTL[App.lang]?'←':'→')+'</button>';
   $('sc-unit').innerHTML=h+'</div>';
-  var c=Clock.create($('unitClock'),{h:u.ex[0],m:u.ex[1],dayIcon:u.id==='u8',animate:true});
+  var c=Clock.create($('unitClock'),{h:u.ex[0],m:u.ex[1],dayIcon:u.id==='u8',style:u.style,animate:true});
 };
 
 /* ---------- lesson player ---------- */
@@ -1277,7 +1515,9 @@ var QZ=(function(){
     st={mode:mode,arg:arg,i:0,ok:0,done:0,qs:[],answered:false,hint:false,t0:Date.now(),left:60};
     if(mode==='unit') st.qs=Q.unitSet(arg);
     else if(mode==='exam') st.qs=Q.exam(arg);
-    st.total = mode==='unit'?st.qs.length: mode==='exam'?st.qs.length: 0;
+    else if(mode==='smart') st.qs=Q.smart(App.P.skills,reachedUnits());
+    else if(mode==='daily') st.qs=Q.daily(todayKey(),reachedUnits());
+    st.total = st.qs.length;
     show('quiz',{noPush:curSc==='result'||curSc==='quiz'});
     if(mode==='challenge'){ clearInterval(tmr); tmr=setInterval(function(){ st.left--; var e=$('qTimer'); if(e)e.textContent=st.left+'s'; if(st.left<=0){ clearInterval(tmr); finish(); } },1000); }
   }
@@ -1285,7 +1525,7 @@ var QZ=(function(){
   function render(){
     if(!st){ show('home'); return; }
     var q=cur(); st.answered=false; st.hint=false; st.typed='';
-    var title= st.mode==='unit'?T('quiz')+' · '+TL(curUnit().title): st.mode==='practice'?T('practice')+' · '+TL(curUnit().title): st.mode==='exam'?T('exam'):T('challenge');
+    var title= st.mode==='unit'?T('quiz')+' · '+TL(curUnit().title): st.mode==='practice'?T('practice')+' · '+TL(curUnit().title): st.mode==='exam'?T('exam'): st.mode==='smart'?T('smart'): st.mode==='daily'?T('daily'):T('challenge');
     var right = st.mode==='challenge'? '<span class="timer" id="qTimer">'+st.left+'s</span>' : st.mode==='practice'? '<button class="btn sm" data-act="qFinish">'+esc(T('finish'))+'</button>':'';
     var h=hdr(title,right)+'<div class="wrap">';
     if(st.total){ h+='<div class="qhead"><div class="qbar"><i style="width:'+(st.i/st.total*100)+'%"></i></div><span class="sc-n">'+(st.i+1)+'/'+st.total+'</span></div>'; }
@@ -1297,14 +1537,14 @@ var QZ=(function(){
     if(q.twoClocks) h+='<div class="row" style="justify-content:center;gap:1.5rem"><div class="center"><div class="clockbox" style="width:8.5rem" id="qA"></div><div class="muted">'+esc(T('start'))+'</div></div><div class="center"><div class="clockbox" style="width:8.5rem" id="qB"></div><div class="muted">'+esc(T('end'))+'</div></div></div>';
     if(q.type==='set') h+='<div class="clockbox lg" id="qClock"></div><div class="center"><button class="btn pri wide" id="qCheck" data-act="qCheck">'+esc(T('check'))+'</button></div>';
     if(q.type==='type') h+='<div class="typed" id="qTyped"></div><div class="keypad">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button data-act="key" data-arg="'+n+'">'+n+'</button>';}).join('')+'<button data-act="key" data-arg="del">⌫</button><button data-act="key" data-arg="0">0</button><button data-act="qCheck" style="background:var(--accent);color:var(--onacc)">✓</button></div>';
-    if(q.opts) h+='<div class="opts'+(q.one?' one':'')+'" id="qOpts">'+q.opts.map(function(o,i){ return o.clock? '<button class="opt ck" data-act="qAns" data-arg="'+i+'"><div class="mini" data-mini="'+o.clock.h+':'+o.clock.m+'"></div></button>' : '<button class="opt" data-act="qAns" data-arg="'+i+'">'+o.html+'</button>'; }).join('')+'</div>';
+    if(q.opts) h+='<div class="opts'+(q.one?' one':'')+'" id="qOpts">'+q.opts.map(function(o,i){ return o.clock? '<button class="opt ck" data-act="qAns" data-arg="'+i+'"><div class="mini" data-mini="'+o.clock.h+':'+o.clock.m+'::'+(q.style||'')+'"></div></button>' : '<button class="opt" data-act="qAns" data-arg="'+i+'">'+o.html+'</button>'; }).join('')+'</div>';
     if(st.mode!=='challenge' && (q.hintClock||q.clocks||q.type==='set'||q.listen)) h+='<div class="center"><button class="hintbtn" id="qHint" data-act="qHint">💡 '+esc(T('hint'))+'</button></div>';
     h+='<div id="qFb"></div></div>';
     $('sc-quiz').innerHTML=h;
     mountMinis($('sc-quiz'));
     if(q.clock) st.clock=Clock.create($('qClock'),Object.assign({},q.clock,{animate:true}));
     if(q.twoClocks){ Clock.create($('qA'),{h:q.twoClocks[0].h,m:q.twoClocks[0].m,mini:true}); Clock.create($('qB'),{h:q.twoClocks[1].h,m:q.twoClocks[1].m,mini:true}); }
-    if(q.type==='set') st.clock=Clock.create($('qClock'),{h:q.start.h,m:q.start.m,interactive:true,snap:q.snap,lockMinute:q.lockMinute,onChange:function(){Snd.play('tick');}});
+    if(q.type==='set') st.clock=Clock.create($('qClock'),{h:q.start.h,m:q.start.m,interactive:true,snap:q.snap,lockMinute:q.lockMinute,style:q.style||undefined,onChange:function(){Snd.play('tick');}});
     if(q.type==='type') typed();
     if(q.listen) setTimeout(function(){ if(st&&cur()===q) Voice.sayTime(q.listen.h,q.listen.m); },350);
   }
@@ -1314,8 +1554,9 @@ var QZ=(function(){
     $('qTyped').innerHTML=out; }
   function key(k){ if(st.answered)return; Snd.play('tap'); if(k==='del') st.typed=(st.typed||'').slice(0,-1); else if((st.typed||'').length<4) st.typed=(st.typed||'')+k; typed(); }
   function record(ok){ st.done++; if(ok)st.ok++; var P=App.P; P.answered++; if(ok)P.correct++;
-    var d=new Date(), day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-    if(P.lastDay!==day){ var y=new Date(d.getTime()-864e5), yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate(); P.streak = P.lastDay===yd ? (P.streak||0)+1 : 1; P.lastDay=day; }
+    (cur().skills||[]).forEach(function(k){ var h=P.skills[k]||[]; h.push(ok?1:0); if(h.length>8)h=h.slice(-8); P.skills[k]=h; });
+    var day=todayKey();
+    if(P.lastDay!==day){ var yd=dayKey(new Date(Date.now()-864e5)); P.streak = P.lastDay===yd ? (P.streak||0)+1 : 1; P.lastDay=day; }
     App.save(); checkBadges(); }
   function feedback(ok,q,extra){
     st.answered=true; Snd.play(ok?'good':'bad'); vib(ok?30:[60,40,60]);
@@ -1344,7 +1585,7 @@ var QZ=(function(){
   function hint(){ var q=cur(); if(st.answered||st.hint)return; st.hint=true; var hb=$('qHint'); if(hb)hb.disabled=true;
     if(q.hintClock&&st.clock){ st.clock.opt('minuteRing',true); st.clock.opt('arc',true); }
     if(q.type==='set'&&st.clock){ st.clock.opt('minuteRing',true); }
-    if(q.clocks){ document.querySelectorAll('#qOpts [data-mini]').forEach(function(el){ var p=el.getAttribute('data-mini').split(':'); Clock.create(el,{h:+p[0],m:+p[1],mini:true,minuteRing:true}); }); }
+    if(q.clocks){ document.querySelectorAll('#qOpts [data-mini]').forEach(function(el){ var p=el.getAttribute('data-mini').split(':'); Clock.create(el,{h:+p[0],m:+p[1],mini:true,minuteRing:true,style:p[3]||undefined}); }); }
     if(q.listen){ var t=document.querySelector('.qtext'); if(t) t.innerHTML+='<span class="big-t">'+q.big+'</span>'; }
   }
   function sayQ(){ var q=cur(), t=q.sayT||q.target||q.listen; if(t) Voice.sayTime(t.h,t.m); }
@@ -1355,10 +1596,11 @@ var QZ=(function(){
       r.stars=stars; r.newBest = up.best==null||st.ok>up.best; up.best=Math.max(up.best||0,st.ok); up.stars=Math.max(up.stars||0,stars); up.quizzes=(up.quizzes||0)+1; P.units[st.arg]=up; }
     if(st.mode==='exam'){ r.newBest=!(P.exams[st.arg]>=st.ok); P.exams[st.arg]=Math.max(P.exams[st.arg]||0,st.ok); }
     if(st.mode==='challenge'){ r.newBest=st.ok>(P.chBest||0); P.chBest=Math.max(P.chBest||0,st.ok); }
+    if(st.mode==='daily'){ var dk=todayKey(); if(P.daily[dk]==null){ var y=dayKey(new Date(Date.now()-864e5)); P.dStreak = P.dLast===y?(P.dStreak||0)+1:1; P.dLast=dk; } P.daily[dk]=Math.max(P.daily[dk]||0,st.ok); var ks=Object.keys(P.daily).sort(); if(ks.length>60) ks.slice(0,ks.length-60).forEach(function(k){delete P.daily[k];}); r.dStreak=P.dStreak; }
     App.save(); st=null; QZ.result=r; checkBadges();
     show('result',{fromQuiz:true}); if(navStack[navStack.length-1]==='quiz') navStack.pop();
   }
-  function guardLeave(){ if(!st||st.mode==='challenge'||st.mode==='practice'||st.done===0) { clearInterval(tmr); st=null; Voice.stop(); return false; }
+  function guardLeave(){ if(!st||st.mode==='challenge'||st.mode==='practice'||st.mode==='smart'||st.done===0) { clearInterval(tmr); st=null; Voice.stop(); return false; }
     confirmOv(T('leaveQuiz'),T('leave'),function(){ clearInterval(tmr); st=null; Voice.stop(); var p=navStack.pop()||'home'; show(p,{noPush:true}); },true); return true; }
   return {start:start,render:render,answer:answer,check:check,hint:hint,key:key,next:next,finish:finish,sayQ:sayQ,guardLeave:guardLeave,
     listen:function(){ var q=cur(); if(q.listen) Voice.sayTime(q.listen.h,q.listen.m); }, result:null, active:function(){return !!st;}};
@@ -1374,10 +1616,13 @@ RENDER.result=function(){
     sub=T('resScore',{n:r.ok,t:r.total}); }
   else if(r.mode==='exam'){ var pc=r.ok/r.total; pose=pc>=.8?'medal':pc>=.5?'happy':'think'; title=pc>=.8?T('resPerfect'):pc>=.5?T('resGood'):T('resTry'); h+=Owl.html(pose,'pop'); sub=T('resScore',{n:r.ok,t:r.total}); }
   else if(r.mode==='challenge'){ h+=Owl.html(r.newBest&&r.ok>0?'medal':'happy','pop'); title=T('chDone'); sub=T('chScore',{n:r.ok})+' · '+T('chBest',{n:App.P.chBest}); }
+  else if(r.mode==='daily'){ h+=Owl.html(r.ok>=4?'medal':'happy','pop'); title=T('dailyDone'); sub=T('resScore',{n:r.ok,t:r.total})+' · \uD83D\uDD25 '+T('dStreakN',{n:r.dStreak||1}); r.newBest=false; }
+  else if(r.mode==='smart'){ h+=Owl.html(r.ok>=8?'medal':'happy','pop'); title=T('smartDone'); sub=T('resScore',{n:r.ok,t:r.total}); r.newBest=false; }
   else { h+=Owl.html('happy','pop'); title=T('practiceDone'); sub=T('resScore',{n:r.ok,t:r.done}); }
   h+='<h2>'+esc(title)+'</h2><p class="muted">'+esc(sub)+(r.newBest&&r.mode!=='practice'?' · 🎉 '+esc(T('newBest')):'')+'</p>';
   h+='<div class="navrow"><button class="btn" data-act="again">'+esc(T('again'))+'</button>';
   if(r.mode==='unit'){ var idx=UNITS.findIndex(function(u){return u.id===r.arg;}); if(r.stars>0&&idx<UNITS.length-1) h+='<button class="btn pri" data-act="openUnit" data-arg="'+UNITS[idx+1].id+'">'+esc(T('nextUnit'))+'</button>'; else if(!r.stars) h+='<button class="btn pri" data-act="lesson">'+esc(T('reviewLesson'))+'</button>'; }
+  if(r.mode==='daily') h=h.replace('<button class="btn" data-act="again">'+esc(T('again'))+'</button>','<button class="btn" data-act="smartGo">\uD83E\uDDE0 '+esc(T('smart'))+'</button>');
   h+='</div><button class="btn wide" data-act="go" data-arg="home" style="margin-top:.2rem">'+esc(T('home'))+'</button></div>';
   $('sc-result').innerHTML=h; if(r.mode==='unit'&&r.stars>0||r.newBest) Snd.play('win');
 };
@@ -1393,9 +1638,10 @@ RENDER.play=function(o){
     '<div class="ctrls"><button data-act="pl" data-arg="-60">−1h</button><button data-act="pl" data-arg="-5">−5m</button><button data-act="pl" data-arg="5">+5m</button><button data-act="pl" data-arg="60">+1h</button>'+
     '<button data-act="pl" data-arg="-1">−1m</button><button data-act="pl" data-arg="1">+1m</button><button data-act="plRand">🎲</button><button data-act="plNow" class="'+(PL.live?'on':'')+'">⌚</button></div>'+
     '<div class="toggles">'+chips.map(function(c){return '<button class="chip'+(PL[c[0]]?' on':'')+'" data-act="plTog" data-arg="'+c[0]+'">'+esc(T(c[1]))+'</button>';}).join('')+
-    '<button class="chip'+(App.S.h24?' on':'')+'" data-act="plTog" data-arg="h24">24h</button></div></div>';
+    '<button class="chip'+(App.S.h24?' on':'')+'" data-act="plTog" data-arg="h24">24h</button></div>'+
+    '<div class="toggles">'+['classic','roman','quarters','none','station'].map(function(k){return '<button class="chip'+((PL.style||'classic')===k?' on':'')+'" data-act="plStyle" data-arg="'+k+'">'+esc(T('st_'+k))+'</button>';}).join('')+'</div></div>';
   $('sc-play').innerHTML=h;
-  PL.clock=Clock.create($('plClock'),{h:PL.h,m:PL.m,interactive:true,snap:1,minuteRing:PL.ring,seconds:PL.live,dayIcon:true,animate:true,
+  PL.clock=Clock.create($('plClock'),{h:PL.h,m:PL.m,interactive:true,snap:1,minuteRing:PL.ring,style:PL.style,seconds:PL.live,dayIcon:true,animate:true,
     onChange:function(H,M){ if(PL.live){PL.live=false;clearInterval(PL.timer);PL.clock.opt('seconds',false);} PL.h=H;PL.m=M; Snd.play('tick'); plInfo(); },
     onEnd:function(){ if(PL.auto) Voice.sayTime(PL.h,PL.m,true); }});
   clearInterval(PL.timer);
@@ -1422,12 +1668,12 @@ RENDER.exam=function(){
 };
 
 /* ---------- progress, badges, certificate ---------- */
-var BADGES=[['first_lesson','📖'],['first_quiz','✅'],['three_stars','⭐'],['half_path','🧭'],['all_units','🏆'],['answers100','💯'],['challenge20','⚡'],['streak7','🔥'],['exam_adv','🎓'],['night_owl','🦉'],['set_master','🕰️'],['all_stars','👑']];
+var BADGES=[['first_lesson','📖'],['first_quiz','✅'],['three_stars','⭐'],['half_path','🧭'],['all_units','🏆'],['answers100','💯'],['challenge20','⚡'],['streak7','🔥'],['exam_adv','🎓'],['night_owl','🦉'],['set_master','🕰️'],['all_stars','👑'],['daily7','📅'],['memory','🧩'],['dayorder','🌞'],['realclock','🏠']];
 function checkBadges(){ var P=App.P, b=P.badges, got=[];
   var passed=UNITS.filter(function(u){return (unitP(u.id).stars||0)>0;}).length, three=UNITS.filter(function(u){return unitP(u.id).stars===3;}).length;
   var cond={first_lesson:Object.keys(P.lessons).length>0, first_quiz:UNITS.some(function(u){return unitP(u.id).quizzes>0;}), three_stars:three>0, half_path:passed>=5,
     all_units:passed===UNITS.length, answers100:P.correct>=100, challenge20:(P.chBest||0)>=20, streak7:(P.streak||0)>=7, exam_adv:(P.exams.adv||0)>=16,
-    night_owl:new Date().getHours()>=22&&P.answered>0, set_master:(P.setOk||0)>=25, all_stars:three===UNITS.length};
+    night_owl:new Date().getHours()>=22&&P.answered>0, set_master:(P.setOk||0)>=25, all_stars:three===UNITS.length, daily7:(P.dStreak||0)>=7, memory:!!(P.games.memWins), dayorder:!!(P.games.dayPerfect), realclock:(P.games.realOk||0)>=3};
   BADGES.forEach(function(x){ if(cond[x[0]]&&!b[x[0]]){ b[x[0]]=Date.now(); got.push(x); } });
   if(got.length){ App.save(); setTimeout(function(){ got.forEach(function(x){ var d=openOv('<div class="center">'+Owl.html('medal','pop')+'<div style="font-size:3rem">'+x[1]+'</div><h2>'+esc(T('newBadge'))+'</h2><p><b>'+esc(T('b_'+x[0]))+'</b><br><span class="muted">'+esc(T('bd_'+x[0]))+'</span></p><button class="btn pri wide" data-act="ovClose">'+esc(T('great'))+'</button></div>','mid'); d.querySelector('.owl').style.cssText='width:7rem;margin:0 auto'; }); },700); }
 }
@@ -1436,12 +1682,15 @@ RENDER.progress=function(){
   var h=hdr(T('progress'))+'<div class="wrap"><div class="stat" style="margin-top:1rem"><div><b>'+totalStars()+'</b><span>'+esc(T('stStars'))+'</span></div><div><b>'+P.correct+'</b><span>'+esc(T('stCorrect'))+'</span></div><div><b>'+acc+'%</b><span>'+esc(T('stAcc'))+'</span></div><div><b>'+(P.streak||0)+'</b><span>'+esc(T('stStreak'))+'</span></div><div><b>'+(P.chBest||0)+'</b><span>'+esc(T('stCh'))+'</span></div><div><b>'+Object.keys(P.badges).length+'/'+BADGES.length+'</b><span>'+esc(T('stBadges'))+'</span></div></div>';
   h+='<div class="card"><h3>'+esc(T('path'))+'</h3>'+UNITS.map(function(u,i){var p=unitP(u.id);return '<div class="kv"><span>'+(i+1)+'. '+esc(TL(u.title))+'</span>'+starsHTML(p.stars||0)+'</div>';}).join('')+'</div>';
   h+='<div class="card"><h3>'+esc(T('badges'))+'</h3><div class="badges">'+BADGES.map(function(x){var on=!!P.badges[x[0]];return '<div class="bdg'+(on?' on':'')+'" title="'+esc(T('bd_'+x[0]))+'"><i>'+x[1]+'</i>'+esc(T('b_'+x[0]))+'</div>';}).join('')+'</div></div>';
+  var wl=Q.weakList(P.skills).slice(0,4);
+  h+='<div class="card"><h3>🧠 '+esc(T('weakTitle'))+'</h3>'+(wl.length? wl.map(function(x){return '<div class="kv"><span>'+esc(T('sk_'+x.k))+'</span><b>'+esc(T('weakN',{e:x.err,n:x.n}))+'</b></div>';}).join('')+'<button class="btn wide" style="margin-top:.6rem" data-act="smartGo">🧠 '+esc(T('smart'))+'</button>' : '<p class="muted" style="margin:0">'+esc(T('weakNone'))+'</p>')+'</div>';
+  h+='<div class="card"><h3>📤 '+esc(T('report'))+'</h3><p class="muted" style="margin-top:0">'+esc(T('reportSub'))+'</p><div class="row"><button class="btn" data-act="reportShare">💬 '+esc(T('reportSend'))+'</button><button class="btn" data-act="reportPrint">🖨 '+esc(T('reportPdf'))+'</button></div></div>';
   h+='<div class="card"><h3>🎓 '+esc(T('certificate'))+'</h3><p class="muted">'+esc(all?T('certReady'):T('certLocked',{n:UNITS.length}))+'</p><button class="btn wide" data-act="cert"'+(all?'':' disabled')+'>'+esc(T('printCert'))+'</button></div>';
   $('sc-progress').innerHTML=h+'</div>';
 };
 function printHTML(html){ var f=document.createElement('iframe'); f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
   var d=f.contentWindow.document; d.open(); d.write(html); d.close(); setTimeout(function(){ try{f.contentWindow.focus();f.contentWindow.print();}catch(e){toast(T('printFail'));} setTimeout(function(){f.remove();},2000); },500); }
-function certificate(){ var nm=App.S.name||T('learner'), dt=new Date().toLocaleDateString(App.lang==='he'?'he-IL':App.lang);
+function certificate(){ var nm=App.prof().name||T('learner'), dt=new Date().toLocaleDateString(App.lang==='he'?'he-IL':App.lang);
   var dir=RTL[App.lang]?'rtl':'ltr', img=new URL('tiki-medal.webp',location.href).href;
   printHTML('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>ClockNest</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;text-align:center;color:#1d2433}.b{border:10px double #d4af37;padding:28px;height:170mm;box-sizing:border-box}h1{font-size:46px;margin:6px 0;color:#b8860b}h2{font-size:34px;margin:10px 0}p{font-size:20px}img{width:120px}small{color:#777}</style></head><body><div class="b"><img src="'+img+'"><h1>'+esc(T('certTitle'))+'</h1><p>'+esc(T('certGiven'))+'</p><h2>'+esc(nm)+'</h2><p>'+esc(T('certText'))+'</p><p>★ '+totalStars()+' / '+(UNITS.length*3)+'</p><p><small>'+esc(T('certBy'))+' · '+esc(dt)+' · ClockNest · AppNest</small></p></div></body></html>'); }
 
@@ -1449,7 +1698,8 @@ function certificate(){ var nm=App.S.name||T('learner'), dt=new Date().toLocaleD
 function sw(on,act){ return '<button class="sw'+(on?' on':'')+'" data-act="'+act+'" role="switch" aria-checked="'+(on?'true':'false')+'"></button>'; }
 RENDER.settings=function(){
   var S=App.S, h=hdr(T('settings'))+'<div class="wrap">';
-  h+='<div class="card"><div class="set-row"><label for="stName">'+esc(T('userName'))+'<small>'+esc(T('userNameSub'))+'</small></label><input type="text" id="stName" maxlength="30" value="'+esc(S.name)+'" style="width:10rem"></div>';
+  h+='<div class="card"><div class="set-row"><label for="stName">'+esc(T('userName'))+'<small>'+esc(T('userNameSub'))+'</small></label><input type="text" id="stName" maxlength="30" value="'+esc(App.prof().name)+'" style="width:10rem"></div>';
+  h+='<div class="set-row"><label>'+esc(T('learners'))+'<small>'+esc(T('learnersSub',{n:App.profiles().length}))+'</small></label><button class="btn sm" data-act="profiles">'+App.prof().av+' '+esc(T('manage'))+'</button></div>';
   h+='<div class="set-row"><label for="stLang">'+esc(T('language'))+'</label><select id="stLang">'+[['he','עברית'],['en','English'],['ru','Русский'],['es','Español'],['ar','العربية']].map(function(l){return '<option value="'+l[0]+'"'+(S.lang===l[0]?' selected':'')+'>'+l[1]+'</option>';}).join('')+'</select></div>';
   h+='<div class="set-row"><label>'+esc(T('theme'))+'</label><button class="btn sm" data-act="theme">🎨 '+esc(T(THEMES[S.theme].n))+'</button></div>';
   h+='<div class="set-row"><label>'+esc(T('dayMode'))+'</label>'+sw(S.day,'tgDay')+'</div></div>';
@@ -1464,7 +1714,7 @@ RENDER.settings=function(){
   h+='<div class="card"><div class="links"><button class="btn" data-act="guide">🧭 '+esc(T('guide'))+'</button><button class="btn" data-act="go" data-arg="about">ℹ️ '+esc(T('about'))+'</button><a class="btn" href="privacy_policy.html" target="_blank" rel="noopener" style="text-decoration:none">🔒 '+esc(T('privacy'))+'</a><button class="btn" data-act="resetAll" style="border-color:var(--bad);color:var(--bad)">🗑 '+esc(T('resetAll'))+'</button></div></div>';
   h+='<div class="foot">ClockNest v'+VERSION+'</div></div>';
   $('sc-settings').innerHTML=h;
-  $('stName').addEventListener('input',function(e){ App.S.name=e.target.value.trim().slice(0,30); App.save(); });
+  $('stName').addEventListener('input',function(e){ App.prof().name=e.target.value.trim().slice(0,30); App.save(); });
   $('stLang').addEventListener('change',function(e){ App.S.lang=e.target.value; App.save(); applyTheme(); show('settings',{noPush:true}); });
   $('stRate').addEventListener('change',function(e){ App.S.rate=+e.target.value; App.save(); Voice.sayTime(10,15); });
   $('impFile').addEventListener('change',importFile);
@@ -1489,14 +1739,14 @@ function guideStep(){ var b=$('guideBox'); if(!b)return; var g=GUIDE[gi], last=g
   b.innerHTML=Owl.html(g[0])+'<p>'+esc(T(g[1]))+'</p><div class="dots">'+GUIDE.map(function(_,i){return '<i class="'+(i===gi?'on':'')+'"></i>';}).join('')+'</div><div class="row"><button class="btn" data-act="guideSkip">'+esc(T('skip'))+'</button><button class="btn pri" data-act="guideNext">'+esc(last?T('letsGo'):T('next'))+'</button></div>'; }
 
 /* ---------- backup ---------- */
-function exportData(){ var data={app:'ClockNest',version:VERSION,date:new Date().toISOString(),user:App.S.name||'',S:App.S,P:App.P};
+function exportData(){ var all=App.exportAll(), data={app:'ClockNest',version:VERSION,date:new Date().toISOString(),user:App.prof().name||'',S:all.S,profiles:all.profiles,cur:all.cur};
   var b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}), a=document.createElement('a'), d=new Date();
-  a.href=URL.createObjectURL(b); a.download='clocknest-backup-'+(App.S.name?App.S.name.replace(/[^\w֐-׿]+/g,'_')+'-':'')+d.getFullYear()+'-'+TW.pad(d.getMonth()+1)+'-'+TW.pad(d.getDate())+'.json';
+  a.href=URL.createObjectURL(b); a.download='clocknest-backup-'+(App.prof().name?App.prof().name.replace(/[^\w֐-׿]+/g,'_')+'-':'')+d.getFullYear()+'-'+TW.pad(d.getMonth()+1)+'-'+TW.pad(d.getDate())+'.json';
   document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500); toast(T('exported')); }
 function importFile(e){ var f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f)return;
   var r=new FileReader(); r.onload=function(){ var o=App.safeParse(r.result,null);
-    if(!o||o.app!=='ClockNest'||!o.P||typeof o.P!=='object'){ toast(T('importBad')); return; }
-    confirmOv(T('importConfirm'),T('importBtn'),function(){ App.reset(o.P); App.setS(Object.assign({},o.S||{},{guideSeen:true})); applyTheme(); toast(T('imported')); show('home'); }); };
+    if(!o||o.app!=='ClockNest'||!((o.P&&typeof o.P==='object')||Array.isArray(o.profiles))){ toast(T('importBad')); return; }
+    confirmOv(T('importConfirm'),T('importBtn'),function(){ App.importAll(o); applyTheme(); toast(T('imported')); show('home'); }); };
   r.readAsText(f); }
 
 /* ---------- actions (one delegated listener) ---------- */
@@ -1531,17 +1781,252 @@ var ACT={
   pl:function(d){ plMove(+d); }, plRand:function(){ PL.live=false; clearInterval(PL.timer); PL.clock.opt('seconds',false); PL.h=Math.floor(Math.random()*24); PL.m=Math.floor(Math.random()*12)*5; PL.clock.set(PL.h,PL.m,true); plInfo(); if(PL.auto)Voice.sayTime(PL.h,PL.m,true); },
   plNow:function(){ RENDER.play({now:true}); },
   plSay:function(){ Voice.sayTime(PL.h,PL.m,true); },
+  plStyle:function(k){ PL.style=k==='classic'?undefined:k; RENDER.play(); },
+  smartGo:function(){ if(!Q.weakList(App.P.skills).length) toast(T('smartNoData'),3000); QZ.start('smart'); },
+  dailyGo:function(){ if(App.P.daily[todayKey()]!=null){ toast(T('dailyTomorrow')); return; } QZ.start('daily'); },
   plTog:function(k){ if(k==='h24'){ App.S.h24=!App.S.h24; App.save(); } else PL[k]=!PL[k]; RENDER.play(); },
   cert:certificate,
   export:exportData, import:function(){ $('impFile').click(); },
   resetAll:function(){ confirmOv(T('resetQ1'),T('continue'),function(){ setTimeout(function(){ confirmOv(T('resetQ2'),T('deleteAll'),function(){ App.reset(); toast(T('resetDone')); show('home'); },true); },550); },true); },
   guide:openGuide, guideNext:function(){ if(gi<GUIDE.length-1){gi++;guideStep();} else closeOv(topOverlay()); }, guideSkip:function(){ closeOv(topOverlay()); },
-  share:function(){ var url=location.href.split('#')[0], txt=T('shareText')+(App.S.name?' — '+App.S.name:'');
+  share:function(){ var url=location.href.split('#')[0], txt=T('shareText')+(App.prof().name?' — '+App.prof().name:'');
     if(navigator.share) navigator.share({title:'ClockNest',text:txt,url:url}).catch(function(){});
     else if(navigator.clipboard) navigator.clipboard.writeText(txt+' '+url).then(function(){toast(T('copied'));}); }
 };
 document.addEventListener('click',function(e){ var el=e.target.closest('[data-act]'); if(!el||el.disabled)return; var f=ACT[el.getAttribute('data-act')]; if(f){ e.preventDefault(); f(el.getAttribute('data-arg'),el); } });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(topOverlay())closeOv(topOverlay()); else if(!isTab(curSc))uiBack(); } });
+
+
+/* ClockNest 1.1 · profiles, timer, games, parents & teachers */
+SC_NAME.timer='timer'; SC_NAME.games='games'; SC_NAME.memory='memory'; SC_NAME.dayorder='dayOrder'; SC_NAME.realclock='realClock'; SC_NAME.parents='parents'; SC_NAME.sheets='sheets';
+
+/* ===================== learners (profiles) ===================== */
+function openProfiles(){
+  var list=App.profiles(), me=App.prof().id;
+  var h='<h2>👨‍👩‍👧 '+esc(T('learners'))+'</h2><p class="muted" style="margin-top:0">'+esc(T('learnersHelp'))+'</p>'+
+    list.map(function(p){ var st=0; UNITS.forEach(function(u){ st+=(p.P.units[u.id]||{}).stars||0; });
+      return '<div class="prow'+(p.id===me?' on':'')+'"><button class="pbtn" data-act="pfSwitch" data-arg="'+p.id+'"><span class="pav">'+p.av+'</span><span><b>'+esc(p.name||T('learner'))+'</b><small>⭐ '+st+(p.id===me?' · '+esc(T('current')):'')+'</small></span></button><button class="ibtn" data-act="pfEdit" data-arg="'+p.id+'" aria-label="'+esc(T('edit'))+'">✏️</button></div>'; }).join('')+
+    '<button class="btn wide" data-act="pfEdit" data-arg="" style="margin-top:.6rem">➕ '+esc(T('addLearner'))+'</button>';
+  openOv(h);
+}
+function openProfileEdit(id){
+  var p=id?App.profiles().filter(function(x){return x.id===id;})[0]:null, av=p?p.av:App.AVATARS[App.profiles().length%App.AVATARS.length];
+  var h='<h2>'+esc(p?T('editLearner'):T('addLearner'))+'</h2><label class="muted">'+esc(T('userName'))+'</label><input type="text" id="pfName" maxlength="30" value="'+esc(p?p.name:'')+'" style="width:100%;margin:.3rem 0 .8rem">'+
+    '<div class="avs">'+App.AVATARS.map(function(a){return '<button class="av'+(a===av?' on':'')+'" data-act="pfAv" data-arg="'+a+'">'+a+'</button>';}).join('')+'</div>'+
+    '<div class="row" style="margin-top:.9rem"><button class="btn" data-act="ovClose">'+esc(T('cancel'))+'</button><button class="btn pri" data-act="pfSave" data-arg="'+(id||'')+'">'+esc(T('save'))+'</button></div>'+
+    (p&&App.profiles().length>1?'<button class="btn wide" data-act="pfDel" data-arg="'+id+'" style="margin-top:.6rem;border-color:var(--bad);color:var(--bad)">🗑 '+esc(T('deleteLearner'))+'</button>':'');
+  var d=openOv(h,'mid'); d._av=av;
+}
+ACT.profiles=openProfiles;
+ACT.pfSwitch=function(id){ App.switchTo(id); closeOv(topOverlay()); toast(T('hello')+' '+(App.prof().name||T('learner'))+' '+App.prof().av); show('home'); };
+ACT.pfEdit=function(id){ openProfileEdit(id); };
+ACT.pfAv=function(a,el){ var d=topOverlay(); d._av=a; d.querySelectorAll('.av').forEach(function(b){b.classList.toggle('on',b===el);}); };
+ACT.pfSave=function(id){ var d=topOverlay(), nm=(d.querySelector('#pfName').value||'').trim();
+  if(id) App.updateProfile(id,nm,d._av); else App.addProfile(nm,d._av);
+  while(ovs.length) closeOv(topOverlay()); toast(T('saved')); show(curSc==='settings'?'settings':'home',{noPush:true}); };
+ACT.pfDel=function(id){ var p=App.profiles().filter(function(x){return x.id===id;})[0];
+  confirmOv(T('deleteLearnerQ',{n:(p&&p.name)||T('learner')}),T('deleteAll'),function(){ App.removeProfile(id); while(ovs.length) closeOv(topOverlay()); toast(T('deleted')); show('home'); },true); };
+
+/* ===================== visual timer ===================== */
+var Timer=(function(){
+  var iv=0, lock=null;
+  function st(){ return App.S.timer||null; }
+  function left(){ var t=st(); if(!t)return 0; return Math.max(0, t.paused? t.left : t.end-Date.now()); }
+  function running(){ var t=st(); return !!(t&&!t.paused&&left()>0); }
+  function fmt(ms){ var s=Math.ceil(ms/1000), m=Math.floor(s/60); return m+':'+TW.pad(s%60); }
+  function leftText(){ return T('timerLeft',{t:fmt(left())}); }
+  function labelText(){ var t=st(); return t&&t.lab? T('act_'+t.lab) : T('timer'); }
+  function start(min,lab){ App.S.timer={end:Date.now()+min*60000,dur:min*60000,lab:lab||'',paused:false}; App.save(); loop(); wake(true); }
+  function pause(){ var t=st(); if(!t)return; if(t.paused){ t.end=Date.now()+t.left; t.paused=false; wake(true); } else { t.left=left(); t.paused=true; wake(false); } App.save(); loop(); }
+  function reset(){ App.S.timer=null; App.save(); clearInterval(iv); wake(false); }
+  function loop(){ clearInterval(iv); iv=setInterval(function(){ var t=st(); if(!t){clearInterval(iv);return;}
+      if(!t.paused&&left()<=0){ clearInterval(iv); done(); return; } if(curSc==='timer') drawTimer(); },250); if(curSc==='timer') drawTimer(); }
+  function done(){ var t=st(), lab=t&&t.lab; App.S.timer=null; App.save(); wake(false);
+    [0,900,1800].forEach(function(d){ setTimeout(function(){ Snd.play('win'); },d); }); vib([300,150,300,150,500]);
+    Voice.say(lab?T('timerEndSayL',{l:T('act_'+lab)}):T('timerEndSay'));
+    var o=openOv('<div class="center">'+Owl.html('happy','pop')+'<h2>⏰ '+esc(T('timerEnd'))+'</h2><p>'+esc(lab?T('act_'+lab):'')+'</p><button class="btn pri wide" data-act="ovClose">'+esc(T('great'))+'</button></div>','mid');
+    o.querySelector('.owl').style.cssText='width:8rem;margin:0 auto';
+    if(curSc==='timer') drawTimer(); }
+  function wake(on){ try{ if(on&&navigator.wakeLock&&!lock){ navigator.wakeLock.request('screen').then(function(l){lock=l; l.addEventListener('release',function(){lock=null;});}).catch(function(){}); }
+    if(!on&&lock){ lock.release(); lock=null; } }catch(e){} }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&running()) wake(true); });
+  if(st()&&!st().paused){ if(left()<=0) App.S.timer=null; else loop(); }
+  return {start:start,pause:pause,reset:reset,left:left,running:running,leftText:leftText,labelText:labelText,fmt:fmt,st:st};
+})();
+var TM={min:10,lab:'',dragging:false};
+var TM_ACTS=[['sleep','🛏️'],['play','🎮'],['homework','📚'],['shower','🚿'],['meal','🍽️'],['screen','📱'],['other','✨']];
+RENDER.timer=function(){
+  var t=Timer.st();
+  var h=hdr(T('timer'))+'<div class="wrap"><p class="muted center" style="margin:.6rem 0">'+esc(T('timerIntro'))+'</p>'+
+    '<div class="clockbox lg" id="tmDial"></div><div class="center"><div class="tm-left" id="tmLeft"></div><div class="muted" id="tmEnd"></div></div>';
+  if(!t){
+    h+='<div class="toggles">'+[1,5,10,15,20,30,45,60].map(function(m){return '<button class="chip'+(TM.min===m?' on':'')+'" data-act="tmMin" data-arg="'+m+'">'+m+' '+esc(T('minShort'))+'</button>';}).join('')+'</div>'+
+       '<div class="toggles">'+TM_ACTS.map(function(a){return '<button class="chip'+(TM.lab===a[0]?' on':'')+'" data-act="tmLab" data-arg="'+a[0]+'">'+a[1]+' '+esc(T('act_'+a[0]))+'</button>';}).join('')+'</div>'+
+       '<button class="btn pri wide" data-act="tmStart" style="font-size:1.2rem">▶ '+esc(T('timerStart'))+'</button>';
+  } else h+='<div class="navrow"><button class="btn" data-act="tmReset">⏹ '+esc(T('timerStop'))+'</button><button class="btn pri" data-act="tmPause">'+(t.paused?'▶ '+esc(T('timerResume')):'⏸ '+esc(T('timerPause')))+'</button></div>';
+  h+='<p class="muted center" style="font-size:.85rem">'+esc(T('timerNote'))+'</p></div>';
+  $('sc-timer').innerHTML=h; drawTimer(true);
+  if(!t){ var dial=$('tmDial').firstChild; dial.addEventListener('pointerdown',tmDown); dial.addEventListener('pointermove',tmMove); dial.addEventListener('pointerup',function(){TM.dragging=false;}); dial.addEventListener('pointercancel',function(){TM.dragging=false;}); dial.style.touchAction='none'; }
+};
+function tmAngle(e){ var svg=$('tmDial').firstChild, p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; var q=p.matrixTransform(svg.getScreenCTM().inverse()); var a=Math.atan2(q.x,-q.y)*180/Math.PI; return a<0?a+360:a; }
+function tmDown(e){ TM.dragging=true; try{e.target.setPointerCapture(e.pointerId);}catch(x){} tmMove(e); }
+function tmMove(e){ if(!TM.dragging)return; var m=Math.round(tmAngle(e)/6); if(m<1)m=60; if(m!==TM.min){ TM.min=m; Snd.play('tick'); drawTimer(); document.querySelectorAll('[data-act=tmMin]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-arg')===m);}); } }
+function drawTimer(full){
+  var host=$('tmDial'); if(!host)return; var t=Timer.st(), ms=t?Timer.left():TM.min*60000, min=ms/60000;
+  var R=100, a=Math.min(359.99,min/60*360), sector='';
+  if(min>0){ var rad=(a-90)*Math.PI/180, x=Math.round(R*Math.cos(rad)*100)/100, y=Math.round(R*Math.sin(rad)*100)/100;
+    sector= a>=359.9? '<circle r="'+R+'" class="tm-sec"/>' : '<path class="tm-sec" d="M0,0 L0,'+(-R)+' A'+R+','+R+' 0 '+(a>180?1:0)+' 1 '+x+','+y+' Z"/>'; }
+  var ticks=''; for(var i=0;i<60;i++){ var big=i%5===0, an=(i*6-90)*Math.PI/180, r1=R-(big?12:6); ticks+='<line class="'+(big?'ck-tk5':'ck-tk')+'" x1="'+(r1*Math.cos(an)).toFixed(1)+'" y1="'+(r1*Math.sin(an)).toFixed(1)+'" x2="'+((R-2)*Math.cos(an)).toFixed(1)+'" y2="'+((R-2)*Math.sin(an)).toFixed(1)+'"/>'; }
+  var nums=''; for(var k=0;k<12;k++){ var an2=(k*30-90)*Math.PI/180; nums+='<text class="ck-mr" style="font-size:12px" x="'+(116*Math.cos(an2)).toFixed(1)+'" y="'+(116*Math.sin(an2)).toFixed(1)+'">'+(k*5)+'</text>'; }
+  if(full||!host.firstChild){ host.innerHTML='<svg class="clock" viewBox="-128 -128 256 256"><circle class="ck-rim" r="105"/><circle class="ck-face" r="100"/><g id="tmSec"></g>'+ticks+nums+'<circle class="ck-cap" r="9"/></svg>'; }
+  host.querySelector('#tmSec').innerHTML=sector;
+  var l=$('tmLeft'); if(l) l.textContent=Timer.fmt(ms);
+  var e=$('tmEnd'); if(e){ var end=new Date((t&&!t.paused?t.end:Date.now()+ms)); e.innerHTML= t&&t.paused? esc(T('timerPaused')) : esc(T('timerEnds'))+' '+Q.tb(App.S.h24?Q.d24(end.getHours(),end.getMinutes()):Q.d12(end.getHours(),end.getMinutes()))+' · '+esc(TW.tw(App.lang,end.getHours(),end.getMinutes()).main); }
+}
+ACT.tmMin=function(m){ TM.min=+m; RENDER.timer(); };
+ACT.tmLab=function(l){ TM.lab=TM.lab===l?'':l; RENDER.timer(); };
+ACT.tmStart=function(){ Timer.start(TM.min,TM.lab); Snd.play('good'); Voice.say(T('timerStartSay',{n:TM.min})); RENDER.timer(); };
+ACT.tmPause=function(){ Timer.pause(); RENDER.timer(); };
+ACT.tmReset=function(){ confirmOv(T('timerStopQ'),T('timerStop'),function(){ Timer.reset(); RENDER.timer(); }); };
+
+/* ===================== games hub ===================== */
+RENDER.games=function(){
+  var G=App.P.games;
+  var cards=[['dayorder','🌞','dayOrder','dayOrderSub',G.dayBest!=null?T('bestTries',{n:G.dayBest}):''],
+    ['memory','🧩','memory','memorySub',''],['realclock','🏠','realClock','realClockSub',G.realOk?T('realOkN',{n:G.realOk}):'']];
+  var h=hdr(T('games'))+'<div class="wrap">'+cards.map(function(c){return '<button class="unit" data-act="go" data-arg="'+c[0]+'"><span style="font-size:2.2rem">'+c[1]+'</span><div class="u-t"><b>'+esc(T(c[2]))+'</b><span>'+esc(T(c[3]))+'</span></div>'+(c[4]?'<span class="stars" style="font-size:.85rem">'+esc(c[4])+'</span>':'')+'</button>';}).join('')+'</div>';
+  $('sc-games').innerHTML=h;
+};
+
+/* ----- Tiki's day: put the scenes in order ----- */
+var DAY=[['wake',7,0],['breakfast',7,30],['school',8,0],['lunch',13,0],['play',16,30],['dinner',19,0],['teeth',20,30],['sleep',21,0]];
+var DO={pool:[],slots:[],tries:0,checked:false,won:false};
+RENDER.dayorder=function(o){ if(!o||!o.keep){ DO={pool:Q.shuffle(DAY.map(function(d){return d[0];})),slots:[],tries:0,checked:false,won:false}; } drawDay(); };
+function drawDay(){
+  var h=hdr(T('dayOrder'))+'<div class="wrap"><div class="les-top">'+Owl.html(DO.won?'happy':'point')+'<div class="bubble">'+esc(DO.won?T('dayWon'):T('dayIntro'))+'</div></div>';
+  h+='<div class="dslots">'; for(var i=0;i<DAY.length;i++){ var k=DO.slots[i], cls=''; if(DO.checked&&k) cls= k===DAY[i][0]?' ok':' no';
+    h+='<button class="dslot'+cls+'" data-act="dayUn" data-arg="'+i+'"'+(DO.won?' disabled':'')+'><span class="dn">'+(i+1)+'</span>'+(k?'<img src="scene-'+k+'.webp" alt="'+esc(T('sc_'+k))+'">':'')+(DO.won?'<div class="mini" data-mini="'+DAY[i][1]+':'+DAY[i][2]+':d"></div><small><bdi class="t">'+Q.d24(DAY[i][1],DAY[i][2])+'</bdi></small>':'')+'</button>'; }
+  h+='</div>';
+  if(!DO.won){ h+='<div class="dpool">'+DO.pool.map(function(k){return '<button class="dcard" data-act="dayPick" data-arg="'+k+'"><img src="scene-'+k+'.webp" alt=""><small>'+esc(T('dl_'+k))+'</small></button>';}).join('')+'</div>';
+    if(DO.slots.filter(Boolean).length===DAY.length) h+='<button class="btn pri wide" data-act="dayCheck">'+esc(T('check'))+'</button>'; }
+  else h+='<div class="navrow"><button class="btn" data-act="go" data-arg="games">'+esc(T('games'))+'</button><button class="btn pri" data-act="dayAgain">'+esc(T('again'))+'</button></div>';
+  h+='</div>'; $('sc-dayorder').innerHTML=h; mountMinis($('sc-dayorder'));
+}
+ACT.dayPick=function(k){ var i=0; while(DO.slots[i])i++; if(i>=DAY.length)return; DO.slots[i]=k; DO.pool=DO.pool.filter(function(x){return x!==k;}); DO.checked=false; Snd.play('tap'); drawDay(); };
+ACT.dayUn=function(i){ i=+i; var k=DO.slots[i]; if(!k||DO.won)return; DO.slots[i]=null; DO.pool.push(k); DO.checked=false; Snd.play('tap'); drawDay(); };
+ACT.dayCheck=function(){ DO.tries++; DO.checked=true; var ok=DAY.every(function(d,i){return DO.slots[i]===d[0];});
+  if(ok){ DO.won=true; var G=App.P.games; G.dayBest=Math.min(G.dayBest||99,DO.tries); if(DO.tries===1)G.dayPerfect=1; App.save(); checkBadges(); Snd.play('win'); vib(60); Voice.say(T('dayWon')); }
+  else { var n=DAY.filter(function(d,i){return DO.slots[i]===d[0];}).length; Snd.play('bad'); toast(T('dayPartial',{n:n,t:DAY.length}),2600); }
+  drawDay(); };
+ACT.dayAgain=function(){ RENDER.dayorder(); };
+
+/* ----- memory: clock ↔ digital / words ----- */
+var MEM={lvl:null,cards:[],open:[],moves:0,found:0,t0:0,lock:false,iv:0};
+var MEM_LV={easy:{n:6,set:[0,30],fmt:'d'},mid:{n:8,set:[0,15,30,45,10,20,40,50],fmt:'d'},hard:{n:8,set:'1',fmt:'w'}};
+leaving.memory=function(){ clearInterval(MEM.iv); };
+RENDER.memory=function(){
+  if(!MEM.lvl){ var G=App.P.games, h=hdr(T('memory'))+'<div class="wrap"><p class="muted">'+esc(T('memoryIntro'))+'</p>';
+    ['easy','mid','hard'].forEach(function(l){ var b=G['mem_'+l]; h+='<button class="unit" data-act="memGo" data-arg="'+l+'"><span style="font-size:2rem">'+(l==='easy'?'🌱':l==='mid'?'🌿':'🌳')+'</span><div class="u-t"><b>'+esc(T('mem_'+l))+'</b><span>'+esc(T('mem_'+l+'Sub'))+'</span></div>'+(b?'<span class="stars" style="font-size:.85rem">'+esc(T('bestMoves',{n:b}))+'</span>':'')+'</button>'; });
+    $('sc-memory').innerHTML=h+'</div>'; return; }
+  var h2=hdr(T('memory'),'<span class="timer" id="memT">0s</span>')+'<div class="wrap"><div class="qhead"><span class="sc-n">'+esc(T('movesN',{n:MEM.moves}))+'</span><span class="muted">'+esc(T('pairsN',{n:MEM.found,t:MEM.cards.length/2}))+'</span></div><div class="mgrid">'+
+    MEM.cards.map(function(c,i){ var up=c.open||c.done; return '<button class="mcard'+(up?' up':'')+(c.done?' done':'')+'" data-act="memFlip" data-arg="'+i+'">'+(up? (c.kind==='c'?'<div class="mini" data-mini="'+c.h+':'+c.m+'"></div>': c.kind==='d'?'<b class="t">'+Q.d12(c.h,c.m)+'</b>':'<span class="mw">'+esc(TW.tw(App.lang,c.h,c.m).main)+'</span>') : '<img src="logo.webp" alt="">')+'</button>'; }).join('')+'</div></div>';
+  $('sc-memory').innerHTML=h2; mountMinis($('sc-memory'));
+};
+ACT.memGo=function(l){ while(ovs.length)closeOv(topOverlay()); var L=MEM_LV[l], seen={}, ts=[];
+  while(ts.length<L.n){ var h=Q.ri(1,12), m= L.set==='1'? Q.ri(0,59) : Q.pick(L.set), k=h*60+m; if(!seen[k]){ seen[k]=1; ts.push({h:h,m:m}); } }
+  var cards=[]; ts.forEach(function(t,i){ cards.push({id:i,kind:'c',h:t.h,m:t.m}); cards.push({id:i,kind:L.fmt,h:t.h,m:t.m}); });
+  clearInterval(MEM.iv); MEM={lvl:l,cards:Q.shuffle(cards),open:[],moves:0,found:0,t0:Date.now(),lock:false,iv:0};
+  MEM.iv=setInterval(function(){ var e=$('memT'); if(e) e.textContent=Math.floor((Date.now()-MEM.t0)/1000)+'s'; },1000);
+  RENDER.memory(); };
+ACT.memFlip=function(i){ i=+i; var c=MEM.cards[i]; if(MEM.lock||c.open||c.done)return; c.open=true; MEM.open.push(i); Snd.play('tap');
+  if(MEM.open.length===2){ MEM.moves++; var a=MEM.cards[MEM.open[0]], b=MEM.cards[MEM.open[1]];
+    if(a.id===b.id){ a.done=b.done=true; a.open=b.open=false; MEM.open=[]; MEM.found++; Snd.play('good'); vib(30);
+      if(MEM.found===MEM.cards.length/2) return memWin(); }
+    else { MEM.lock=true; setTimeout(function(){ a.open=b.open=false; MEM.open=[]; MEM.lock=false; RENDER.memory(); },1000); } }
+  RENDER.memory(); };
+function memWin(){ clearInterval(MEM.iv); var G=App.P.games, k='mem_'+MEM.lvl, best=!G[k]||MEM.moves<G[k]; G[k]=Math.min(G[k]||999,MEM.moves); G.memWins=(G.memWins||0)+1; App.save(); checkBadges();
+  RENDER.memory(); Snd.play('win'); var secs=Math.floor((Date.now()-MEM.t0)/1000);
+  var o=openOv('<div class="center">'+Owl.html('medal','pop')+'<h2>'+esc(T('memWon'))+'</h2><p>'+esc(T('memStats',{m:MEM.moves,s:secs}))+(best?'<br>🎉 '+esc(T('newBest')):'')+'</p><div class="row"><button class="btn" data-act="memBack">'+esc(T('levels'))+'</button><button class="btn pri" data-act="memGo" data-arg="'+MEM.lvl+'">'+esc(T('again'))+'</button></div></div>','mid');
+  o.querySelector('.owl').style.cssText='width:7rem;margin:0 auto'; }
+ACT.memBack=function(){ while(ovs.length)closeOv(topOverlay()); MEM.lvl=null; clearInterval(MEM.iv); RENDER.memory(); };
+
+/* ----- the clock at home: copy a real clock ----- */
+var RC={clock:null};
+RENDER.realclock=function(){
+  var h=hdr(T('realClock'))+'<div class="wrap"><div class="les-top">'+Owl.html('point')+'<div class="bubble">'+esc(T('realIntro'))+'</div></div>'+
+    '<div class="clockbox lg" id="rcClock"></div><div id="rcFb"></div><button class="btn pri wide" data-act="rcCheck">'+esc(T('check'))+'</button></div>';
+  $('sc-realclock').innerHTML=h;
+  RC.clock=Clock.create($('rcClock'),{h:12,m:0,interactive:true,snap:1,minuteRing:true,animate:true,onChange:function(){Snd.play('tick');}});
+};
+ACT.rcCheck=function(){ var g=RC.clock.get(), d=new Date(), now=(d.getHours()%12)*60+d.getMinutes(), mine=(g.h%12)*60+g.m, diff=Math.abs(now-mine); diff=Math.min(diff,720-diff);
+  var ok=diff<=2, G=App.P.games;
+  if(ok){ G.realOk=(G.realOk||0)+1; App.save(); checkBadges(); Snd.play('win'); vib(40); }
+  else { Snd.play('bad'); RC.clock.set(d.getHours(),d.getMinutes(),true); }
+  $('rcFb').innerHTML='<div class="fb '+(ok?'ok':'no')+' pop">'+Owl.html(ok?'happy':'think')+'<div><b>'+esc(ok?T('realOk'):T('realNo'))+'</b><div>'+esc(T('realNow'))+' '+Q.tb(Q.d12(d.getHours(),d.getMinutes()))+' · '+esc(TW.tw(App.lang,d.getHours(),d.getMinutes()).main)+(ok?'':'<br>'+esc(T('realDiff',{n:diff})))+'</div></div></div>'; };
+
+/* ===================== parents & teachers ===================== */
+RENDER.parents=function(){
+  var h=hdr(T('parents'))+'<div class="wrap">'+
+   '<button class="unit" data-act="go" data-arg="sheets"><span style="font-size:2.2rem">🖨️</span><div class="u-t"><b>'+esc(T('sheets'))+'</b><span>'+esc(T('sheetsSub'))+'</span></div></button>'+
+   '<button class="unit" data-act="reportShare"><span style="font-size:2.2rem">💬</span><div class="u-t"><b>'+esc(T('reportSend'))+'</b><span>'+esc(T('reportSub'))+'</span></div></button>'+
+   '<button class="unit" data-act="reportPrint"><span style="font-size:2.2rem">📄</span><div class="u-t"><b>'+esc(T('reportPdf'))+'</b><span>'+esc(T('reportPdfSub'))+'</span></div></button>'+
+   '<button class="unit" data-act="profiles"><span style="font-size:2.2rem">'+App.prof().av+'</span><div class="u-t"><b>'+esc(T('learners'))+'</b><span>'+esc(T('learnersSub',{n:App.profiles().length}))+'</span></div></button>'+
+   '<button class="unit" data-act="go" data-arg="timer"><span style="font-size:2.2rem">⏳</span><div class="u-t"><b>'+esc(T('timer'))+'</b><span>'+esc(T('timerSub'))+'</span></div></button>'+
+   '<div class="card"><h3>💡 '+esc(T('tipsTitle'))+'</h3>'+T('tips').split('|').map(function(x){return '<div class="kv" style="justify-content:flex-start;gap:.5rem"><span>•</span><div>'+esc(x)+'</div></div>';}).join('')+'</div></div>';
+  $('sc-parents').innerHTML=h;
+};
+var WS={lvl:'u4',kind:'mix',n:12,ans:true};
+RENDER.sheets=function(){
+  var lv=['u2','u3','u4','u5','u6','u10'];
+  var h=hdr(T('sheets'))+'<div class="wrap"><p class="muted">'+esc(T('sheetsIntro'))+'</p><div class="card">'+
+   '<div class="set-row"><label for="wsLvl">'+esc(T('wsLevel'))+'</label><select id="wsLvl">'+lv.map(function(u){var x=UNITS.filter(function(y){return y.id===u;})[0];return '<option value="'+u+'"'+(WS.lvl===u?' selected':'')+'>'+esc(TL(x.title))+'</option>';}).join('')+'</select></div>'+
+   '<div class="set-row"><label>'+esc(T('wsKind'))+'</label><div class="seg">'+['read','draw','mix'].map(function(k){return '<button class="'+(WS.kind===k?'on':'')+'" data-act="wsKind" data-arg="'+k+'">'+esc(T('ws_'+k))+'</button>';}).join('')+'</div></div>'+
+   '<div class="set-row"><label>'+esc(T('wsCount'))+'</label><div class="seg">'+[6,9,12].map(function(n){return '<button class="'+(WS.n===n?'on':'')+'" data-act="wsN" data-arg="'+n+'">'+n+'</button>';}).join('')+'</div></div>'+
+   '<div class="set-row"><label>'+esc(T('wsAns'))+'</label>'+sw(WS.ans,'wsAns')+'</div></div>'+
+   '<button class="btn pri wide" data-act="wsPrint">🖨 '+esc(T('printSheet'))+'</button><p class="muted center" style="font-size:.85rem">'+esc(T('wsNote'))+'</p></div>';
+  $('sc-sheets').innerHTML=h; $('wsLvl').addEventListener('change',function(e){WS.lvl=e.target.value;});
+};
+ACT.wsKind=function(k){ WS.kind=k; RENDER.sheets(); };
+ACT.wsN=function(n){ WS.n=+n; RENDER.sheets(); };
+ACT.wsAns=function(_,el){ WS.ans=!WS.ans; el.classList.toggle('on',WS.ans); };
+var PRINT_CSS='.clock{width:100%;height:auto}.ck-rim{fill:#333}.ck-face{fill:#fff}.ck-tk{stroke:#999;stroke-width:1.3}.ck-tk5{stroke:#111;stroke-width:3;stroke-linecap:round}.ck-bar{stroke:#111;stroke-width:6}.ck-num{fill:#111;font-size:17px;font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:Arial}.ck-num.rom{font-family:Georgia,serif;font-size:14px}.ck-mr{fill:#2f7fe0;font-size:10px;text-anchor:middle;dominant-baseline:central}.ck-hh line{stroke:#f08a24;stroke-width:9;stroke-linecap:round}.ck-mh line{stroke:#2f7fe0;stroke-width:5.5;stroke-linecap:round}.ck-cap{fill:#111}.ck-cap2{fill:#d4af37}';
+ACT.wsPrint=function(){
+  var u=WS.lvl, unit=UNITS.filter(function(x){return x.id===u;})[0], items=[], seen={};
+  var MS={u2:[0],u3:[0,30],u4:[0,15,30,45],u5:'5',u6:'1',u10:'5'}[u];
+  while(items.length<WS.n){ var h=Q.ri(1,12), m= MS==='5'?Q.ri(0,11)*5 : MS==='1'?Q.ri(0,59) : Q.pick(MS), k=h*60+m; if(seen[k])continue; seen[k]=1;
+    items.push({h:h,m:m,kind: WS.kind==='mix'?(items.length%2?'draw':'read'):WS.kind, style:u==='u10'?Q.pick(['roman','none','quarters','station']):undefined}); }
+  var dir=RTL[App.lang]?'rtl':'ltr', nm=App.prof().name;
+  function cell(it,ans){ var w=TW.tw(App.lang,it.h,it.m).main, s='';
+    if(it.kind==='read'){ s+=Clock.svg(it.h,it.m,{style:it.style}); s+= ans? '<div class="a"><b>'+Q.d12(it.h,it.m)+'</b><br>'+esc(w)+'</div>' : '<div class="ln">____ : ____</div>'; }
+    else { s+=Clock.svg(it.h,it.m,{style:it.style,noHands:!ans}); s+='<div class="a"><b>'+Q.d12(it.h,it.m)+'</b>'+(u==='u2'||u==='u3'||u==='u4'?'<br>'+esc(w):'')+'</div>'; }
+    return '<div class="c"><span class="n">'+(items.indexOf(it)+1)+'</span>'+s+'</div>'; }
+  function page(ans){ return '<div class="pg"><div class="top"><div><b>ClockNest</b> · '+esc(TL(unit.title))+(ans?' · '+esc(T('answers')):'')+'</div><div>'+esc(T('wsName'))+': '+(nm&&!ans?esc(nm):'______________')+' &nbsp; '+esc(T('wsDate'))+': ________</div></div>'+
+    '<p class="ins">'+esc(WS.kind==='read'?T('wsInsRead'):WS.kind==='draw'?T('wsInsDraw'):T('wsInsMix'))+'</p><div class="g">'+items.map(function(it){return cell(it,ans);}).join('')+'</div><div class="ft">ClockNest · AppNest · clocknest.pages.dev</div></div>'; }
+  var html='<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>ClockNest</title><style>@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;color:#111;margin:0}'+PRINT_CSS+
+    '.pg{page-break-after:always}.pg:last-child{page-break-after:auto}.top{display:flex;justify-content:space-between;border-bottom:2px solid #d4af37;padding-bottom:4px;font-size:13px}.ins{font-size:14px;margin:6px 0 8px}'+
+    '.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm 6mm}.c{position:relative;text-align:center;break-inside:avoid}.c svg{width:42mm;height:42mm}.n{position:absolute;top:0;'+(dir==='rtl'?'right':'left')+':0;font-weight:700;font-size:13px}'+
+    '.ln{font-size:20px;margin-top:3px;direction:ltr}.a{font-size:13px;margin-top:3px}.a b{font-size:17px;direction:ltr;unicode-bidi:isolate}.ft{text-align:center;color:#888;font-size:10px;margin-top:3mm}</style></head><body>'+page(false)+(WS.ans?page(true):'')+'</body></html>';
+  printHTML(html);
+};
+
+/* ----- progress report: share text + printable ----- */
+function reportData(){ var P=App.P, passed=UNITS.filter(function(u){return (unitP(u.id).stars||0)>0;}).length, acc=P.answered?Math.round(P.correct/P.answered*100):0;
+  var sk=Object.keys(P.skills).map(function(k){var h=P.skills[k];return {k:k,n:h.length,ok:h.filter(Boolean).length};});
+  var strong=sk.filter(function(x){return x.n>=3&&x.ok/x.n>=.85;}).map(function(x){return T('sk_'+x.k);}), weak=Q.weakList(P.skills).slice(0,3).map(function(x){return T('sk_'+x.k);});
+  return {name:App.prof().name||T('learner'),stars:totalStars(),max:UNITS.length*3,passed:passed,units:UNITS.length,correct:P.correct,acc:acc,streak:P.streak||0,strong:strong,weak:weak,date:new Date().toLocaleDateString(App.lang==='he'?'he-IL':App.lang)}; }
+ACT.reportShare=function(){ var r=reportData();
+  var txt='📊 '+T('reportTitle')+' · '+r.name+'\n'+r.date+'\n\n⭐ '+T('stStars')+': '+r.stars+'/'+r.max+' · '+T('passedN',{n:r.passed,t:r.units})+'\n✅ '+T('stCorrect')+': '+r.correct+' ('+T('stAcc')+' '+r.acc+'%)\n🔥 '+T('stStreak')+': '+r.streak+
+    (r.strong.length?'\n💪 '+T('strongAt')+': '+r.strong.join(', '):'')+(r.weak.length?'\n🧠 '+T('weakTitle')+': '+r.weak.join(', '):'')+'\n\n🦉 ClockNest · '+location.origin;
+  if(navigator.share){ navigator.share({title:'ClockNest',text:txt}).catch(function(){}); return; }
+  var a=document.createElement('a'); a.href='https://wa.me/?text='+encodeURIComponent(txt); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); };
+ACT.reportPrint=function(){ var r=reportData(), dir=RTL[App.lang]?'rtl':'ltr';
+  var rows=UNITS.map(function(u,i){var p=unitP(u.id);return '<tr><td>'+(i+1)+'. '+esc(TL(u.title))+'</td><td>'+'★'.repeat(p.stars||0)+'<span style="color:#ccc">'+'★'.repeat(3-(p.stars||0))+'</span></td><td>'+(p.best!=null?p.best+'/10':'—')+'</td></tr>';}).join('');
+  printHTML('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>ClockNest</title><style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;color:#1d2433}h1{color:#b8860b;margin:0}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:start}td:nth-child(2){color:#d4af37;font-size:18px}.k{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0}.k div{background:#f6f3ea;border-radius:8px;padding:8px 14px}.k b{display:block;font-size:22px}small{color:#888}</style></head><body>'+
+    '<h1>🦉 '+esc(T('reportTitle'))+'</h1><p><b>'+esc(r.name)+'</b> · '+esc(r.date)+'</p>'+
+    '<div class="k"><div><b>'+r.stars+'/'+r.max+'</b>'+esc(T('stStars'))+'</div><div><b>'+r.passed+'/'+r.units+'</b>'+esc(T('stPassed'))+'</div><div><b>'+r.correct+'</b>'+esc(T('stCorrect'))+'</div><div><b>'+r.acc+'%</b>'+esc(T('stAcc'))+'</div><div><b>'+r.streak+'</b>'+esc(T('stStreak'))+'</div></div>'+
+    '<table><tr><th>'+esc(T('path'))+'</th><th>'+esc(T('stStars'))+'</th><th>'+esc(T('bestShort'))+'</th></tr>'+rows+'</table>'+
+    (r.strong.length?'<p>💪 <b>'+esc(T('strongAt'))+':</b> '+esc(r.strong.join(', '))+'</p>':'')+(r.weak.length?'<p>🧠 <b>'+esc(T('weakTitle'))+':</b> '+esc(r.weak.join(', '))+'</p>':'')+
+    '<p><small>ClockNest · AppNest · clocknest.pages.dev</small></p></body></html>'); };
 
 /* ---------- boot ---------- */
 applyTheme();

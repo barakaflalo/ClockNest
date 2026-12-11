@@ -1,7 +1,7 @@
 {
  "name": "ClockNest · לומדים לקרוא שעון",
  "short_name": "ClockNest",
- "description": "לומדים לקרוא שעון מחוגים ודיגיטלי עם טיקי הינשוף",
+ "description": "לומדים לקרוא שעון מחוגים ודיגיטלי, צעד אחרי צעד, עם טיקי הינשוף. שיעורים, מבחנים, משחקים וטיימר לילדים. חינם לגמרי.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -10,6 +10,12 @@
  "theme_color": "#0b0b0d",
  "lang": "he",
  "dir": "rtl",
+ "id": "./",
+ "categories": [
+  "education",
+  "kids",
+  "games"
+ ],
  "icons": [
   {
    "src": "icon-192.png",
@@ -24,10 +30,30 @@
    "purpose": "any"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shot-1.webp",
+   "sizes": "540x960",
+   "type": "image/webp",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-2.webp",
+   "sizes": "540x960",
+   "type": "image/webp",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-3.webp",
+   "sizes": "540x960",
+   "type": "image/webp",
+   "form_factor": "narrow"
   }
  ]
 }

@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ClockNest · לומדים לקרוא שעון</title>
+<meta name="description" content="ClockNest — לומדים לקרוא שעון מחוגים ודיגיטלי, מהשלב הראשון, עם טיקי הינשוף. חינם לגמרי.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="ClockNest · לומדים לקרוא שעון">
+<meta property="og:description" content="לומדים לקרוא שעון מחוגים ודיגיטלי, צעד אחרי צעד, עם טיקי הינשוף. חינם.">
+<meta property="og:image" content="icon-512.png">
+<style>
+:root{
+  --bg:#0b0b0d;--bg2:#121216;--card:#17171c;--card2:#1e1e25;--line:#2c2a22;--text:#f3efe3;--muted:#a59f8c;
+  --accent:#d4af37;--accent2:#f0d77a;--onacc:#111;--good:#3ecf6e;--bad:#ff6b6b;
+  --hourC:#f08a24;--minC:#2f7fe0;--secC:#e0393e;--face:#fffaf0;--faceInk:#1d2433;--rim:#d4af37;
+  --r:1rem;--sh:0 .4rem 1.4rem rgba(0,0,0,.35);
+}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;font-size:16px}
+html.fs1{font-size:18px}html.fs2{font-size:20.5px}html.fs3{font-size:23px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Rubik,Arial,sans-serif;line-height:1.5;min-height:100vh;overflow-x:hidden}
+body.no-anim *{transition:none!important;animation:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+bdi.t{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* screens */
+.sc{display:none;min-height:100vh;padding:0 0 calc(5rem + env(safe-area-inset-bottom))}
+.sc.on{display:block;animation:scin .22s ease}
+@keyframes scin{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1rem}
+.hdr{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr h1{font-size:1.15rem;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{display:flex;align-items:center;gap:.3rem;border:1px solid var(--accent);background:transparent;border-radius:999px;padding:.45rem .85rem;font-weight:700;color:var(--accent);font-size:.95rem;flex:none;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ibtn{border:1px solid var(--line);background:var(--card);border-radius:.8rem;width:2.7rem;height:2.7rem;display:grid;place-items:center;font-size:1.25rem;flex:none}
+
+/* home */
+.hero{display:flex;align-items:center;gap:.8rem;margin:1rem 0 .6rem}
+.hero .owl{width:6.5rem;flex:none}
+.bubble{position:relative;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:.8rem 1rem;font-size:1.05rem;flex:1}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand b{font-size:1.25rem;letter-spacing:.02em}
+.brand small{color:var(--muted);font-size:.8rem;display:block;line-height:1}
+.logo{width:2.4rem;height:2.4rem}
+.cont{display:flex;align-items:center;gap:.9rem;width:100%;text-align:start;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card));border:1.5px solid var(--accent);border-radius:1.2rem;padding:1rem;margin:.4rem 0 1rem}
+.cont .mini{width:4.6rem;flex:none}
+.cont b{display:block;font-size:1.15rem}
+.cont span{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-height:7.2rem;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:.9rem .6rem;text-align:center;font-weight:700;font-size:1.02rem}
+.big i{font-style:normal;font-size:2rem;line-height:1}
+.big small{font-weight:400;color:var(--muted);font-size:.8rem}
+.big:active,.cont:active,.unit:active{transform:scale(.98)}
+.foot{text-align:center;color:var(--muted);font-size:.8rem;margin:1.6rem 0 .5rem}
+.foot .badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.15rem .7rem;font-weight:700;letter-spacing:.05em}
+
+/* cards & buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem;margin:.75rem 0}
+.card h3{margin:0 0 .5rem;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:.9rem;padding:.75rem 1.1rem;font-weight:700;font-size:1rem;min-height:3rem}
+.btn.pri{background:var(--accent);color:var(--onacc)}
+.btn.wide{width:100%}
+.btn.sm{padding:.4rem .8rem;min-height:2.4rem;font-size:.9rem}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.row>.btn{flex:1}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* units list */
+.unit{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:.7rem .9rem;margin:.6rem 0}
+.unit .mini{width:4rem;flex:none}
+.unit .u-t{flex:1;min-width:0}
+.unit b{display:block;font-size:1.05rem}
+.unit span{color:var(--muted);font-size:.85rem}
+.unit .num{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:.9rem;flex:none}
+.unit.done .num{background:var(--accent);color:var(--onacc)}
+.stars{color:var(--accent);letter-spacing:.08em;font-size:1rem;white-space:nowrap}
+.stars .off{opacity:.25}
+.unit.next{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+
+/* clock */
+.clock{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.clock-int{touch-action:none;cursor:grab}
+.clock.dragging{cursor:grabbing}
+.ck-rim{fill:var(--rim)}
+.ck-face{fill:var(--face)}
+.ck-tk{stroke:#8a8f9c;stroke-width:1.3}
+.ck-tk5{stroke:var(--faceInk);stroke-width:3;stroke-linecap:round}
+.ck-num{fill:var(--faceInk);font-size:17px;font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:system-ui,Arial,sans-serif}
+.clock-mini .ck-num{font-size:19px}
+.ck-num.on{fill:#fff}
+.ck-hl{fill:var(--hourC)}
+.ck-mr{fill:var(--minC);font-size:10.5px;font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:system-ui,Arial,sans-serif}
+.ck-day{font-size:16px;text-anchor:middle;dominant-baseline:central}
+.ck-lbl{fill:#999;font-size:9px;text-anchor:middle;font-weight:700;letter-spacing:.1em}
+.ck-hh line{stroke:var(--hourC);stroke-width:9;stroke-linecap:round}
+.ck-mh line{stroke:var(--minC);stroke-width:5.5;stroke-linecap:round}
+.ck-sh line{stroke:var(--secC);stroke-width:1.8;stroke-linecap:round}
+.ck-cap{fill:var(--faceInk)}.ck-cap2{fill:var(--accent)}
+.ck-arc{fill:color-mix(in srgb,var(--minC) 20%,transparent)}
+.ck-half{fill:color-mix(in srgb,var(--minC) 14%,transparent)}
+.ck-q{fill:transparent;stroke:none}.ck-q.on{fill:color-mix(in srgb,var(--minC) 20%,transparent)}
+.ck-qline{stroke:color-mix(in srgb,var(--minC) 55%,transparent);stroke-width:1.5;stroke-dasharray:4 4}
+.drag-h .ck-hh line{stroke-width:11}.drag-m .ck-mh line{stroke-width:7.5}
+.clockbox{max-width:20rem;margin:0 auto;position:relative}
+.clockbox.lg{max-width:22rem}
+
+/* digital */
+.digi{display:flex;justify-content:center;align-items:baseline;gap:.1rem;direction:ltr;margin:.6rem auto;background:#0d1117;border:2px solid #2a3140;border-radius:.9rem;padding:.35rem 1.1rem;width:max-content;font-family:"DejaVu Sans Mono",Consolas,"Courier New",monospace;font-weight:800;font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 1.2rem rgba(0,0,0,.6)}
+.digi .dh{color:var(--hourC)}.digi .dm{color:#5aa9ff}.digi .dc{color:#c9d1d9;animation:blink 1s steps(1) infinite}
+.digi .dp{font-size:.9rem;color:#c9d1d9;margin-inline-start:.4rem;font-family:system-ui,Arial}
+.digi.sm{font-size:1.6rem;padding:.2rem .7rem}
+@keyframes blink{50%{opacity:.25}}
+.words{text-align:center;font-size:1.3rem;font-weight:800;margin:.3rem 0 0}
+.words2{text-align:center;color:var(--muted);font-size:.95rem}
+.say{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:.35rem .8rem;font-size:1rem}
+
+/* lesson */
+.les-top{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0}
+.les-top .owl{width:4.6rem;flex:none}
+.les-top .bubble{font-size:1.08rem}
+.dots{display:flex;gap:.35rem;justify-content:center;margin:.7rem 0}
+.dots i{width:.55rem;height:.55rem;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent);width:1.4rem;border-radius:1rem}
+.task{border:1.5px dashed var(--accent);border-radius:1rem;padding:.6rem .9rem;margin:.6rem 0;text-align:center;font-weight:700}
+.task.ok{border-style:solid;border-color:var(--good);color:var(--good)}
+.navrow{display:flex;gap:.6rem;margin:1rem 0}
+.navrow .btn{flex:1}
+.legend{display:flex;gap:1rem;justify-content:center;font-size:.9rem;color:var(--muted);margin:.3rem 0}
+.legend i{display:inline-block;width:1.4rem;height:.45rem;border-radius:1rem;vertical-align:middle;margin-inline-end:.3rem}
+
+/* quiz */
+.qbar{height:.5rem;background:var(--card2);border-radius:1rem;overflow:hidden;flex:1}
+.qbar i{display:block;height:100%;background:var(--accent);border-radius:1rem;transition:width .3s}
+.qhead{display:flex;align-items:center;gap:.7rem;margin:.8rem 0 .3rem}
+.qhead .sc-n{font-weight:800;color:var(--accent);white-space:nowrap}
+.qtext{font-size:1.2rem;font-weight:800;text-align:center;margin:.6rem 0}
+.qtext .big-t{display:block;font-size:2rem;color:var(--accent);margin-top:.2rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.8rem 0}
+.opts.one{grid-template-columns:1fr}
+.opt{background:var(--card);border:1.5px solid var(--line);border-radius:1rem;padding:.75rem .5rem;font-size:1.1rem;font-weight:700;min-height:3.6rem;text-align:center}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.opt .t{font-size:1.45rem;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.opt.ck{padding:.45rem}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opts.locked .opt{pointer-events:none}
+.fb{border-radius:1rem;padding:.8rem 1rem;margin:.6rem 0;display:flex;gap:.7rem;align-items:flex-start}
+.fb .owl{width:3.6rem;flex:none}
+.fb.ok{background:color-mix(in srgb,var(--good) 14%,var(--card));border:1px solid var(--good)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid var(--bad)}
+.fb b{display:block;font-size:1.1rem}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:18rem;margin:.6rem auto;direction:ltr}
+.keypad button{background:var(--card);border:1px solid var(--line);border-radius:.8rem;font-size:1.4rem;font-weight:800;min-height:3.2rem}
+.typed{direction:ltr;text-align:center;font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:2.4rem;font-weight:800;letter-spacing:.1em;margin:.4rem 0}
+.typed .ph{opacity:.3}
+.scene{width:9rem;height:9rem;margin:.3rem auto;border-radius:1.2rem;background:var(--card2);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.scene img{width:100%;height:100%;object-fit:contain}
+.scene-emo{font-size:5rem;line-height:1}
+.timer{font-weight:800;font-size:1.2rem;color:var(--accent);direction:ltr}
+.hintbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--muted);font-size:.9rem}
+
+/* result */
+.res{text-align:center;padding-top:1rem}
+.res .owl{width:8rem;margin:0 auto}
+.res .bigstars{font-size:2.8rem;color:var(--accent);letter-spacing:.15em}
+.res .bigstars .off{opacity:.2}
+.res h2{margin:.3rem 0}
+
+/* playground */
+.ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.6rem 0;direction:ltr}
+.ctrls button{background:var(--card);border:1px solid var(--line);border-radius:.8rem;min-height:2.8rem;font-weight:800;font-size:.95rem}
+.toggles{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.5rem 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.4rem .85rem;font-size:.9rem}
+.chip.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+
+/* settings */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row label{flex:1}
+.set-row small{display:block;color:var(--muted);font-size:.8rem}
+.sw{position:relative;width:3.2rem;height:1.8rem;border-radius:1rem;background:var(--card2);border:1px solid var(--line);flex:none}
+.sw::after{content:"";position:absolute;top:.15rem;inset-inline-start:.15rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--muted);transition:.2s}
+.sw.on{background:var(--accent);border-color:var(--accent)}
+.sw.on::after{inset-inline-start:1.6rem;background:var(--onacc)}
+input[type=text],select{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:.7rem;padding:.55rem .7rem;min-width:0}
+input[type=range]{accent-color:var(--accent);width:8rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.seg button{background:transparent;border:0;padding:.45rem .7rem;font-weight:700}
+.seg button.on{background:var(--accent);color:var(--onacc)}
+
+/* progress */
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.7rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--accent)}
+.stat span{font-size:.8rem;color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.bdg{text-align:center;font-size:.75rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.5rem .2rem}
+.bdg i{display:block;font-style:normal;font-size:1.9rem;filter:grayscale(1);opacity:.35}
+.bdg.on{color:var(--text);border-color:var(--accent)}
+.bdg.on i{filter:none;opacity:1}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
+.ov .sheet{background:var(--bg2);border:1px solid var(--line);border-radius:1.4rem 1.4rem 0 0;width:100%;max-width:40rem;max-height:88vh;overflow:auto;padding:1.1rem 1rem calc(1.2rem + env(safe-area-inset-bottom))}
+.ov.mid{align-items:center;padding:1rem}
+.ov.mid .sheet{border-radius:1.4rem}
+.sheet h2{margin:.1rem 0 .7rem;font-size:1.2rem}
+@keyframes fade{from{opacity:0}}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.th{border:2px solid var(--line);border-radius:1rem;padding:.7rem;text-align:start;font-weight:700;display:flex;gap:.5rem;align-items:center}
+.th.on{border-color:var(--accent)}
+.th i{width:1.6rem;height:1.6rem;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.3)}
+.toast{position:fixed;bottom:calc(1.2rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#222;color:#fff;border:1px solid var(--accent);padding:.6rem 1.1rem;border-radius:999px;z-index:90;font-weight:700;max-width:90vw;text-align:center;animation:fade .2s}
+.guide .owl{width:7rem;margin:0 auto}
+.guide p{font-size:1.08rem;text-align:center}
+.about-logo{width:5rem;height:5rem;margin:0 auto;display:block}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.kv:last-child{border:0}
+.kv span{color:var(--muted)}
+.links{display:grid;gap:.5rem}
+.owl{display:block}
+.owl img,.owl svg{width:100%;height:auto;display:block}
+.ow-body{fill:#2a9d9b}.ow-belly{fill:#fdf1dc}.ow-wing{fill:#1f7f7d}
+.ow-ln{stroke:#1d2433;stroke-width:3;fill:none;stroke-linecap:round}
+.ow-ln2{stroke:#e0c9a6;stroke-width:2;fill:none;stroke-linecap:round}
+.ow-star{fill:#f5c542;font-size:14px}.ow-star.s{font-size:10px}
+.ow-q{fill:var(--accent);font-size:22px;font-weight:900}
+.ow-z{fill:#8fb3ff;font-size:14px;font-weight:800}.ow-z.s{font-size:10px}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* light (day) mode */
+body.day{--bg:#f6f3ea;--bg2:#fffdf8;--card:#ffffff;--card2:#f1ede2;--line:#e2dccb;--text:#1d1b16;--muted:#6f6858}
+body.day{--acc-dark:color-mix(in srgb,var(--accent) 72%,#000)}
+body.day .back,body.day .btn:not(.pri),body.day .stars,body.day .qhead .sc-n,body.day .timer,body.day .chip.on,body.day .foot .badge,body.day .unit .num{color:var(--acc-dark)}
+body.day .toast{background:#fff;color:#111}
+@media (min-width:44rem){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.holdbox{position:relative;width:7.6rem;flex:none;background:none;border:0;padding:0}
+.holdbox img{width:100%;display:block}
+.holdclock{position:absolute;left:50%;top:68.07%;width:36.7%;transform:translate(-50%,-50%)}
+.holdbox.noimg img{display:none}.holdbox.noimg .holdclock{position:static;transform:none;width:100%}
+.holdclock .ck-rim{fill:transparent}
+
+</style>
+</head>
+<body>
+<section class="sc" id="sc-home"></section><section class="sc" id="sc-units"></section><section class="sc" id="sc-unit"></section><section class="sc" id="sc-lesson"></section><section class="sc" id="sc-quiz"></section><section class="sc" id="sc-result"></section><section class="sc" id="sc-play"></section><section class="sc" id="sc-exam"></section><section class="sc" id="sc-progress"></section><section class="sc" id="sc-settings"></section><section class="sc" id="sc-about"></section>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<noscript>ClockNest needs JavaScript.</noscript>
+<script>
+/* ClockNest · UI strings (he, en, ru, es, ar) — missing key falls back to English */
+var LANG={};
+LANG.he={
+tagline:'לומדים לקרוא שעון',home:'בית',path:'מסלול הלימוד',pathSub:'9 שלבים, מההתחלה',pathIntro:'מומלץ ללכת לפי הסדר. כל שלב: שיעור קצר, תרגול ומבחן של 10 שאלות.',
+freeClock:'שעון חופשי',freeClockSub:'מזיזים מחוגים ושומעים',exam:'מבחן מסכם',examSub:'20 שאלות לפי רמה',challenge:'אתגר 60 שניות',challengeSub:'כמה תספיקו?',
+nowTime:'מה השעה עכשיו?',nowTimeSub:'השעון של עכשיו, בקול',progress:'ההתקדמות שלי',progressSub:'{n} מתוך {t} כוכבים',
+hiMorning:'בוקר טוב',hiDay:'צהריים טובים',hiEvening:'ערב טוב',hiNight:'לילה טוב',nowIs:'עכשיו השעה',
+continueLearn:'ממשיכים ללמוד',continueQuiz:'השיעור הושלם, עכשיו מבחן',unitN:'שלב {n}',allDone:'סיימת את כל המסלול!',allDoneSub:'אפשר להדפיס תעודה ולהמשיך לתרגל',
+theme:'ערכת צבעים',settings:'הגדרות',about:'אודות',back:'חזרה',
+th_gold:'שחור-זהב',th_ocean:'אוקיינוס',th_forest:'יער',th_sunset:'שקיעה',th_rose:'ורוד',dayMode:'מצב יום (בהיר)',done:'סיום',
+bestScore:'שיא: {n}/10',lessonBtn:'שיעור',lessonBtnSub:'{n} שקופיות עם טיקי',practice:'תרגול',practiceSub:'בלי ציון, עם הסברים',quiz:'מבחן',quizSub:'10 שאלות · כוכבים',nextUnit:'לשלב הבא',
+hourHand:'מחוג השעות (קצר)',minHand:'מחוג הדקות (ארוך)',listen:'הקראה',prev:'הקודם',next:'הבא',finishLesson:'סיום השיעור ✓',taskDrag:'גררו את המחוג על השעון',taskOk:'מצוין! בדיוק ככה!',orSay:'או:',lessonDone:'השיעור הושלם! עכשיו לתרגול או למבחן',
+q_read:'מה השעה בשעון?',q_words:'איך אומרים את השעה הזו?',q_find:'איזה שעון מראה את השעה:',q_listen:'הקשיבו! איזה שעון מראה את השעה ששמעתם?',q_set:'הזיזו את המחוגים לשעה:',q_type:'כתבו את השעה כמו בשעון דיגיטלי',
+q_conv24:'מה השעה הזו בשעון רגיל?',q_conv12:'איך כותבים את השעה הזו בשעון 24?',q_period_day:'השמש בחוץ ☀️. מה השעה בשעון 24?',q_period_night:'הירח בחוץ 🌙. מה השעה בשעון 24?',
+q_later:'מה תהיה השעה בעוד {dur}?',q_howlong:'התחלנו ב-{a} וסיימנו ב-{b}. כמה זמן עבר?',
+sc_wake:'טיקי מתעורר בבוקר. באיזו שעה זה מתאים?',sc_breakfast:'טיקי אוכל ארוחת בוקר. באיזו שעה?',sc_school:'טיקי הולך לבית הספר. באיזו שעה?',sc_lunch:'טיקי אוכל ארוחת צהריים. באיזו שעה?',sc_play:'טיקי משחק בחוץ אחרי הצהריים. באיזו שעה?',sc_dinner:'טיקי אוכל ארוחת ערב. באיזו שעה?',sc_teeth:'טיקי מצחצח שיניים לפני השינה. באיזו שעה?',sc_sleep:'טיקי הולך לישון. באיזו שעה?',
+check:'בדיקה ✓',hint:'רמז',playAgain:'השמעה',start:'התחלה',end:'סיום',finish:'סיום',seeResult:'לתוצאה',
+praise:'כל הכבוד!|מצוין!|יפה מאוד!|נכון!|אלוף!|בדיוק!',oops:'כמעט!|לא נורא, ננסה שוב|טעות קטנה, הנה ההסבר',
+youSet:'הזזתם ל:',youTyped:'כתבתם:',typeMore:'כתבו שעה מלאה, למשל 845',
+ex_hourOn:'המחוג הקצר על ה-{h}, אז השעה {h}',ex_hourPast:'המחוג הקצר עבר את ה-{h} (ועוד לא הגיע ל-{n}), אז השעה {h}',ex_min0:'המחוג הארוך על ה-12, כלומר בדיוק',ex_minOn:'המחוג הארוך על ה-{k}, כלומר {m} דקות',ex_minPast:'המחוג הארוך {r} קווים אחרי ה-{k}: {b} ועוד {r} = {m} דקות',ex_total:'ביחד: {d}, {w}',
+ex_24:'{a} פחות 12 = {b}, ולכן {d24} זה {d12} {p}.',ex_12:'{a} ועוד 12 = {b}, ולכן כותבים {d24}.',ex_period:'{d} = {p}.',ex_scene:'בדרך כלל זה קורה בסביבות {d} ({p}).',ex_later:'{a} ועוד {dur} = {b}.',ex_howlong:'מ-{a} עד {b} עברו {dur}.',
+c_hourHand:'איזה מחוג מראה את השעות?',c_minHand:'איזה מחוג מראה את הדקות?',c_short:'הקצר והעבה',c_long:'הארוך והדק',c_thin:'האדום הדק מאוד',c_top:'איזה מספר נמצא תמיד למעלה?',c_bottom:'איזה מספר נמצא למטה?',c_count:'כמה מספרים יש בשעון?',
+c_turn:'המחוג הארוך עשה סיבוב שלם. כמה זמן עבר?',c_hour:'שעה',c_minute:'דקה',c_day:'יום',c_second:'שנייה',c_fast:'איזה מחוג הכי מהיר?',c_wherehour:'על איזה מספר מצביע המחוג הקצר?',c_wheremin:'על איזה מספר מצביע המחוג הארוך?',c_dir:'לאן זזים המחוגים?',
+cx_hour:'המחוג הקצר והעבה (הכתום) מראה שעות.',cx_min:'המחוג הארוך והדק (הכחול) מראה דקות.',cx_top:'ה-12 תמיד למעלה.',cx_bottom:'ה-6 תמיד למטה.',cx_count:'בשעון יש 12 מספרים.',cx_turn:'סיבוב שלם של המחוג הארוך = 60 דקות = שעה.',cx_fast:'מחוג השניות (האדום הדק) מסתובב סיבוב בכל דקה.',cx_wherehour:'המחוג הקצר מצביע על {h}.',cx_wheremin:'המחוג הארוך מצביע על {k}.',cx_dir:'המחוגים זזים בכיוון השעון: 1, 2, 3...',
+result:'תוצאה',resPerfect:'מושלם! אלופים!',resGood:'כל הכבוד! עברתם את השלב',resTry:'כמעט! כדאי לחזור על השיעור ולנסות שוב',resScore:'{n} תשובות נכונות מתוך {t}',newBest:'שיא חדש!',again:'עוד פעם',reviewLesson:'חזרה על השיעור',
+chDone:'הזמן נגמר!',chScore:'{n} תשובות נכונות',chBest:'השיא: {n}',practiceDone:'סיימתם תרגול',
+leaveQuiz:'לצאת מהמבחן? התשובות במבחן הזה לא יישמרו.',leave:'יציאה',cancel:'ביטול',continue:'המשך',
+playIntro:'גררו את המחוגים, או השתמשו בכפתורים',minuteHelper:'עזר דקות',showDigital:'דיגיטלי',showWords:'במילים',autoSay:'הקראה אוטומטית',
+examIntro:'מבחן של 20 שאלות מעורבות. בחרו רמה:',lvBeg:'מתחילים',lvBegSub:'שעות עגולות, חצאים ורבעים',lvMid:'בינוני',lvMidSub:'רבעים, כל 5 דקות ודיגיטלי',lvAdv:'מתקדמים',lvAdvSub:'כל דקה, שעון 24 ושאלות מהחיים',
+stStars:'כוכבים',stCorrect:'תשובות נכונות',stAcc:'דיוק',stStreak:'ימים ברצף',stCh:'שיא באתגר',stBadges:'תגים',badges:'תגים',newBadge:'תג חדש!',great:'יופי!',
+b_first_lesson:'שיעור ראשון',bd_first_lesson:'סיימתם שיעור שלם',b_first_quiz:'מבחן ראשון',bd_first_quiz:'סיימתם מבחן של שלב',b_three_stars:'3 כוכבים',bd_three_stars:'3 כוכבים בשלב אחד',b_half_path:'חצי דרך',bd_half_path:'עברתם 5 שלבים',b_all_units:'מסלול שלם',bd_all_units:'עברתם את כל 9 השלבים',
+b_answers100:'100 נכונות',bd_answers100:'100 תשובות נכונות',b_challenge20:'ברק',bd_challenge20:'20 נכונות באתגר 60 שניות',b_streak7:'שבוע ברצף',bd_streak7:'תרגול 7 ימים ברצף',b_exam_adv:'מומחה',bd_exam_adv:'16 ומעלה במבחן מתקדם',b_night_owl:'ינשוף לילה',bd_night_owl:'תרגלתם אחרי 22:00',b_set_master:'אדון המחוגים',bd_set_master:'25 הזזות מחוגים נכונות',b_all_stars:'כתר',bd_all_stars:'3 כוכבים בכל השלבים',
+certificate:'תעודה',certReady:'עברתם את כל השלבים! אפשר להדפיס או לשמור תעודה כ-PDF.',certLocked:'התעודה תיפתח אחרי שתעברו את כל {n} השלבים.',printCert:'הדפסה / שמירה כ-PDF',certTitle:'תעודת הצטיינות',certGiven:'מוענקת בזאת ל',certText:'על השלמת מסלול לימוד קריאת השעון: מחוגים, דיגיטלי ושעון 24.',certBy:'טיקי והצוות של ClockNest',learner:'לומד/ת',printFail:'ההדפסה לא נפתחה',
+userName:'שם משתמש',userNameSub:'מופיע בברכה, בתעודה ובגיבוי',language:'שפה',sound:'קול וצלילים',voiceOn:'הקראה קולית',voiceOnSub:'האפליקציה מקריאה את השעה',voiceRate:'מהירות הקראה',voiceTest:'בדיקת קול',voiceFound:'נמצא קול בשפה הזו',voiceMissing:'לא נמצא קול בשפה הזו במכשיר. אפשר להתקין ב: הגדרות ← שפה ← המרת טקסט לדיבור',noVoice:'הקראה קולית לא זמינה במכשיר הזה',voiceOff:'ההקראה כבויה בהגדרות',
+sfx:'צלילי משחק',vibration:'רטט',display:'תצוגה',textSize:'גודל טקסט',h24:'שעון 24 שעות',h24Sub:'בשעון החופשי ובבית',animations:'אנימציות',
+backup:'גיבוי',backupSub:'שמירת ההתקדמות לקובץ, ושחזור במכשיר אחר.',exportBtn:'ייצוא גיבוי',importBtn:'שחזור מגיבוי',exported:'קובץ הגיבוי נשמר',importBad:'זה לא קובץ גיבוי של ClockNest',importConfirm:'השחזור יחליף את כל ההתקדמות הנוכחית. להמשיך?',imported:'ההתקדמות שוחזרה',
+guide:'מדריך',privacy:'מדיניות פרטיות',resetAll:'איפוס כל ההתקדמות',resetQ1:'לאפס את כל ההתקדמות, הכוכבים והתגים?',resetQ2:'בטוחים? אי אפשר לבטל את זה.',deleteAll:'כן, למחוק הכל',resetDone:'ההתקדמות אופסה',
+version:'גרסה',developer:'פותח',platform:'פלטפורמה',storage:'אחסון',storageLocal:'על המכשיר בלבד',price:'מחיר',free:'חינם לגמרי',license:'רישיון',store:'חנות AppNest',shareApp:'שתפו את האפליקציה',feedback:'שליחת משוב',
+disclaimer:'ClockNest נועדה ללמידה ולתרגול עצמי. היא לא מחליפה מורה, וההתקדמות נשמרת רק במכשיר שלכם.',credits:'האיורים של טיקי נוצרו בעזרת בינה מלאכותית עבור AppNest.',
+shareText:'ClockNest: לומדים לקרוא שעון בחינם, עם טיקי הינשוף',copied:'הקישור הועתק',saveFail:'השמירה נכשלה, אולי האחסון במכשיר מלא',pressAgainExit:'לחצו שוב כדי לצאת',
+g1:'היי! אני טיקי 🦉. אני אלמד אתכם לקרוא שעון, צעד אחרי צעד.',g2:'ב"מסלול הלימוד" יש 9 שלבים. בכל שלב: שיעור קצר, תרגול ומבחן.',g3:'את המחוגים אפשר לגרור באצבע. נסו את זה ב"שעון חופשי"!',g4:'לחצו על 🔊 כדי לשמוע איך אומרים את השעה.',g5:'במבחנים אוספים כוכבים ותגים. ואם טועים, אני מסביר למה.',g6:'בהגדרות אפשר לשנות שפה, צבעים וגודל טקסט. בהצלחה!',skip:'דלג',letsGo:'יאללה מתחילים!'
+};
+LANG.en={
+tagline:'Learn to tell the time',home:'Home',path:'Learning path',pathSub:'9 steps from the start',pathIntro:'Best done in order. Each step: a short lesson, practice and a 10-question quiz.',
+freeClock:'Free clock',freeClockSub:'Move the hands, hear it',exam:'Final exam',examSub:'20 questions by level',challenge:'60-second challenge',challengeSub:'How many can you get?',
+nowTime:'What time is it now?',nowTimeSub:'Today’s clock, read aloud',progress:'My progress',progressSub:'{n} of {t} stars',
+hiMorning:'Good morning',hiDay:'Good afternoon',hiEvening:'Good evening',hiNight:'Good night',nowIs:'Now it’s',
+continueLearn:'Keep learning',continueQuiz:'Lesson done — now the quiz',unitN:'Step {n}',allDone:'You finished the whole path!',allDoneSub:'Print your certificate and keep practicing',
+theme:'Color theme',settings:'Settings',about:'About',back:'Back',
+th_gold:'Black & gold',th_ocean:'Ocean',th_forest:'Forest',th_sunset:'Sunset',th_rose:'Rose',dayMode:'Day mode (light)',done:'Done',
+bestScore:'Best: {n}/10',lessonBtn:'Lesson',lessonBtnSub:'{n} slides with Tiki',practice:'Practice',practiceSub:'No score, with explanations',quiz:'Quiz',quizSub:'10 questions · stars',nextUnit:'Next step',
+hourHand:'Hour hand (short)',minHand:'Minute hand (long)',listen:'Listen',prev:'Back',next:'Next',finishLesson:'Finish lesson ✓',taskDrag:'Drag the hand on the clock',taskOk:'Great! Exactly right!',orSay:'or:',lessonDone:'Lesson complete! Now practice or take the quiz',
+q_read:'What time does the clock show?',q_words:'How do we say this time?',q_find:'Which clock shows:',q_listen:'Listen! Which clock shows the time you heard?',q_set:'Move the hands to:',q_type:'Type the time like a digital clock',
+q_conv24:'What is this time on a regular clock?',q_conv12:'How do you write this time in 24-hour format?',q_period_day:'The sun is out ☀️. What is the 24-hour time?',q_period_night:'The moon is out 🌙. What is the 24-hour time?',
+q_later:'What time will it be in {dur}?',q_howlong:'We started at {a} and finished at {b}. How long did it take?',
+sc_wake:'Tiki wakes up in the morning. What time fits?',sc_breakfast:'Tiki eats breakfast. What time?',sc_school:'Tiki walks to school. What time?',sc_lunch:'Tiki eats lunch. What time?',sc_play:'Tiki plays outside in the afternoon. What time?',sc_dinner:'Tiki eats dinner. What time?',sc_teeth:'Tiki brushes his teeth before bed. What time?',sc_sleep:'Tiki goes to sleep. What time?',
+check:'Check ✓',hint:'Hint',playAgain:'Play',start:'Start',end:'End',finish:'Finish',seeResult:'See result',
+praise:'Well done!|Excellent!|Great job!|Correct!|Champion!|Exactly!',oops:'Almost!|No worries, let’s see why|Small mistake — here’s the explanation',
+youSet:'You set:',youTyped:'You typed:',typeMore:'Type a full time, e.g. 845',
+ex_hourOn:'The short hand is on {h}, so the hour is {h}',ex_hourPast:'The short hand has passed {h} (not yet at {n}), so the hour is {h}',ex_min0:'The long hand is on 12 — exactly o’clock',ex_minOn:'The long hand is on {k}, which means {m} minutes',ex_minPast:'The long hand is {r} marks after {k}: {b} + {r} = {m} minutes',ex_total:'Together: {d}, {w}',
+ex_24:'{a} − 12 = {b}, so {d24} is {d12} {p}.',ex_12:'{a} + 12 = {b}, so we write {d24}.',ex_period:'{d} = {p}.',ex_scene:'This usually happens around {d} ({p}).',ex_later:'{a} plus {dur} = {b}.',ex_howlong:'From {a} to {b} is {dur}.',
+c_hourHand:'Which hand shows the hours?',c_minHand:'Which hand shows the minutes?',c_short:'The short, thick one',c_long:'The long, thin one',c_thin:'The very thin red one',c_top:'Which number is always at the top?',c_bottom:'Which number is at the bottom?',c_count:'How many numbers are on a clock?',
+c_turn:'The long hand made one full turn. How much time passed?',c_hour:'An hour',c_minute:'A minute',c_day:'A day',c_second:'A second',c_fast:'Which hand is the fastest?',c_wherehour:'Which number does the short hand point to?',c_wheremin:'Which number does the long hand point to?',c_dir:'Which way do the hands move?',
+cx_hour:'The short, thick (orange) hand shows hours.',cx_min:'The long, thin (blue) hand shows minutes.',cx_top:'12 is always at the top.',cx_bottom:'6 is always at the bottom.',cx_count:'A clock has 12 numbers.',cx_turn:'A full turn of the long hand = 60 minutes = 1 hour.',cx_fast:'The second hand (thin red) turns once every minute.',cx_wherehour:'The short hand points to {h}.',cx_wheremin:'The long hand points to {k}.',cx_dir:'The hands move clockwise: 1, 2, 3…',
+result:'Result',resPerfect:'Perfect! Champion!',resGood:'Well done! You passed this step',resTry:'Almost! Review the lesson and try again',resScore:'{n} correct out of {t}',newBest:'New best!',again:'Again',reviewLesson:'Review lesson',
+chDone:'Time’s up!',chScore:'{n} correct',chBest:'Best: {n}',practiceDone:'Practice finished',
+leaveQuiz:'Leave the quiz? Answers in this quiz won’t be saved.',leave:'Leave',cancel:'Cancel',continue:'Continue',
+playIntro:'Drag the hands or use the buttons',minuteHelper:'Minute helper',showDigital:'Digital',showWords:'In words',autoSay:'Auto read-aloud',
+examIntro:'A 20-question mixed exam. Choose a level:',lvBeg:'Beginner',lvBegSub:'O’clock, half and quarter hours',lvMid:'Intermediate',lvMidSub:'Quarters, 5-minute steps and digital',lvAdv:'Advanced',lvAdvSub:'Every minute, 24-hour and real-life',
+stStars:'Stars',stCorrect:'Correct answers',stAcc:'Accuracy',stStreak:'Day streak',stCh:'Challenge best',stBadges:'Badges',badges:'Badges',newBadge:'New badge!',great:'Great!',
+b_first_lesson:'First lesson',bd_first_lesson:'Finished a full lesson',b_first_quiz:'First quiz',bd_first_quiz:'Finished a step quiz',b_three_stars:'3 stars',bd_three_stars:'3 stars on one step',b_half_path:'Halfway',bd_half_path:'Passed 5 steps',b_all_units:'Full path',bd_all_units:'Passed all 9 steps',
+b_answers100:'100 correct',bd_answers100:'100 correct answers',b_challenge20:'Lightning',bd_challenge20:'20 correct in the 60-second challenge',b_streak7:'Week streak',bd_streak7:'Practiced 7 days in a row',b_exam_adv:'Expert',bd_exam_adv:'16+ on the advanced exam',b_night_owl:'Night owl',bd_night_owl:'Practiced after 22:00',b_set_master:'Hand master',bd_set_master:'25 correct hand settings',b_all_stars:'Crown',bd_all_stars:'3 stars on every step',
+certificate:'Certificate',certReady:'You passed every step! Print it or save it as PDF.',certLocked:'The certificate unlocks after you pass all {n} steps.',printCert:'Print / save as PDF',certTitle:'Certificate of Excellence',certGiven:'Awarded to',certText:'for completing the clock-reading path: analog, digital and 24-hour time.',certBy:'Tiki and the ClockNest team',learner:'Learner',printFail:'Printing could not open',
+userName:'User name',userNameSub:'Shown in greetings, certificate and backups',language:'Language',sound:'Voice & sounds',voiceOn:'Read aloud',voiceOnSub:'The app speaks the time',voiceRate:'Speech speed',voiceTest:'Test voice',voiceFound:'A voice for this language was found',voiceMissing:'No voice for this language on this device. Install one in Settings → Language → Text-to-speech',noVoice:'Speech isn’t available on this device',voiceOff:'Read-aloud is off in settings',
+sfx:'Game sounds',vibration:'Vibration',display:'Display',textSize:'Text size',h24:'24-hour clock',h24Sub:'In the free clock and home screen',animations:'Animations',
+backup:'Backup',backupSub:'Save your progress to a file and restore it on another device.',exportBtn:'Export backup',importBtn:'Restore backup',exported:'Backup file saved',importBad:'This isn’t a ClockNest backup file',importConfirm:'Restoring replaces all current progress. Continue?',imported:'Progress restored',
+guide:'Guide',privacy:'Privacy policy',resetAll:'Reset all progress',resetQ1:'Reset all progress, stars and badges?',resetQ2:'Are you sure? This can’t be undone.',deleteAll:'Yes, delete everything',resetDone:'Progress was reset',
+version:'Version',developer:'Developer',platform:'Platform',storage:'Storage',storageLocal:'On this device only',price:'Price',free:'Completely free',license:'License',store:'AppNest store',shareApp:'Share the app',feedback:'Send feedback',
+disclaimer:'ClockNest is for learning and self-practice. It does not replace a teacher, and progress is stored only on your device.',credits:'Tiki’s illustrations were created with AI for AppNest.',
+shareText:'ClockNest: learn to tell the time for free, with Tiki the owl',copied:'Link copied',saveFail:'Saving failed — device storage may be full',pressAgainExit:'Press back again to exit',
+g1:'Hi! I’m Tiki 🦉. I’ll teach you to read a clock, step by step.',g2:'The learning path has 9 steps. Each one: a short lesson, practice and a quiz.',g3:'You can drag the hands with your finger. Try it in "Free clock"!',g4:'Tap 🔊 to hear how the time is said.',g5:'Quizzes earn stars and badges. If you make a mistake, I’ll explain why.',g6:'In settings you can change the language, colors and text size. Good luck!',skip:'Skip',letsGo:'Let’s go!'
+};
+LANG.ru={
+tagline:'Учимся понимать время',home:'Главная',path:'Путь обучения',pathSub:'9 шагов с нуля',pathIntro:'Лучше по порядку. В каждом шаге: короткий урок, тренировка и тест из 10 вопросов.',
+freeClock:'Свободные часы',freeClockSub:'Двигайте стрелки и слушайте',exam:'Итоговый тест',examSub:'20 вопросов по уровню',challenge:'Вызов на 60 секунд',challengeSub:'Сколько успеете?',
+nowTime:'Который час?',nowTimeSub:'Текущее время вслух',progress:'Мой прогресс',progressSub:'{n} из {t} звёзд',
+hiMorning:'Доброе утро',hiDay:'Добрый день',hiEvening:'Добрый вечер',hiNight:'Доброй ночи',nowIs:'Сейчас',
+continueLearn:'Продолжаем учиться',continueQuiz:'Урок пройден — теперь тест',unitN:'Шаг {n}',allDone:'Весь путь пройден!',allDoneSub:'Распечатайте грамоту и продолжайте тренироваться',
+theme:'Цветовая тема',settings:'Настройки',about:'О приложении',back:'Назад',
+th_gold:'Чёрный и золотой',th_ocean:'Океан',th_forest:'Лес',th_sunset:'Закат',th_rose:'Розовый',dayMode:'Дневной режим (светлый)',done:'Готово',
+bestScore:'Рекорд: {n}/10',lessonBtn:'Урок',lessonBtnSub:'{n} слайдов с Тики',practice:'Тренировка',practiceSub:'Без оценки, с объяснениями',quiz:'Тест',quizSub:'10 вопросов · звёзды',nextUnit:'Следующий шаг',
+hourHand:'Часовая (короткая)',minHand:'Минутная (длинная)',listen:'Слушать',prev:'Назад',next:'Далее',finishLesson:'Завершить урок ✓',taskDrag:'Перетащите стрелку на часах',taskOk:'Отлично! Именно так!',orSay:'или:',lessonDone:'Урок пройден! Теперь тренировка или тест',
+q_read:'Сколько времени на часах?',q_words:'Как сказать это время?',q_find:'Какие часы показывают:',q_listen:'Слушайте! Какие часы показывают услышанное время?',q_set:'Поставьте стрелки на:',q_type:'Напишите время как на электронных часах',
+q_conv24:'Как это время звучит в обычном формате?',q_conv12:'Как записать это время в 24-часовом формате?',q_period_day:'На улице солнце ☀️. Сколько это в 24-часовом формате?',q_period_night:'На улице луна 🌙. Сколько это в 24-часовом формате?',
+q_later:'Сколько будет времени через {dur}?',q_howlong:'Начали в {a}, закончили в {b}. Сколько прошло времени?',
+sc_wake:'Тики просыпается утром. Какое время подходит?',sc_breakfast:'Тики завтракает. Во сколько?',sc_school:'Тики идёт в школу. Во сколько?',sc_lunch:'Тики обедает. Во сколько?',sc_play:'Тики играет на улице днём. Во сколько?',sc_dinner:'Тики ужинает. Во сколько?',sc_teeth:'Тики чистит зубы перед сном. Во сколько?',sc_sleep:'Тики ложится спать. Во сколько?',
+check:'Проверить ✓',hint:'Подсказка',playAgain:'Слушать',start:'Начало',end:'Конец',finish:'Завершить',seeResult:'К результату',
+praise:'Молодец!|Отлично!|Супер!|Верно!|Чемпион!|Точно!',oops:'Почти!|Ничего, посмотрим почему|Небольшая ошибка — вот объяснение',
+youSet:'Вы поставили:',youTyped:'Вы написали:',typeMore:'Введите полное время, например 845',
+ex_hourOn:'Короткая стрелка на {h}, значит час — {h}',ex_hourPast:'Короткая стрелка прошла {h} (но ещё не на {n}), значит час — {h}',ex_min0:'Длинная стрелка на 12 — ровно',ex_minOn:'Длинная стрелка на {k}, то есть {m} минут',ex_minPast:'Длинная стрелка на {r} чёрточки после {k}: {b} + {r} = {m} минут',ex_total:'Вместе: {d}, {w}',
+ex_24:'{a} − 12 = {b}, значит {d24} — это {d12} {p}.',ex_12:'{a} + 12 = {b}, поэтому пишем {d24}.',ex_period:'{d} = {p}.',ex_scene:'Обычно это бывает около {d} ({p}).',ex_later:'{a} + {dur} = {b}.',ex_howlong:'С {a} до {b} прошло {dur}.',
+c_hourHand:'Какая стрелка показывает часы?',c_minHand:'Какая стрелка показывает минуты?',c_short:'Короткая и толстая',c_long:'Длинная и тонкая',c_thin:'Очень тонкая красная',c_top:'Какое число всегда наверху?',c_bottom:'Какое число внизу?',c_count:'Сколько чисел на часах?',
+c_turn:'Длинная стрелка сделала полный круг. Сколько прошло?',c_hour:'Час',c_minute:'Минута',c_day:'День',c_second:'Секунда',c_fast:'Какая стрелка самая быстрая?',c_wherehour:'На какое число указывает короткая стрелка?',c_wheremin:'На какое число указывает длинная стрелка?',c_dir:'Куда движутся стрелки?',
+cx_hour:'Короткая толстая (оранжевая) стрелка показывает часы.',cx_min:'Длинная тонкая (синяя) стрелка показывает минуты.',cx_top:'12 всегда наверху.',cx_bottom:'6 всегда внизу.',cx_count:'На часах 12 чисел.',cx_turn:'Полный круг длинной стрелки = 60 минут = 1 час.',cx_fast:'Секундная (тонкая красная) делает круг каждую минуту.',cx_wherehour:'Короткая стрелка указывает на {h}.',cx_wheremin:'Длинная стрелка указывает на {k}.',cx_dir:'Стрелки идут по часовой: 1, 2, 3…',
+result:'Результат',resPerfect:'Идеально! Чемпион!',resGood:'Молодец! Шаг пройден',resTry:'Почти! Повторите урок и попробуйте снова',resScore:'{n} правильных из {t}',newBest:'Новый рекорд!',again:'Ещё раз',reviewLesson:'Повторить урок',
+chDone:'Время вышло!',chScore:'{n} правильных',chBest:'Рекорд: {n}',practiceDone:'Тренировка завершена',
+leaveQuiz:'Выйти из теста? Ответы этого теста не сохранятся.',leave:'Выйти',cancel:'Отмена',continue:'Продолжить',
+playIntro:'Двигайте стрелки или нажимайте кнопки',minuteHelper:'Помощник минут',showDigital:'Цифры',showWords:'Словами',autoSay:'Автоозвучка',
+examIntro:'Тест из 20 смешанных вопросов. Выберите уровень:',lvBeg:'Начальный',lvBegSub:'Ровно, половина и четверть',lvMid:'Средний',lvMidSub:'Четверти, шаг 5 минут и цифровые часы',lvAdv:'Продвинутый',lvAdvSub:'Каждая минута, 24 часа и жизненные задачи',
+stStars:'Звёзды',stCorrect:'Правильные ответы',stAcc:'Точность',stStreak:'Дней подряд',stCh:'Рекорд вызова',stBadges:'Значки',badges:'Значки',newBadge:'Новый значок!',great:'Ура!',
+b_first_lesson:'Первый урок',bd_first_lesson:'Пройден целый урок',b_first_quiz:'Первый тест',bd_first_quiz:'Пройден тест шага',b_three_stars:'3 звезды',bd_three_stars:'3 звезды в одном шаге',b_half_path:'Полпути',bd_half_path:'Пройдено 5 шагов',b_all_units:'Весь путь',bd_all_units:'Пройдены все 9 шагов',
+b_answers100:'100 верных',bd_answers100:'100 правильных ответов',b_challenge20:'Молния',bd_challenge20:'20 верных за 60 секунд',b_streak7:'Неделя подряд',bd_streak7:'Тренировка 7 дней подряд',b_exam_adv:'Эксперт',bd_exam_adv:'16+ в продвинутом тесте',b_night_owl:'Ночная сова',bd_night_owl:'Тренировка после 22:00',b_set_master:'Мастер стрелок',bd_set_master:'25 верных установок стрелок',b_all_stars:'Корона',bd_all_stars:'3 звезды во всех шагах',
+certificate:'Грамота',certReady:'Все шаги пройдены! Распечатайте или сохраните в PDF.',certLocked:'Грамота откроется после прохождения всех {n} шагов.',printCert:'Печать / сохранить PDF',certTitle:'Почётная грамота',certGiven:'вручается',certText:'за прохождение курса: стрелочные, электронные часы и 24-часовой формат.',certBy:'Тики и команда ClockNest',learner:'Ученик',printFail:'Не удалось открыть печать',
+userName:'Имя',userNameSub:'В приветствии, грамоте и резервной копии',language:'Язык',sound:'Голос и звуки',voiceOn:'Озвучка',voiceOnSub:'Приложение произносит время',voiceRate:'Скорость речи',voiceTest:'Проверить голос',voiceFound:'Голос для этого языка найден',voiceMissing:'На устройстве нет голоса для этого языка. Установите: Настройки → Язык → Синтез речи',noVoice:'Озвучка недоступна на этом устройстве',voiceOff:'Озвучка выключена в настройках',
+sfx:'Звуки игры',vibration:'Вибрация',display:'Экран',textSize:'Размер текста',h24:'24-часовой формат',h24Sub:'В свободных часах и на главной',animations:'Анимация',
+backup:'Резервная копия',backupSub:'Сохраните прогресс в файл и восстановите на другом устройстве.',exportBtn:'Экспорт',importBtn:'Восстановить',exported:'Файл сохранён',importBad:'Это не резервная копия ClockNest',importConfirm:'Восстановление заменит весь текущий прогресс. Продолжить?',imported:'Прогресс восстановлен',
+guide:'Руководство',privacy:'Конфиденциальность',resetAll:'Сбросить весь прогресс',resetQ1:'Сбросить весь прогресс, звёзды и значки?',resetQ2:'Точно? Отменить будет нельзя.',deleteAll:'Да, удалить всё',resetDone:'Прогресс сброшен',
+version:'Версия',developer:'Разработчик',platform:'Платформа',storage:'Хранение',storageLocal:'Только на устройстве',price:'Цена',free:'Полностью бесплатно',license:'Лицензия',store:'Магазин AppNest',shareApp:'Поделиться',feedback:'Отзыв',
+disclaimer:'ClockNest — для обучения и самостоятельной практики. Приложение не заменяет учителя, а прогресс хранится только на вашем устройстве.',credits:'Иллюстрации Тики созданы с помощью ИИ для AppNest.',
+shareText:'ClockNest: бесплатно учимся понимать часы с совёнком Тики',copied:'Ссылка скопирована',saveFail:'Не удалось сохранить — возможно, память заполнена',pressAgainExit:'Нажмите ещё раз, чтобы выйти',
+g1:'Привет! Я Тики 🦉. Я научу вас понимать часы шаг за шагом.',g2:'В «Пути обучения» 9 шагов: короткий урок, тренировка и тест.',g3:'Стрелки можно двигать пальцем. Попробуйте в «Свободных часах»!',g4:'Нажмите 🔊, чтобы услышать, как говорят время.',g5:'За тесты — звёзды и значки. Если ошибётесь, я объясню почему.',g6:'В настройках можно сменить язык, цвета и размер текста. Удачи!',skip:'Пропустить',letsGo:'Поехали!'
+};
+LANG.es={
+tagline:'Aprende a leer el reloj',home:'Inicio',path:'Ruta de aprendizaje',pathSub:'9 pasos desde cero',pathIntro:'Mejor en orden. Cada paso: una lección corta, práctica y un examen de 10 preguntas.',
+freeClock:'Reloj libre',freeClockSub:'Mueve las manecillas y escucha',exam:'Examen final',examSub:'20 preguntas por nivel',challenge:'Reto de 60 segundos',challengeSub:'¿Cuántas aciertas?',
+nowTime:'¿Qué hora es ahora?',nowTimeSub:'La hora actual, en voz alta',progress:'Mi progreso',progressSub:'{n} de {t} estrellas',
+hiMorning:'Buenos días',hiDay:'Buenas tardes',hiEvening:'Buenas tardes',hiNight:'Buenas noches',nowIs:'Ahora son las',
+continueLearn:'Sigue aprendiendo',continueQuiz:'Lección hecha — ahora el examen',unitN:'Paso {n}',allDone:'¡Completaste toda la ruta!',allDoneSub:'Imprime tu diploma y sigue practicando',
+theme:'Tema de color',settings:'Ajustes',about:'Acerca de',back:'Atrás',
+th_gold:'Negro y oro',th_ocean:'Océano',th_forest:'Bosque',th_sunset:'Atardecer',th_rose:'Rosa',dayMode:'Modo día (claro)',done:'Listo',
+bestScore:'Récord: {n}/10',lessonBtn:'Lección',lessonBtnSub:'{n} diapositivas con Tiki',practice:'Práctica',practiceSub:'Sin nota, con explicaciones',quiz:'Examen',quizSub:'10 preguntas · estrellas',nextUnit:'Siguiente paso',
+hourHand:'Horario (corta)',minHand:'Minutero (larga)',listen:'Escuchar',prev:'Atrás',next:'Siguiente',finishLesson:'Terminar lección ✓',taskDrag:'Arrastra la manecilla en el reloj',taskOk:'¡Genial! ¡Exacto!',orSay:'o:',lessonDone:'¡Lección completa! Ahora practica o haz el examen',
+q_read:'¿Qué hora marca el reloj?',q_words:'¿Cómo se dice esta hora?',q_find:'¿Qué reloj marca:',q_listen:'¡Escucha! ¿Qué reloj marca la hora que oíste?',q_set:'Mueve las manecillas a:',q_type:'Escribe la hora como en un reloj digital',
+q_conv24:'¿Qué hora es esta en un reloj normal?',q_conv12:'¿Cómo se escribe esta hora en formato 24 horas?',q_period_day:'Hay sol ☀️. ¿Qué hora es en formato 24?',q_period_night:'Hay luna 🌙. ¿Qué hora es en formato 24?',
+q_later:'¿Qué hora será dentro de {dur}?',q_howlong:'Empezamos a las {a} y terminamos a las {b}. ¿Cuánto tiempo pasó?',
+sc_wake:'Tiki se despierta por la mañana. ¿Qué hora encaja?',sc_breakfast:'Tiki desayuna. ¿A qué hora?',sc_school:'Tiki va a la escuela. ¿A qué hora?',sc_lunch:'Tiki almuerza. ¿A qué hora?',sc_play:'Tiki juega afuera por la tarde. ¿A qué hora?',sc_dinner:'Tiki cena. ¿A qué hora?',sc_teeth:'Tiki se cepilla antes de dormir. ¿A qué hora?',sc_sleep:'Tiki se va a dormir. ¿A qué hora?',
+check:'Comprobar ✓',hint:'Pista',playAgain:'Escuchar',start:'Inicio',end:'Fin',finish:'Terminar',seeResult:'Ver resultado',
+praise:'¡Muy bien!|¡Excelente!|¡Genial!|¡Correcto!|¡Campeón!|¡Exacto!',oops:'¡Casi!|No pasa nada, veamos por qué|Pequeño error — aquí va la explicación',
+youSet:'Pusiste:',youTyped:'Escribiste:',typeMore:'Escribe una hora completa, p. ej. 845',
+ex_hourOn:'La manecilla corta está en el {h}, así que la hora es {h}',ex_hourPast:'La corta pasó el {h} (aún no llega al {n}), así que la hora es {h}',ex_min0:'La larga está en el 12: en punto',ex_minOn:'La larga está en el {k}, es decir {m} minutos',ex_minPast:'La larga está {r} rayitas después del {k}: {b} + {r} = {m} minutos',ex_total:'Juntos: {d}, {w}',
+ex_24:'{a} − 12 = {b}, así que {d24} son las {d12} {p}.',ex_12:'{a} + 12 = {b}, así que se escribe {d24}.',ex_period:'{d} = {p}.',ex_scene:'Suele pasar hacia las {d} ({p}).',ex_later:'{a} más {dur} = {b}.',ex_howlong:'De {a} a {b} pasó {dur}.',
+c_hourHand:'¿Qué manecilla marca las horas?',c_minHand:'¿Qué manecilla marca los minutos?',c_short:'La corta y gruesa',c_long:'La larga y delgada',c_thin:'La roja muy fina',c_top:'¿Qué número está siempre arriba?',c_bottom:'¿Qué número está abajo?',c_count:'¿Cuántos números tiene el reloj?',
+c_turn:'La manecilla larga dio una vuelta completa. ¿Cuánto tiempo pasó?',c_hour:'Una hora',c_minute:'Un minuto',c_day:'Un día',c_second:'Un segundo',c_fast:'¿Qué manecilla es la más rápida?',c_wherehour:'¿A qué número señala la manecilla corta?',c_wheremin:'¿A qué número señala la manecilla larga?',c_dir:'¿Hacia dónde giran las manecillas?',
+cx_hour:'La manecilla corta y gruesa (naranja) marca las horas.',cx_min:'La larga y delgada (azul) marca los minutos.',cx_top:'El 12 siempre está arriba.',cx_bottom:'El 6 siempre está abajo.',cx_count:'El reloj tiene 12 números.',cx_turn:'Una vuelta de la larga = 60 minutos = 1 hora.',cx_fast:'El segundero (rojo fino) da una vuelta cada minuto.',cx_wherehour:'La corta señala el {h}.',cx_wheremin:'La larga señala el {k}.',cx_dir:'Giran en sentido horario: 1, 2, 3…',
+result:'Resultado',resPerfect:'¡Perfecto! ¡Campeón!',resGood:'¡Muy bien! Pasaste este paso',resTry:'¡Casi! Repasa la lección e inténtalo otra vez',resScore:'{n} correctas de {t}',newBest:'¡Nuevo récord!',again:'Otra vez',reviewLesson:'Repasar lección',
+chDone:'¡Se acabó el tiempo!',chScore:'{n} correctas',chBest:'Récord: {n}',practiceDone:'Práctica terminada',
+leaveQuiz:'¿Salir del examen? Las respuestas de este examen no se guardarán.',leave:'Salir',cancel:'Cancelar',continue:'Continuar',
+playIntro:'Arrastra las manecillas o usa los botones',minuteHelper:'Ayuda de minutos',showDigital:'Digital',showWords:'En palabras',autoSay:'Lectura automática',
+examIntro:'Examen mixto de 20 preguntas. Elige un nivel:',lvBeg:'Principiante',lvBegSub:'En punto, y media y cuartos',lvMid:'Intermedio',lvMidSub:'Cuartos, de 5 en 5 y digital',lvAdv:'Avanzado',lvAdvSub:'Cada minuto, 24 horas y la vida real',
+stStars:'Estrellas',stCorrect:'Aciertos',stAcc:'Precisión',stStreak:'Días seguidos',stCh:'Récord del reto',stBadges:'Insignias',badges:'Insignias',newBadge:'¡Nueva insignia!',great:'¡Genial!',
+b_first_lesson:'Primera lección',bd_first_lesson:'Terminaste una lección',b_first_quiz:'Primer examen',bd_first_quiz:'Terminaste un examen de paso',b_three_stars:'3 estrellas',bd_three_stars:'3 estrellas en un paso',b_half_path:'Medio camino',bd_half_path:'Pasaste 5 pasos',b_all_units:'Ruta completa',bd_all_units:'Pasaste los 9 pasos',
+b_answers100:'100 aciertos',bd_answers100:'100 respuestas correctas',b_challenge20:'Rayo',bd_challenge20:'20 aciertos en el reto de 60 s',b_streak7:'Semana seguida',bd_streak7:'Practicaste 7 días seguidos',b_exam_adv:'Experto',bd_exam_adv:'16+ en el examen avanzado',b_night_owl:'Búho nocturno',bd_night_owl:'Practicaste después de las 22:00',b_set_master:'Maestro de manecillas',bd_set_master:'25 manecillas bien colocadas',b_all_stars:'Corona',bd_all_stars:'3 estrellas en todos los pasos',
+certificate:'Diploma',certReady:'¡Pasaste todos los pasos! Imprímelo o guárdalo como PDF.',certLocked:'El diploma se desbloquea al pasar los {n} pasos.',printCert:'Imprimir / guardar PDF',certTitle:'Diploma de Excelencia',certGiven:'Otorgado a',certText:'por completar la ruta de lectura del reloj: analógico, digital y 24 horas.',certBy:'Tiki y el equipo de ClockNest',learner:'Estudiante',printFail:'No se pudo abrir la impresión',
+userName:'Nombre',userNameSub:'Aparece en el saludo, el diploma y la copia',language:'Idioma',sound:'Voz y sonidos',voiceOn:'Lectura en voz alta',voiceOnSub:'La app dice la hora',voiceRate:'Velocidad de voz',voiceTest:'Probar voz',voiceFound:'Hay voz para este idioma',voiceMissing:'No hay voz para este idioma en el dispositivo. Instálala en Ajustes → Idioma → Texto a voz',noVoice:'La voz no está disponible en este dispositivo',voiceOff:'La lectura está desactivada en ajustes',
+sfx:'Sonidos de juego',vibration:'Vibración',display:'Pantalla',textSize:'Tamaño de texto',h24:'Reloj de 24 horas',h24Sub:'En el reloj libre y en el inicio',animations:'Animaciones',
+backup:'Copia de seguridad',backupSub:'Guarda tu progreso en un archivo y restáuralo en otro dispositivo.',exportBtn:'Exportar copia',importBtn:'Restaurar copia',exported:'Copia guardada',importBad:'No es una copia de ClockNest',importConfirm:'Restaurar reemplaza todo el progreso actual. ¿Continuar?',imported:'Progreso restaurado',
+guide:'Guía',privacy:'Privacidad',resetAll:'Reiniciar todo el progreso',resetQ1:'¿Reiniciar todo el progreso, estrellas e insignias?',resetQ2:'¿Seguro? No se puede deshacer.',deleteAll:'Sí, borrar todo',resetDone:'Progreso reiniciado',
+version:'Versión',developer:'Desarrollador',platform:'Plataforma',storage:'Almacenamiento',storageLocal:'Solo en este dispositivo',price:'Precio',free:'Totalmente gratis',license:'Licencia',store:'Tienda AppNest',shareApp:'Compartir la app',feedback:'Enviar comentarios',
+disclaimer:'ClockNest es para aprender y practicar. No sustituye a un docente, y el progreso solo se guarda en tu dispositivo.',credits:'Las ilustraciones de Tiki se crearon con IA para AppNest.',
+shareText:'ClockNest: aprende a leer el reloj gratis con Tiki el búho',copied:'Enlace copiado',saveFail:'No se pudo guardar — quizá el almacenamiento está lleno',pressAgainExit:'Pulsa atrás otra vez para salir',
+g1:'¡Hola! Soy Tiki 🦉. Te enseñaré a leer el reloj paso a paso.',g2:'La ruta tiene 9 pasos: una lección corta, práctica y un examen.',g3:'Puedes arrastrar las manecillas con el dedo. ¡Pruébalo en "Reloj libre"!',g4:'Toca 🔊 para oír cómo se dice la hora.',g5:'Los exámenes dan estrellas e insignias. Si te equivocas, te explico por qué.',g6:'En ajustes puedes cambiar idioma, colores y tamaño del texto. ¡Suerte!',skip:'Saltar',letsGo:'¡Vamos!'
+};
+LANG.ar={
+tagline:'نتعلّم قراءة الساعة',home:'الرئيسية',path:'مسار التعلّم',pathSub:'9 خطوات من البداية',pathIntro:'يُفضّل السير بالترتيب. في كل خطوة: درس قصير وتدريب واختبار من 10 أسئلة.',
+freeClock:'ساعة حرّة',freeClockSub:'حرّك العقارب واستمع',exam:'الاختبار الشامل',examSub:'20 سؤالًا حسب المستوى',challenge:'تحدّي 60 ثانية',challengeSub:'كم تستطيع؟',
+nowTime:'كم الساعة الآن؟',nowTimeSub:'الوقت الحالي بصوت عالٍ',progress:'تقدّمي',progressSub:'{n} من {t} نجمة',
+hiMorning:'صباح الخير',hiDay:'نهارك سعيد',hiEvening:'مساء الخير',hiNight:'تصبح على خير',nowIs:'الساعة الآن',
+continueLearn:'نتابع التعلّم',continueQuiz:'انتهى الدرس — الآن الاختبار',unitN:'الخطوة {n}',allDone:'أنهيت المسار كاملًا!',allDoneSub:'اطبع شهادتك وتابع التدريب',
+theme:'ألوان التطبيق',settings:'الإعدادات',about:'حول التطبيق',back:'رجوع',
+th_gold:'أسود وذهبي',th_ocean:'محيط',th_forest:'غابة',th_sunset:'غروب',th_rose:'وردي',dayMode:'الوضع النهاري (فاتح)',done:'تم',
+bestScore:'الأفضل: {n}/10',lessonBtn:'درس',lessonBtnSub:'{n} شرائح مع تيكي',practice:'تدريب',practiceSub:'بلا علامة، مع شرح',quiz:'اختبار',quizSub:'10 أسئلة · نجوم',nextUnit:'الخطوة التالية',
+hourHand:'عقرب الساعات (قصير)',minHand:'عقرب الدقائق (طويل)',listen:'استماع',prev:'السابق',next:'التالي',finishLesson:'إنهاء الدرس ✓',taskDrag:'اسحب العقرب على الساعة',taskOk:'ممتاز! هكذا تمامًا!',orSay:'أو:',lessonDone:'اكتمل الدرس! الآن تدرّب أو اختبر نفسك',
+q_read:'كم الساعة في هذه الساعة؟',q_words:'كيف نقول هذا الوقت؟',q_find:'أيّ ساعة تُظهر:',q_listen:'استمع! أيّ ساعة تُظهر الوقت الذي سمعته؟',q_set:'حرّك العقارب إلى:',q_type:'اكتب الوقت كما في الساعة الرقمية',
+q_conv24:'ما هذا الوقت في الساعة العادية؟',q_conv12:'كيف نكتب هذا الوقت بنظام 24 ساعة؟',q_period_day:'الشمس مشرقة ☀️. كم الساعة بنظام 24؟',q_period_night:'القمر في السماء 🌙. كم الساعة بنظام 24؟',
+q_later:'كم ستكون الساعة بعد {dur}؟',q_howlong:'بدأنا في {a} وانتهينا في {b}. كم من الوقت مضى؟',
+sc_wake:'تيكي يستيقظ صباحًا. أيّ وقت يناسب؟',sc_breakfast:'تيكي يتناول الفطور. في أيّ ساعة؟',sc_school:'تيكي يذهب إلى المدرسة. في أيّ ساعة؟',sc_lunch:'تيكي يتناول الغداء. في أيّ ساعة؟',sc_play:'تيكي يلعب في الخارج بعد الظهر. في أيّ ساعة؟',sc_dinner:'تيكي يتناول العشاء. في أيّ ساعة؟',sc_teeth:'تيكي ينظّف أسنانه قبل النوم. في أيّ ساعة؟',sc_sleep:'تيكي يذهب إلى النوم. في أيّ ساعة؟',
+check:'تحقّق ✓',hint:'تلميح',playAgain:'استماع',start:'البداية',end:'النهاية',finish:'إنهاء',seeResult:'النتيجة',
+praise:'أحسنت!|ممتاز!|رائع!|صحيح!|بطل!|بالضبط!',oops:'قريب جدًا!|لا بأس، لنرَ السبب|خطأ صغير — إليك الشرح',
+youSet:'ضبطتَ:',youTyped:'كتبتَ:',typeMore:'اكتب وقتًا كاملًا، مثل 845',
+ex_hourOn:'العقرب القصير على {h}، إذن الساعة {h}',ex_hourPast:'تجاوز العقرب القصير {h} (ولم يصل إلى {n})، إذن الساعة {h}',ex_min0:'العقرب الطويل على 12 — تمامًا',ex_minOn:'العقرب الطويل على {k}، أي {m} دقيقة',ex_minPast:'العقرب الطويل بعد {k} بـ{r} خطوط: {b} + {r} = {m} دقيقة',ex_total:'معًا: {d}، {w}',
+ex_24:'{a} − 12 = {b}، إذن {d24} هي {d12} {p}.',ex_12:'{a} + 12 = {b}، لذلك نكتب {d24}.',ex_period:'{d} = {p}.',ex_scene:'يحدث هذا عادةً نحو {d} ({p}).',ex_later:'{a} + {dur} = {b}.',ex_howlong:'من {a} إلى {b} مضى {dur}.',
+c_hourHand:'أيّ عقرب يدلّ على الساعات؟',c_minHand:'أيّ عقرب يدلّ على الدقائق؟',c_short:'القصير السميك',c_long:'الطويل الرفيع',c_thin:'الأحمر الرفيع جدًا',c_top:'أيّ رقم يكون دائمًا في الأعلى؟',c_bottom:'أيّ رقم في الأسفل؟',c_count:'كم رقمًا في الساعة؟',
+c_turn:'دار العقرب الطويل دورة كاملة. كم من الوقت مضى؟',c_hour:'ساعة',c_minute:'دقيقة',c_day:'يوم',c_second:'ثانية',c_fast:'أيّ عقرب هو الأسرع؟',c_wherehour:'إلى أيّ رقم يشير العقرب القصير؟',c_wheremin:'إلى أيّ رقم يشير العقرب الطويل؟',c_dir:'في أيّ اتجاه تتحرّك العقارب؟',
+cx_hour:'العقرب القصير السميك (البرتقالي) يدلّ على الساعات.',cx_min:'العقرب الطويل الرفيع (الأزرق) يدلّ على الدقائق.',cx_top:'الرقم 12 دائمًا في الأعلى.',cx_bottom:'الرقم 6 دائمًا في الأسفل.',cx_count:'في الساعة 12 رقمًا.',cx_turn:'دورة كاملة للطويل = 60 دقيقة = ساعة.',cx_fast:'عقرب الثواني (الأحمر الرفيع) يدور كل دقيقة.',cx_wherehour:'العقرب القصير يشير إلى {h}.',cx_wheremin:'العقرب الطويل يشير إلى {k}.',cx_dir:'تتحرّك العقارب باتجاه عقارب الساعة: 1، 2، 3…',
+result:'النتيجة',resPerfect:'ممتاز! بطل!',resGood:'أحسنت! اجتزت هذه الخطوة',resTry:'قريب! راجع الدرس وحاول مرة أخرى',resScore:'{n} إجابات صحيحة من {t}',newBest:'رقم قياسي جديد!',again:'مرة أخرى',reviewLesson:'مراجعة الدرس',
+chDone:'انتهى الوقت!',chScore:'{n} إجابات صحيحة',chBest:'الأفضل: {n}',practiceDone:'انتهى التدريب',
+leaveQuiz:'الخروج من الاختبار؟ لن تُحفظ إجابات هذا الاختبار.',leave:'خروج',cancel:'إلغاء',continue:'متابعة',
+playIntro:'اسحب العقارب أو استخدم الأزرار',minuteHelper:'مساعد الدقائق',showDigital:'رقمي',showWords:'بالكلمات',autoSay:'قراءة تلقائية',
+examIntro:'اختبار من 20 سؤالًا متنوّعًا. اختر المستوى:',lvBeg:'مبتدئ',lvBegSub:'تمامًا والنصف والربع',lvMid:'متوسط',lvMidSub:'الأرباع وكل 5 دقائق والرقمي',lvAdv:'متقدّم',lvAdvSub:'كل دقيقة ونظام 24 وأسئلة من الحياة',
+stStars:'نجوم',stCorrect:'إجابات صحيحة',stAcc:'الدقّة',stStreak:'أيام متتالية',stCh:'أفضل تحدٍّ',stBadges:'أوسمة',badges:'أوسمة',newBadge:'وسام جديد!',great:'رائع!',
+b_first_lesson:'الدرس الأول',bd_first_lesson:'أنهيت درسًا كاملًا',b_first_quiz:'الاختبار الأول',bd_first_quiz:'أنهيت اختبار خطوة',b_three_stars:'3 نجوم',bd_three_stars:'3 نجوم في خطوة واحدة',b_half_path:'نصف الطريق',bd_half_path:'اجتزت 5 خطوات',b_all_units:'المسار كاملًا',bd_all_units:'اجتزت الخطوات التسع',
+b_answers100:'100 صحيحة',bd_answers100:'100 إجابة صحيحة',b_challenge20:'البرق',bd_challenge20:'20 صحيحة في تحدّي 60 ثانية',b_streak7:'أسبوع متواصل',bd_streak7:'تدرّبت 7 أيام متتالية',b_exam_adv:'خبير',bd_exam_adv:'16+ في الاختبار المتقدّم',b_night_owl:'بومة الليل',bd_night_owl:'تدرّبت بعد 22:00',b_set_master:'سيّد العقارب',bd_set_master:'25 ضبطًا صحيحًا للعقارب',b_all_stars:'التاج',bd_all_stars:'3 نجوم في كل الخطوات',
+certificate:'شهادة',certReady:'اجتزت كل الخطوات! اطبعها أو احفظها PDF.',certLocked:'تُفتح الشهادة بعد اجتياز كل الخطوات الـ{n}.',printCert:'طباعة / حفظ PDF',certTitle:'شهادة تفوّق',certGiven:'تُمنح إلى',certText:'لإتمام مسار قراءة الساعة: العقارب والرقمي ونظام 24 ساعة.',certBy:'تيكي وفريق ClockNest',learner:'المتعلّم',printFail:'تعذّر فتح الطباعة',
+userName:'اسم المستخدم',userNameSub:'يظهر في التحية والشهادة والنسخة الاحتياطية',language:'اللغة',sound:'الصوت',voiceOn:'القراءة الصوتية',voiceOnSub:'التطبيق ينطق الوقت',voiceRate:'سرعة النطق',voiceTest:'تجربة الصوت',voiceFound:'يوجد صوت لهذه اللغة',voiceMissing:'لا يوجد صوت لهذه اللغة على الجهاز. ثبّته من: الإعدادات ← اللغة ← تحويل النص إلى كلام',noVoice:'القراءة الصوتية غير متاحة على هذا الجهاز',voiceOff:'القراءة الصوتية متوقفة في الإعدادات',
+sfx:'أصوات اللعبة',vibration:'الاهتزاز',display:'العرض',textSize:'حجم النص',h24:'نظام 24 ساعة',h24Sub:'في الساعة الحرّة والرئيسية',animations:'الحركة',
+backup:'نسخة احتياطية',backupSub:'احفظ تقدّمك في ملف واستعده على جهاز آخر.',exportBtn:'تصدير',importBtn:'استعادة',exported:'تم حفظ الملف',importBad:'هذا ليس ملف نسخة احتياطية لـClockNest',importConfirm:'الاستعادة تستبدل كل التقدّم الحالي. متابعة؟',imported:'تمت استعادة التقدّم',
+guide:'الدليل',privacy:'سياسة الخصوصية',resetAll:'مسح كل التقدّم',resetQ1:'مسح كل التقدّم والنجوم والأوسمة؟',resetQ2:'هل أنت متأكد؟ لا يمكن التراجع.',deleteAll:'نعم، احذف الكل',resetDone:'تم مسح التقدّم',
+version:'الإصدار',developer:'المطوّر',platform:'المنصّة',storage:'التخزين',storageLocal:'على الجهاز فقط',price:'السعر',free:'مجاني تمامًا',license:'الترخيص',store:'متجر AppNest',shareApp:'شارك التطبيق',feedback:'أرسل ملاحظاتك',
+disclaimer:'ClockNest للتعلّم والتدريب الذاتي. لا يغني عن المعلّم، ويُحفظ التقدّم على جهازك فقط.',credits:'رسومات تيكي أُنشئت بالذكاء الاصطناعي لـAppNest.',
+shareText:'ClockNest: تعلّم قراءة الساعة مجانًا مع البومة تيكي',copied:'تم نسخ الرابط',saveFail:'فشل الحفظ — ربما امتلأت ذاكرة الجهاز',pressAgainExit:'اضغط رجوع مرة أخرى للخروج',
+g1:'مرحبًا! أنا تيكي 🦉. سأعلّمك قراءة الساعة خطوة بخطوة.',g2:'في "مسار التعلّم" 9 خطوات: درس قصير وتدريب واختبار.',g3:'يمكنك سحب العقارب بإصبعك. جرّب ذلك في "الساعة الحرّة"!',g4:'اضغط 🔊 لتسمع كيف نقول الوقت.',g5:'في الاختبارات تجمع نجومًا وأوسمة، وإن أخطأت أشرح لك السبب.',g6:'في الإعدادات يمكنك تغيير اللغة والألوان وحجم النص. بالتوفيق!',skip:'تخطٍّ',letsGo:'هيا نبدأ!'
+};
+
+/* ClockNest · time → words in 5 languages
+   tw(lang, h24, m) -> {main, alt, period, digital12, digital24}
+   main  = the natural spoken phrase ("רבע לתשע")
+   alt   = the "digital" reading ("שמונה ארבעים וחמש") or null
+   period= time-of-day phrase ("בערב") */
+var TW = (function(){
+  function pad(n){return (n<10?'0':'')+n;}
+  function h12(h){var x=h%12;return x===0?12:x;}
+
+  /* ---------- Hebrew ---------- */
+  var HE_H=['','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר','אחת עשרה','שתים עשרה'];
+  var HE_F=['אפס','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר','אחת עשרה','שתים עשרה','שלוש עשרה','ארבע עשרה','חמש עשרה','שש עשרה','שבע עשרה','שמונה עשרה','תשע עשרה'];
+  var HE_T={2:'עשרים',3:'שלושים',4:'ארבעים',5:'חמישים'};
+  function heNum(n){ if(n<20)return HE_F[n]; var t=Math.floor(n/10),u=n%10; return HE_T[t]+(u?' ו'+HE_F[u]:''); }
+  function heMins(n){ // "שבע דקות", "דקה", "שתי דקות"
+    if(n===1)return 'דקה'; if(n===2)return 'שתי דקות'; return heNum(n)+' דקות'; }
+  function hePeriod(h){ if(h===0&&true)return 'בלילה'; if(h<5)return 'בלילה'; if(h<12)return 'בבוקר'; if(h<15)return 'בצהריים'; if(h<18)return 'אחר הצהריים'; if(h<22)return 'בערב'; return 'בלילה'; }
+  function he(h,m){
+    var H=HE_H[h12(h)], N=HE_H[h12(h+1)], main;
+    if(m===0) main=(h===12?'שתים עשרה בצהריים':h===0?'חצות — שתים עשרה בלילה':H+' בדיוק');
+    else if(m===15) main=H+' ורבע';
+    else if(m===30) main=H+' וחצי';
+    else if(m===45) main='רבע ל'+N;
+    else if(m<30){ main = (m===5||m===10||m===20||m===25) ? H+' ו'+heNum(m) : H+' ו'+heMins(m); }
+    else { var r=60-m; main = (r===5||r===10||r===20||r===25) ? heNum(r)+' ל'+N : heMins(r)+' ל'+N; }
+    var alt = m===0?null : H+' '+(m<10?'אפס '+heNum(m):heNum(m));
+    return {main:main, alt:alt, period:hePeriod(h)};
+  }
+
+  /* ---------- English ---------- */
+  var EN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var EN_T={2:'twenty',3:'thirty',4:'forty',5:'fifty'};
+  function enNum(n){ if(n<20)return EN[n]; var t=Math.floor(n/10),u=n%10; return EN_T[t]+(u?'-'+EN[u]:''); }
+  function enPeriod(h){ if(h<5)return 'at night'; if(h<12)return 'in the morning'; if(h<18)return 'in the afternoon'; if(h<22)return 'in the evening'; return 'at night'; }
+  function en(h,m){
+    var H=enNum(h12(h)), N=enNum(h12(h+1)), main;
+    if(m===0) main=(h===12?'twelve o’clock — noon':h===0?'twelve o’clock — midnight':H+' o’clock');
+    else if(m===15) main='quarter past '+H;
+    else if(m===30) main='half past '+H;
+    else if(m===45) main='quarter to '+N;
+    else if(m<30) main=(m%5===0? enNum(m) : enNum(m)+(m===1?' minute':' minutes'))+' past '+H;
+    else { var r=60-m; main=(r%5===0? enNum(r) : enNum(r)+(r===1?' minute':' minutes'))+' to '+N; }
+    var alt = m===0?null : H+' '+(m<10?'oh '+enNum(m):enNum(m));
+    return {main:main, alt:alt, period:enPeriod(h)};
+  }
+
+  /* ---------- Spanish ---------- */
+  var ES=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+  var ES_T={3:'treinta',4:'cuarenta',5:'cincuenta'};
+  function esNum(n){ if(n<30)return ES[n]; var t=Math.floor(n/10),u=n%10; return ES_T[t]+(u?' y '+ES[u]:''); }
+  function esHour(n){ return n===1?'la una':'las '+ES[n]; }
+  function esPeriod(h){ if(h<6)return 'de la madrugada'; if(h<12)return 'de la mañana'; if(h<20)return 'de la tarde'; return 'de la noche'; }
+  function es(h,m){
+    var H=esHour(h12(h)), N=esHour(h12(h+1)), main;
+    if(m===0) main=H+' en punto';
+    else if(m===15) main=H+' y cuarto';
+    else if(m===30) main=H+' y media';
+    else if(m===45) main=N+' menos cuarto';
+    else if(m<30) main=H+' y '+(m===1?'un minuto':esNum(m));
+    else main=N+' menos '+(60-m===1?'un minuto':esNum(60-m));
+    var alt = m<10?null : H+' '+esNum(m);
+    return {main:main, alt:alt, period:esPeriod(h)};
+  }
+
+  /* ---------- Russian ---------- */
+  var RU=['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
+  var RU_T={2:'двадцать',3:'тридцать',4:'сорок',5:'пятьдесят'};
+  var RU_GEN_ORD=['','первого','второго','третьего','четвёртого','пятого','шестого','седьмого','восьмого','девятого','десятого','одиннадцатого','двенадцатого'];
+  var RU_GEN={5:'пяти',10:'десяти',20:'двадцати',25:'двадцати пяти'};
+  function ruNum(n,fem){ var w;
+    if(n<20){ w=RU[n]; } else { var t=Math.floor(n/10),u=n%10; w=RU_T[t]+(u?' '+RU[u]:''); }
+    if(fem){ w=w.replace(/(^| )один$/,'$1одна').replace(/(^| )два$/,'$1две'); } return w; }
+  function ruPl(n,a,b,c){ var d=n%10, dd=n%100; if(dd>10&&dd<20)return c; if(d===1)return a; if(d>=2&&d<=4)return b; return c; }
+  function ruHourNom(n){ return n===1?'час':ruNum(n); }
+  function ruPeriod(h){ if(h<4)return 'ночи'; if(h<12)return 'утра'; if(h<17)return 'дня'; return 'вечера'; }
+  function ru(h,m){
+    var hh=h12(h), nx=h12(h+1), main;
+    var formal=(hh===1?'час':ruNum(hh)+' '+ruPl(hh,'час','часа','часов'))+(m?' '+ruNum(m,true)+' '+ruPl(m,'минута','минуты','минут'):'');
+    if(m===0) main='ровно '+ruHourNom(hh);
+    else if(m===15) main='четверть '+RU_GEN_ORD[nx];
+    else if(m===30) main='половина '+RU_GEN_ORD[nx];
+    else if(m===45) main='без четверти '+ruHourNom(nx);
+    else if(m===5||m===10||m===20||m===25) main=ruNum(m,true)+' минут '+RU_GEN_ORD[nx];
+    else if(RU_GEN[60-m]) main='без '+RU_GEN[60-m]+' '+ruHourNom(nx);
+    else main=formal;
+    var alt = (m===0||main===formal)?null:formal;
+    return {main:main, alt:alt, period:ruPeriod(h)};
+  }
+
+  /* ---------- Arabic ---------- */
+  var AR_H=['','الواحدة','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة'];
+  function arMins(n){ if(n===1)return 'دقيقة واحدة'; if(n===2)return 'دقيقتان'; if(n<=10)return n+' دقائق'; return n+' دقيقة'; }
+  function arPeriod(h){ if(h<4)return 'ليلًا'; if(h<12)return 'صباحًا'; if(h<15)return 'ظهرًا'; if(h<21)return 'مساءً'; return 'ليلًا'; }
+  function ar(h,m){
+    var H=AR_H[h12(h)], N=AR_H[h12(h+1)], main;
+    var W={5:'خمس دقائق',10:'عشر دقائق'};
+    if(m===0) main=H+' تمامًا';
+    else if(m===15) main=H+' والربع';
+    else if(m===20) main=H+' والثلث';
+    else if(m===30) main=H+' والنصف';
+    else if(m===40) main=N+' إلا ثلثًا';
+    else if(m===45) main=N+' إلا ربعًا';
+    else if(m===5||m===10) main=H+' و'+W[m];
+    else if(m===25) main=H+' والنصف إلا خمس دقائق';
+    else if(m===35) main=H+' والنصف وخمس دقائق';
+    else if(m===50||m===55) main=N+' إلا '+W[60-m];
+    else if(m<30) main=H+' و'+arMins(m);
+    else main=N+' إلا '+(60-m===2?'دقيقتين':arMins(60-m));
+    return {main:main, alt:null, period:arPeriod(h)};
+  }
+
+  var F={he:he,en:en,es:es,ru:ru,ar:ar};
+  function tw(lang,h,m){
+    var r=(F[lang]||en)(h,m);
+    r.digital12=h12(h)+':'+pad(m);
+    r.digital24=pad(h)+':'+pad(m);
+    return r;
+  }
+  /* sentence for speech: "השעה רבע לתשע בערב" */
+  var SAY={he:'השעה ',en:'It is ',es:'Son ',ru:'Сейчас ',ar:'الساعة '};
+  function sentence(lang,h,m,withPeriod){
+    var r=tw(lang,h,m), main=r.main;
+    if(lang==='es'){ main=(/^la una/.test(main)?'Es ':'Son ')+main;
+      return main+(withPeriod?' '+r.period:''); }
+    var p = withPeriod && !(m===0&&(h===0||h===12)) ? ' '+r.period : '';
+    return (SAY[lang]||SAY.en)+main+p;
+  }
+  return {tw:tw, sentence:sentence, h12:h12, pad:pad};
+})();
+
+/* ClockNest · analog clock component (SVG, draggable hands) */
+var Clock = (function(){
+  var NS='http://www.w3.org/2000/svg', uid=0;
+  function norm(a){ a%=360; return a<0?a+360:a; }
+  function adiff(a,b){ var d=Math.abs(norm(a)-norm(b)); return d>180?360-d:d; }
+  function pt(r,a){ var t=(a-90)*Math.PI/180; return [r*Math.cos(t), r*Math.sin(t)]; }
+  function f(n){ return Math.round(n*100)/100; }
+
+  function create(host, o){
+    o=o||{}; var id='ck'+(++uid);
+    var st={h:o.h==null?3:o.h, m:o.m||0, s:0, aH:0, aM:0, aS:0, drag:null, anim:0};
+    var R=100, VB=o.minuteRing?126:108;
+    var svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox',(-VB)+' '+(-VB)+' '+(VB*2)+' '+(VB*2));
+    svg.setAttribute('class','clock'+(o.interactive?' clock-int':'')+(o.mini?' clock-mini':''));
+    svg.setAttribute('role','img');
+    host.innerHTML=''; host.appendChild(svg);
+
+    function build(){
+      VB=o.minuteRing?126:108;
+      svg.setAttribute('viewBox',(-VB)+' '+(-VB)+' '+(VB*2)+' '+(VB*2));
+      var s='';
+      s+='<circle class="ck-rim" r="'+(R+5)+'"/>';
+      s+='<circle class="ck-face" r="'+R+'"/>';
+      s+='<g class="ck-deco" id="'+id+'d"></g>';
+      // ticks
+      for(var i=0;i<60;i++){ var big=i%5===0, a=i*6, p1=pt(R-(big?11:6),a), p2=pt(R-2,a);
+        if(o.mini&&!big)continue;
+        s+='<line class="'+(big?'ck-tk5':'ck-tk')+'" x1="'+f(p1[0])+'" y1="'+f(p1[1])+'" x2="'+f(p2[0])+'" y2="'+f(p2[1])+'"/>'; }
+      // numbers
+      var hl=o.highlight||[];
+      for(var n=1;n<=12;n++){ var q=pt(o.mini?74:76,n*30);
+        if(hl.indexOf(n)>=0) s+='<circle class="ck-hl" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="15"/>';
+        s+='<text class="ck-num'+(hl.indexOf(n)>=0?' on':'')+'" x="'+f(q[0])+'" y="'+f(q[1])+'">'+n+'</text>'; }
+      // minute ring
+      if(o.minuteRing){ for(var k=0;k<12;k++){ var mm=k*5, r=pt(117,k*30);
+        s+='<text class="ck-mr" x="'+f(r[0])+'" y="'+f(r[1])+'">'+(mm<10?'0'+mm:mm)+'</text>'; } }
+      if(o.dayIcon) s+='<text class="ck-day" id="'+id+'i" x="0" y="40"></text>';
+      if(o.label) s+='<text class="ck-lbl" x="0" y="-36">'+o.label+'</text>';
+      s+='<g id="'+id+'hh" class="ck-hh"><line x1="0" y1="12" x2="0" y2="-50"/></g>';
+      s+='<g id="'+id+'mh" class="ck-mh"><line x1="0" y1="14" x2="0" y2="-80"/></g>';
+      if(o.seconds) s+='<g id="'+id+'sh" class="ck-sh"><line x1="0" y1="18" x2="0" y2="-88"/></g>';
+      s+='<circle class="ck-cap" r="6.5"/><circle class="ck-cap2" r="2.5"/>';
+      svg.innerHTML=s;
+      if(o.hideHour) svg.querySelector('#'+id+'hh').style.display='none';
+      if(o.hideMinute) svg.querySelector('#'+id+'mh').style.display='none';
+      st.aH=tH(); st.aM=tM(); st.aS=st.s*6; draw(); deco();
+    }
+    function tH(){ return ((st.h%12)+st.m/60+(o.seconds?st.s/3600:0))*30; }
+    function tM(){ return st.m*6+(o.seconds?st.s/10:0); }
+    function draw(){
+      var hh=svg.querySelector('#'+id+'hh'), mh=svg.querySelector('#'+id+'mh'), sh=svg.querySelector('#'+id+'sh');
+      if(hh)hh.setAttribute('transform','rotate('+f(st.aH)+')');
+      if(mh)mh.setAttribute('transform','rotate('+f(st.aM)+')');
+      if(sh)sh.setAttribute('transform','rotate('+f(st.aS)+')');
+      var ic=svg.querySelector('#'+id+'i'); if(ic) ic.textContent=(st.h>=6&&st.h<18)?'☀️':'🌙';
+      if(o.arc||o.quarters) deco();
+    }
+    function deco(){
+      var g=svg.querySelector('#'+id+'d'); if(!g)return; var s='';
+      if(o.half){ s+='<path class="ck-half" d="M0,'+(-R)+' A'+R+','+R+' 0 0 1 0,'+R+' Z"/>';
+        s+='<line class="ck-qline" x1="0" y1="'+(-R)+'" x2="0" y2="'+R+'"/>'; }
+      if(o.quarters){ var past=Math.floor(norm(st.aM+0.01)/90);
+        for(var q=0;q<4;q++){ var a1=q*90,a2=a1+90,p1=pt(R,a1),p2=pt(R,a2);
+          s+='<path class="ck-q'+(q<past?' on':'')+'" d="M0,0 L'+f(p1[0])+','+f(p1[1])+' A'+R+','+R+' 0 0 1 '+f(p2[0])+','+f(p2[1])+' Z"/>'; }
+        s+='<line class="ck-qline" x1="0" y1="'+(-R)+'" x2="0" y2="'+R+'"/><line class="ck-qline" x1="'+(-R)+'" y1="0" x2="'+R+'" y2="0"/>'; }
+      if(o.arc){ var a=norm(st.aM); if(a>0.5){ var e=pt(R-1,a);
+        s+='<path class="ck-arc" d="M0,0 L0,'+(-(R-1))+' A'+(R-1)+','+(R-1)+' 0 '+(a>180?1:0)+' 1 '+f(e[0])+','+f(e[1])+' Z"/>'; } }
+      g.innerHTML=s;
+    }
+    function set(h,m,anim,s){
+      st.h=((h%24)+24)%24; st.m=((m%60)+60)%60; st.s=s||0;
+      var toH=tH(), toM=tM(), toS=st.s*6;
+      if(anim===false || !o.animate && anim!==true){ cancelAnimationFrame(st.anim); st.aH=toH; st.aM=toM; st.aS=toS; draw(); return; }
+      var fH=st.aH, fM=st.aM, t0=performance.now(), D=Math.min(900, 350+Math.abs(toM-fM)*1.2);
+      // move forward the "real" way when close, else shortest path
+      var dM=toM-fM; if(Math.abs(dM)>180) dM+= dM>0?-360:360;
+      var dH=toH-fH; if(Math.abs(dH)>180) dH+= dH>0?-360:360;
+      cancelAnimationFrame(st.anim);
+      (function step(t){ var k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3);
+        st.aH=fH+dH*e; st.aM=fM+dM*e; st.aS=toS; draw();
+        if(k<1) st.anim=requestAnimationFrame(step); else { st.aH=toH; st.aM=toM; draw(); } })(t0);
+    }
+    // ---------- dragging ----------
+    function ptr(e){ var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY;
+      var q=p.matrixTransform(svg.getScreenCTM().inverse()); return {x:q.x,y:q.y,d:Math.sqrt(q.x*q.x+q.y*q.y),a:norm(Math.atan2(q.x,-q.y)*180/Math.PI)}; }
+    function down(e){
+      if(!o.interactive)return; var p=ptr(e); if(p.d>VB)return;
+      var which;
+      if(o.lockMinute) which='h'; else if(o.lockHour) which='m';
+      else { var dh=adiff(p.a,st.aH), dm=adiff(p.a,st.aM);
+        if(p.d<62 && dh<28) which='h'; else if(dm<45) which='m'; else if(dh<20) which='h'; else which= dm<=dh?'m':'h'; }
+      st.drag=which; svg.classList.add('dragging','drag-'+which);
+      try{svg.setPointerCapture(e.pointerId);}catch(x){}
+      e.preventDefault(); move(e);
+    }
+    function move(e){
+      if(!st.drag)return; var p=ptr(e), step=o.snap||1, oh=st.h, om=st.m;
+      if(st.drag==='m'){
+        var nm=Math.round(p.a/6/step)*step%60, d=nm-st.m;
+        if(d<-30) st.h=(st.h+1)%24; else if(d>30) st.h=(st.h+23)%24;
+        st.m=nm;
+      } else {
+        var hh=Math.round(p.a/30-st.m/60); hh=((hh%12)+12)%12;
+        var pm=st.h>=12; st.h=hh+(pm?12:0);
+      }
+      if(oh!==st.h||om!==st.m){ st.aH=tH(); st.aM=tM(); draw(); if(o.onChange)o.onChange(st.h,st.m,st.drag); }
+    }
+    function up(){ if(!st.drag)return; st.drag=null; svg.classList.remove('dragging','drag-h','drag-m'); if(o.onEnd)o.onEnd(st.h,st.m); }
+    svg.addEventListener('pointerdown',down);
+    svg.addEventListener('pointermove',move);
+    svg.addEventListener('pointerup',up);
+    svg.addEventListener('pointercancel',up);
+
+    build(); set(st.h,st.m,false);
+    return {
+      el:svg,
+      set:set,
+      get:function(){return {h:st.h,m:st.m};},
+      opt:function(k,v){ o[k]=v; build(); },
+      opts:o
+    };
+  }
+  return {create:create};
+})();
+
+/* ClockNest · "Tiki" the owl — drawn in code; replaced by tiki-<pose>.webp when the image exists */
+var Owl = (function(){
+  function svg(pose){
+    var happy=pose==='happy'||pose==='medal', sleep=pose==='sleep', think=pose==='think';
+    var eyes;
+    if(sleep) eyes='<path d="M30 44 q8 6 16 0 M54 44 q8 6 16 0" class="ow-ln"/>';
+    else if(happy) eyes='<path d="M30 46 q8 -9 16 0 M54 46 q8 -9 16 0" class="ow-ln"/>';
+    else eyes='<circle cx="38" cy="44" r="12" fill="#fff"/><circle cx="62" cy="44" r="12" fill="#fff"/>'+
+      '<circle cx="'+(think?41:39)+'" cy="'+(think?41:45)+'" r="6" fill="#1d2433"/><circle cx="'+(think?65:63)+'" cy="'+(think?41:45)+'" r="6" fill="#1d2433"/>'+
+      '<circle cx="'+(think?43:41)+'" cy="'+(think?39:43)+'" r="2" fill="#fff"/><circle cx="'+(think?67:65)+'" cy="'+(think?39:43)+'" r="2" fill="#fff"/>';
+    var lw = pose==='wave'||pose==='happy' ? '<path d="M17 62 q-14 -18 -6 -34 q10 8 14 30 z" class="ow-wing"/>' : '<path d="M18 58 q-10 16 0 32 q8 -8 8 -26 z" class="ow-wing"/>';
+    var rw = pose==='point'||pose==='happy' ? '<path d="M83 62 q14 -18 6 -34 q-10 8 -14 30 z" class="ow-wing"/>' : '<path d="M82 58 q10 16 0 32 q-8 -8 -8 -26 z" class="ow-wing"/>';
+    var extra='';
+    if(happy) extra+='<text x="6" y="22" class="ow-star">★</text><text x="84" y="18" class="ow-star">★</text><text x="90" y="44" class="ow-star s">★</text>';
+    if(think) extra+='<text x="80" y="22" class="ow-q">?</text>';
+    if(sleep) extra+='<text x="76" y="20" class="ow-z">z</text><text x="86" y="10" class="ow-z s">z</text><path d="M30 22 q20 -26 42 0 z" fill="#3d5a99"/><circle cx="74" cy="12" r="4" fill="#fff"/>';
+    if(pose==='medal') extra+='<path d="M44 74 l6 10 l6 -10" stroke="#d33" stroke-width="3" fill="none"/><circle cx="50" cy="88" r="7" fill="#f5c542" stroke="#b8860b" stroke-width="1.5"/>';
+    return '<svg class="owl-svg" viewBox="0 0 100 104" aria-hidden="true">'+
+      '<path d="M24 22 l6 -14 l8 12 z M76 22 l-6 -14 l-8 12 z" class="ow-body"/>'+
+      '<ellipse cx="50" cy="58" rx="34" ry="38" class="ow-body"/>'+
+      '<ellipse cx="50" cy="70" rx="22" ry="24" class="ow-belly"/>'+
+      '<path d="M40 70 q3 3 6 0 M54 70 q3 3 6 0 M47 80 q3 3 6 0" class="ow-ln2"/>'+
+      lw+rw+eyes+
+      '<path d="M46 52 l4 7 l4 -7 z" fill="#f08a24"/>'+
+      (pose==='medal'?'':'<path d="M42 62 l8 3 l8 -3 l0 6 l-8 -3 l-8 3 z" fill="#f08a24"/>')+
+      '<path d="M38 95 l-4 6 M42 95 l0 7 M58 95 l0 7 M62 95 l4 6" stroke="#f08a24" stroke-width="3" stroke-linecap="round"/>'+
+      extra+'</svg>';
+  }
+  var have={}; // pose -> true/false once known
+  function html(pose,cls){
+    pose=pose||'wave';
+    if(have[pose]===false) return '<div class="owl '+(cls||'')+'">'+svg(pose)+'</div>';
+    return '<div class="owl '+(cls||'')+'"><img alt="" src="tiki-'+pose+'.webp" data-pose="'+pose+'" onerror="Owl.miss(this)" onload="Owl.ok(this)"></div>';
+  }
+  function miss(img){ var p=img.getAttribute('data-pose'); have[p]=false; var d=document.createElement('div'); d.innerHTML=svg(p); img.replaceWith(d.firstChild); }
+  function ok(img){ have[img.getAttribute('data-pose')]=true; }
+  // scene images with emoji fallback
+  var SCENES={wake:'🌅',breakfast:'🥣',school:'🎒',lunch:'🍝',play:'⚽',dinner:'🍲',teeth:'🪥',sleep:'🌙'};
+  var haveScene={};
+  function scene(k){
+    if(haveScene[k]===false) return '<div class="scene"><span class="scene-emo">'+SCENES[k]+'</span></div>';
+    return '<div class="scene"><img alt="" src="scene-'+k+'.webp" data-k="'+k+'" onerror="Owl.missScene(this)"></div>';
+  }
+  function missScene(img){ var k=img.getAttribute('data-k'); haveScene[k]=false; var s=document.createElement('span'); s.className='scene-emo'; s.textContent=SCENES[k]; img.replaceWith(s); }
+  return {svg:svg, html:html, miss:miss, ok:ok, scene:scene, missScene:missScene, SCENES:SCENES};
+})();
+
+/* ClockNest · the learning path — 9 units, slides in 5 languages */
+function L(he,en,ru,es,ar){return {he:he,en:en,ru:ru,es:es,ar:ar};}
+var UNITS=[
+{id:'u1', ex:[10,10], title:L('הכרות עם השעון','Meet the clock','Знакомство с часами','Conoce el reloj','تعرّف على الساعة'),
+ sub:L('מספרים, מחוגים וכיוון','Numbers, hands and direction','Цифры, стрелки и направление','Números, manecillas y dirección','الأرقام والعقارب والاتجاه'),
+ slides:[
+ {owl:'wave',c:{h:10,m:10},demo:'count',t:L('היי! אני טיקי 🦉 וביחד נלמד לקרוא שעון. זה שעון מחוגים. יש בו 12 מספרים שמסודרים במעגל.','Hi! I’m Tiki 🦉 and together we’ll learn to read a clock. This is an analog clock. It has 12 numbers arranged in a circle.','Привет! Я Тики 🦉, и вместе мы научимся понимать часы. Это часы со стрелками. На них 12 чисел, расположенных по кругу.','¡Hola! Soy Tiki 🦉 y juntos aprenderemos a leer el reloj. Este es un reloj de manecillas. Tiene 12 números colocados en círculo.','مرحبًا! أنا تيكي 🦉 وسنتعلّم معًا قراءة الساعة. هذه ساعة بعقارب، وفيها 12 رقمًا مرتّبة في دائرة.')},
+ {owl:'point',c:{h:10,m:10,highlight:[12,3,6,9]},t:L('ה-12 תמיד למעלה, ה-6 למטה, ה-3 בצד ימין וה-9 בצד שמאל.','12 is always at the top, 6 at the bottom, 3 on the right and 9 on the left.','12 всегда наверху, 6 внизу, 3 справа, а 9 слева.','El 12 siempre está arriba, el 6 abajo, el 3 a la derecha y el 9 a la izquierda.','الرقم 12 دائمًا في الأعلى، و6 في الأسفل، و3 على اليمين، و9 على اليسار.')},
+ {owl:'point',c:{h:3,m:0,hideMinute:true},t:L('לשעון יש שני מחוגים. המחוג הקצר והעבה (הכתום) מראה את השעות. כאן הוא מצביע על 3.','A clock has two hands. The short, thick hand (orange) shows the hours. Here it points to 3.','У часов две стрелки. Короткая толстая стрелка (оранжевая) показывает часы. Здесь она указывает на 3.','El reloj tiene dos manecillas. La corta y gruesa (naranja) marca las horas. Aquí señala el 3.','للساعة عقربان. العقرب القصير السميك (البرتقالي) يدلّ على الساعات. هنا يشير إلى 3.')},
+ {owl:'point',c:{h:3,m:20,hideHour:true,arc:true},t:L('המחוג הארוך והדק (הכחול) מראה את הדקות.','The long, thin hand (blue) shows the minutes.','Длинная тонкая стрелка (синяя) показывает минуты.','La manecilla larga y delgada (azul) marca los minutos.','العقرب الطويل الرفيع (الأزرق) يدلّ على الدقائق.')},
+ {owl:'wave',c:{h:12,m:0},demo:'spin',t:L('המחוגים תמיד זזים באותו כיוון: מ-12 ל-1, ל-2, ל-3... הכיוון הזה נקרא "כיוון השעון".','The hands always move the same way: from 12 to 1, to 2, to 3… This is called "clockwise".','Стрелки всегда движутся в одну сторону: от 12 к 1, к 2, к 3… Это называется «по часовой стрелке».','Las manecillas siempre giran igual: del 12 al 1, al 2, al 3… Esa dirección se llama "sentido horario".','تتحرّك العقارب دائمًا في الاتجاه نفسه: من 12 إلى 1 ثم 2 ثم 3… ويُسمّى هذا "اتجاه عقارب الساعة".')},
+ {owl:'point',c:{h:3,m:0},demo:'hour',t:L('המחוג הארוך מהיר: סיבוב שלם שלו = שעה אחת. באותו זמן המחוג הקצר זז רק מספר אחד קדימה.','The long hand is fast: one full turn = one hour. In that time the short hand moves just one number forward.','Длинная стрелка быстрая: один полный круг = один час. За это время короткая стрелка сдвигается всего на одно число.','La manecilla larga es rápida: una vuelta completa = una hora. Mientras tanto, la corta avanza solo un número.','العقرب الطويل سريع: دورة كاملة له = ساعة واحدة. وفي هذا الوقت يتقدّم العقرب القصير رقمًا واحدًا فقط.')},
+ {owl:'think',c:{h:10,m:10,seconds:true},demo:'live',t:L('לפעמים יש מחוג שלישי, דק מאוד ואדום: מחוג השניות. הוא הכי מהיר ומסתובב סיבוב שלם בכל דקה.','Sometimes there is a third, very thin red hand: the second hand. It is the fastest and makes a full turn every minute.','Иногда есть третья, очень тонкая красная стрелка — секундная. Она самая быстрая и делает полный круг за минуту.','A veces hay una tercera manecilla, muy fina y roja: el segundero. Es la más rápida y da una vuelta cada minuto.','أحيانًا يوجد عقرب ثالث رفيع جدًا وأحمر: عقرب الثواني. هو الأسرع ويدور دورة كاملة كل دقيقة.')},
+ {owl:'happy',c:{h:3,m:0},task:{h:3,m:30,lockHour:true,snap:5},t:L('נסו בעצמכם! גררו את המחוג הארוך (הכחול) עד המספר 6.','Your turn! Drag the long hand (blue) to the number 6.','Попробуйте! Перетащите длинную стрелку (синюю) на число 6.','¡Tu turno! Arrastra la manecilla larga (azul) hasta el número 6.','جرّب بنفسك! اسحب العقرب الطويل (الأزرق) إلى الرقم 6.')}
+ ]},
+{id:'u2', ex:[3,0], title:L('שעות עגולות','O’clock','Ровно','En punto','الساعات الكاملة'),
+ sub:L('המחוג הארוך על 12','Long hand on 12','Длинная стрелка на 12','Manecilla larga en el 12','العقرب الطويل على 12'),
+ slides:[
+ {owl:'point',c:{h:3,m:0,highlight:[12]},t:L('כשהמחוג הארוך מצביע בדיוק למעלה, על ה-12, זו "שעה עגולה". אומרים "בדיוק".','When the long hand points straight up at 12, it’s "o’clock" — an exact hour.','Когда длинная стрелка смотрит прямо вверх на 12 — это ровно час. Говорят «ровно».','Cuando la manecilla larga apunta arriba, al 12, es una hora "en punto".','عندما يشير العقرب الطويل إلى الأعلى تمامًا على 12 تكون الساعة "تمامًا".')},
+ {owl:'point',c:{h:3,m:0,highlight:[3]},say:true,t:L('עכשיו מסתכלים על המחוג הקצר: הוא מצביע על מספר השעה. כאן הוא על ה-3, אז השעה שלוש בדיוק.','Now look at the short hand: it points to the hour. Here it’s on 3, so it’s three o’clock.','Теперь смотрим на короткую стрелку: она показывает час. Здесь она на 3 — ровно три.','Ahora mira la manecilla corta: señala la hora. Aquí está en el 3, así que son las tres en punto.','الآن ننظر إلى العقرب القصير: إنه يشير إلى رقم الساعة. هنا على 3، إذن الساعة الثالثة تمامًا.')},
+ {owl:'wave',c:{h:7,m:0,highlight:[7,12]},say:true,t:L('עוד דוגמה: הקצר על ה-7 והארוך על ה-12. השעה שבע בדיוק.','Another one: the short hand on 7, the long hand on 12. It’s seven o’clock.','Ещё пример: короткая на 7, длинная на 12. Ровно семь.','Otro: la corta en el 7 y la larga en el 12. Son las siete en punto.','مثال آخر: القصير على 7 والطويل على 12. الساعة السابعة تمامًا.')},
+ {owl:'point',c:{h:7,m:0},digi:true,t:L('בשעון דיגיטלי זה נראה כך: 7:00. המספר לפני הנקודתיים (הכתום) הוא השעה, ו-00 אומר "בדיוק".','On a digital clock it looks like this: 7:00. The number before the colon (orange) is the hour, and 00 means "exactly".','На электронных часах это выглядит так: 7:00. Число до двоеточия (оранжевое) — это час, а 00 значит «ровно».','En un reloj digital se ve así: 7:00. El número antes de los dos puntos (naranja) es la hora, y 00 significa "en punto".','في الساعة الرقمية يبدو هكذا: 7:00. الرقم قبل النقطتين (البرتقالي) هو الساعة، و00 تعني "تمامًا".')},
+ {owl:'think',c:{h:12,m:0,highlight:[12]},say:true,t:L('שימו לב: בשתים עשרה בדיוק שני המחוגים מצביעים למעלה, אחד על השני!','Look: at twelve o’clock both hands point up, one on top of the other!','Внимание: ровно в двенадцать обе стрелки смотрят вверх, одна на другой!','¡Atención! A las doce en punto las dos manecillas apuntan arriba, una sobre otra.','انتبه: عند الثانية عشرة تمامًا يشير العقربان إلى الأعلى، أحدهما فوق الآخر!')},
+ {owl:'happy',c:{h:1,m:0},task:{h:5,m:0,lockMinute:true},t:L('נסו! הזיזו את המחוג הקצר (הכתום) כך שהשעה תהיה חמש בדיוק.','Try it! Move the short hand (orange) so it’s five o’clock.','Попробуйте! Передвиньте короткую стрелку (оранжевую), чтобы было ровно пять.','¡Pruébalo! Mueve la manecilla corta (naranja) para que sean las cinco en punto.','جرّب! حرّك العقرب القصير (البرتقالي) لتصبح الساعة الخامسة تمامًا.')}
+ ]},
+{id:'u3', ex:[3,30], title:L('וחצי','Half past','Половина','Y media','والنصف'),
+ sub:L('המחוג הארוך על 6','Long hand on 6','Длинная стрелка на 6','Manecilla larga en el 6','العقرب الطويل على 6'),
+ slides:[
+ {owl:'point',c:{h:3,m:30,half:true},say:true,t:L('כשהמחוג הארוך עובר חצי סיבוב ומגיע ל-6, עברה חצי שעה. אומרים "וחצי": שלוש וחצי.','When the long hand goes half a turn and reaches 6, half an hour has passed. We say "half past": half past three.','Когда длинная стрелка проходит полкруга и доходит до 6, прошло полчаса. Это «половина»: половина четвёртого.','Cuando la manecilla larga da media vuelta y llega al 6, pasó media hora. Decimos "y media": las tres y media.','عندما يقطع العقرب الطويل نصف دورة ويصل إلى 6 يكون قد مضى نصف ساعة. نقول "والنصف": الثالثة والنصف.')},
+ {owl:'think',c:{h:3,m:30,highlight:[3,4]},t:L('הסתכלו על המחוג הקצר: בשלוש וחצי הוא כבר לא על ה-3! הוא באמצע, בין 3 ל-4.','Look at the short hand: at half past three it’s no longer on 3! It’s halfway between 3 and 4.','Посмотрите на короткую стрелку: в половине четвёртого она уже не на 3! Она посередине между 3 и 4.','Mira la manecilla corta: a las tres y media ya no está en el 3. Está en medio, entre el 3 y el 4.','انظر إلى العقرب القصير: عند الثالثة والنصف لم يعد على 3! إنه في المنتصف بين 3 و4.')},
+ {owl:'point',c:{h:12,m:30,highlight:[12,1]},say:true,t:L('הכלל: הקצר בין שני מספרים? קוראים את המספר שהוא כבר עבר. ובין 12 ל-1, זו שתים עשרה וחצי.','The rule: short hand between two numbers? Read the number it has already passed. Between 12 and 1, it’s half past twelve.','Правило: короткая стрелка между двумя числами? Берём число, которое она уже прошла. Между 12 и 1 — это 12:30.','La regla: ¿la corta está entre dos números? Lee el número que ya pasó. Entre el 12 y el 1, son las doce y media.','القاعدة: العقرب القصير بين رقمين؟ نقرأ الرقم الذي تجاوزه. وبين 12 و1 تكون الثانية عشرة والنصف.')},
+ {owl:'wave',c:{h:3,m:30},digi:true,t:L('בדיגיטלי: 3:30. שלושים דקות הן חצי שעה.','Digital: 3:30. Thirty minutes is half an hour.','На электронных часах: 3:30. Тридцать минут — это полчаса.','En digital: 3:30. Treinta minutos son media hora.','بالرقمي: 3:30. ثلاثون دقيقة هي نصف ساعة.')},
+ {owl:'happy',c:{h:6,m:0},task:{h:6,m:30,lockHour:true,snap:5},t:L('נסו! גררו את המחוג הארוך כך שתהיה השעה שש וחצי. ראו איך הקצר זז איתו.','Try it! Drag the long hand to make it half past six. Watch the short hand move along.','Попробуйте! Перетащите длинную стрелку, чтобы было 6:30. Смотрите, как движется короткая.','¡Pruébalo! Arrastra la manecilla larga para que sean las seis y media. Mira cómo se mueve la corta.','جرّب! اسحب العقرب الطويل لتصبح الساعة السادسة والنصف. لاحظ كيف يتحرّك القصير معه.')}
+ ]},
+{id:'u4', ex:[8,45], title:L('ורבע · רבע ל','Quarter past · quarter to','Четверть','Y cuarto · menos cuarto','والربع · إلا ربعًا'),
+ sub:L('השעון מחולק ל-4','The clock in 4 parts','Часы из 4 частей','El reloj en 4 partes','الساعة 4 أجزاء'),
+ slides:[
+ {owl:'point',c:{h:8,m:0,quarters:true},t:L('את השעון אפשר לחלק ל-4 רבעים, כמו פיצה בארבעה חלקים. כל רבע = 15 דקות.','You can split the clock into 4 quarters, like a pizza in four slices. Each quarter = 15 minutes.','Часы можно разделить на 4 четверти, как пиццу на 4 куска. Каждая четверть = 15 минут.','El reloj se divide en 4 cuartos, como una pizza en cuatro trozos. Cada cuarto = 15 minutos.','يمكن تقسيم الساعة إلى 4 أرباع مثل بيتزا من أربع قطع. كل ربع = 15 دقيقة.')},
+ {owl:'point',c:{h:8,m:15,quarters:true},say:true,t:L('הארוך על ה-3? עבר רבע אחד, אז אומרים "ורבע". כאן: שמונה ורבע (8:15).','Long hand on 3? One quarter has passed: "quarter past". Here: quarter past eight (8:15).','Длинная на 3? Прошла одна четверть: «четверть». Здесь: четверть девятого (8:15).','¿La larga en el 3? Pasó un cuarto: "y cuarto". Aquí: las ocho y cuarto (8:15).','الطويل على 3؟ مضى ربع واحد، فنقول "والربع". هنا: الثامنة والربع (8:15).')},
+ {owl:'wave',c:{h:8,m:30,quarters:true},say:true,t:L('על ה-6? עברו שני רבעים, כלומר חצי: "וחצי" (8:30).','On 6? Two quarters passed — that’s a half: "half past" (8:30).','На 6? Прошли две четверти, то есть половина (8:30).','¿En el 6? Pasaron dos cuartos, o sea media: "y media" (8:30).','على 6؟ مضى ربعان أي نصف: "والنصف" (8:30).')},
+ {owl:'point',c:{h:8,m:45,quarters:true},say:true,t:L('על ה-9? עברו שלושה רבעים ונשאר רק רבע עד השעה הבאה. אומרים "רבע ל...": רבע לתשע (8:45).','On 9? Three quarters passed and only one is left until the next hour. We say "quarter to": quarter to nine (8:45).','На 9? Прошли три четверти, до следующего часа осталась одна. Говорят «без четверти»: без четверти девять (8:45).','¿En el 9? Pasaron tres cuartos y queda uno para la hora siguiente: "menos cuarto": las nueve menos cuarto (8:45).','على 9؟ مضت ثلاثة أرباع وبقي ربع حتى الساعة التالية. نقول "إلا ربعًا": التاسعة إلا ربعًا (8:45).')},
+ {owl:'think',c:{h:8,m:45,highlight:[8,9]},digi:true,t:L('טעות נפוצה: ברבע לתשע הקצר כמעט על ה-9, אבל השעה עוד לא תשע. היא 8:45. המילה "ל" אומרת "עוד מעט".','Common mistake: at quarter to nine the short hand is almost on 9, but it’s not nine yet. It’s 8:45. "To" means "almost".','Частая ошибка: без четверти девять короткая почти на 9, но ещё не девять. Это 8:45. «Без» значит «почти».','Error común: a las nueve menos cuarto la corta está casi en el 9, pero aún no son las nueve. Son las 8:45.','خطأ شائع: عند التاسعة إلا ربعًا يكون القصير قريبًا جدًا من 9، لكن الساعة ليست التاسعة بعد. إنها 8:45.')},
+ {owl:'happy',c:{h:4,m:0},task:{h:4,m:45,snap:5},t:L('נסו! הזיזו את המחוגים לרבע לחמש.','Try it! Set the hands to quarter to five.','Попробуйте! Поставьте стрелки на без четверти пять.','¡Pruébalo! Pon las manecillas en las cinco menos cuarto.','جرّب! اضبط العقارب على الخامسة إلا ربعًا.')}
+ ]},
+{id:'u5', ex:[2,40], title:L('כל 5 דקות','Every 5 minutes','Каждые 5 минут','Cada 5 minutos','كل 5 دقائق'),
+ sub:L('סופרים בחמישיות','Counting by fives','Считаем пятёрками','Contar de 5 en 5','العدّ بالخمسات'),
+ slides:[
+ {owl:'point',c:{h:2,m:0,minuteRing:true,arc:true},demo:'count5',t:L('המחוג הארוך סופר דקות. כל מספר שהוא עובר = 5 דקות: 1 = 5, 2 = 10, 3 = 15... ו-12 = 60 דקות, שעה שלמה.','The long hand counts minutes. Each number it passes = 5 minutes: 1 = 5, 2 = 10, 3 = 15… and 12 = 60 minutes, a full hour.','Длинная стрелка считает минуты. Каждое число = 5 минут: 1 = 5, 2 = 10, 3 = 15… а 12 = 60 минут, целый час.','La manecilla larga cuenta minutos. Cada número = 5 minutos: 1 = 5, 2 = 10, 3 = 15… y 12 = 60, una hora entera.','العقرب الطويل يعدّ الدقائق. كل رقم يتجاوزه = 5 دقائق: 1 = 5، 2 = 10، 3 = 15… و12 = 60 دقيقة أي ساعة كاملة.')},
+ {owl:'point',c:{h:2,m:20,minuteRing:true,arc:true},say:true,t:L('המספרים הכחולים הקטנים בחוץ הם "עזר הדקות". כאן הארוך על ה-4, כלומר 20 דקות: שתיים ועשרים.','The small blue numbers outside are the "minute helper". Here the long hand is on 4, which means 20 minutes: twenty past two.','Маленькие синие числа снаружи — «помощник минут». Здесь длинная на 4, то есть 20 минут: двадцать минут третьего.','Los numeritos azules de fuera son la "ayuda de minutos". Aquí la larga está en el 4, o sea 20 minutos: las dos y veinte.','الأرقام الزرقاء الصغيرة في الخارج هي "مساعد الدقائق". هنا الطويل على 4 أي 20 دقيقة: الثانية والثلث.')},
+ {owl:'wave',c:{h:2,m:10,minuteRing:true,arc:true},say:true,t:L('בחצי הראשון של השעון (מה-12 עד ה-6) מוסיפים "ו": שתיים ועשר, שתיים ועשרים, שתיים ועשרים וחמש.','In the first half (from 12 to 6) we say "past": ten past two, twenty past two, twenty-five past two.','В первой половине (от 12 до 6) говорим «минут …»: десять минут третьего, двадцать минут третьего.','En la primera mitad (del 12 al 6) decimos "y": las dos y diez, las dos y veinte, las dos y veinticinco.','في النصف الأول (من 12 إلى 6) نقول "و": الثانية وعشر دقائق، الثانية والثلث…')},
+ {owl:'think',c:{h:2,m:40,minuteRing:true,highlight:[8]},say:true,t:L('בחצי השני סופרים כמה חסר עד השעה הבאה: 2:40, חסרות 20 דקות לשלוש, אז אומרים "עשרים לשלוש".','In the second half we count what’s left until the next hour: 2:40 is 20 minutes before three, so it’s "twenty to three".','Во второй половине считаем, сколько осталось до следующего часа: 2:40 — без двадцати три.','En la segunda mitad contamos lo que falta para la hora siguiente: 2:40 son "las tres menos veinte".','في النصف الثاني نعدّ ما بقي حتى الساعة التالية: 2:40 = الثالثة إلا ثلثًا (إلا 20 دقيقة).')},
+ {owl:'point',c:{h:2,m:55,minuteRing:true},digi:true,say:true,t:L('וגם: 2:50 = "עשר לשלוש", ו-2:55 = "חמש לשלוש".','Also: 2:50 = "ten to three", and 2:55 = "five to three".','Ещё: 2:50 = «без десяти три», 2:55 = «без пяти три».','También: 2:50 = "las tres menos diez", y 2:55 = "las tres menos cinco".','وأيضًا: 2:50 = الثالثة إلا عشر دقائق، و2:55 = الثالثة إلا خمس دقائق.')},
+ {owl:'happy',c:{h:9,m:0,minuteRing:true},task:{h:9,m:25,lockHour:true,snap:5},t:L('נסו! גררו את המחוג הארוך כך שתהיה השעה 9:25.','Try it! Drag the long hand to make it 9:25.','Попробуйте! Перетащите длинную стрелку на 9:25.','¡Pruébalo! Arrastra la manecilla larga hasta las 9:25.','جرّب! اسحب العقرب الطويل لتصبح الساعة 9:25.')}
+ ]},
+{id:'u6', ex:[10,38], title:L('כל דקה','Every minute','Каждая минута','Cada minuto','كل دقيقة'),
+ sub:L('הקווים הקטנים','The small marks','Маленькие чёрточки','Las rayitas','الخطوط الصغيرة'),
+ slides:[
+ {owl:'point',c:{h:10,m:0,minuteRing:true},t:L('בין כל שני מספרים יש 4 קווים קטנים. כל קו קטן = דקה אחת.','Between every two numbers there are 4 small marks. Each small mark = one minute.','Между двумя числами — 4 маленькие чёрточки. Каждая = одна минута.','Entre dos números hay 4 rayitas. Cada rayita = un minuto.','بين كل رقمين 4 خطوط صغيرة. كل خط صغير = دقيقة واحدة.')},
+ {owl:'point',c:{h:10,m:7,minuteRing:true,arc:true},say:true,t:L('איך קוראים 10:07? הארוך עבר את ה-1 (5 דקות), ועוד שני קווים: 6, 7. השעה עשר ושבע דקות.','How do we read 10:07? The long hand passed 1 (5 minutes), plus two marks: 6, 7. It’s seven minutes past ten.','Как прочитать 10:07? Длинная прошла 1 (5 минут) и ещё две чёрточки: 6, 7. Десять часов семь минут.','¿Cómo se lee 10:07? La larga pasó el 1 (5 minutos) y dos rayitas más: 6, 7. Las diez y siete.','كيف نقرأ 10:07؟ تجاوز الطويل الرقم 1 (5 دقائق) ثم خطّين: 6، 7. العاشرة و7 دقائق.')},
+ {owl:'think',c:{h:10,m:38,minuteRing:true,arc:true},say:true,t:L('עוד דוגמה: 10:38. הארוך עבר את ה-7 (35 דקות) ועוד 3 קווים = 38.','Another one: 10:38. The long hand passed 7 (35 minutes) plus 3 marks = 38.','Ещё: 10:38. Длинная прошла 7 (35 минут) и ещё 3 чёрточки = 38.','Otro: 10:38. La larga pasó el 7 (35 minutos) y 3 rayitas más = 38.','مثال آخر: 10:38. تجاوز الطويل الرقم 7 (35 دقيقة) و3 خطوط = 38.')},
+ {owl:'wave',c:{h:10,m:38},digi:true,say:true,alt:true,t:L('אפשר לומר "עשר שלושים ושמונה", או לספור כמה חסר: עשרים ושתיים דקות לאחת עשרה.','You can say "ten thirty-eight", or count what’s left: twenty-two minutes to eleven.','Можно сказать «десять тридцать восемь» или посчитать, сколько осталось до одиннадцати: двадцать две минуты.','Se puede decir "las diez treinta y ocho" o contar lo que falta: las once menos veintidós.','يمكن أن نقول "العاشرة و38 دقيقة"، أو نعدّ ما بقي: الحادية عشرة إلا 22 دقيقة.')},
+ {owl:'happy',c:{h:7,m:0,minuteRing:true},task:{h:7,m:42,lockHour:true,snap:1},t:L('נסו! גררו את המחוג הארוך כך שתהיה השעה 7:42.','Try it! Drag the long hand to make it 7:42.','Попробуйте! Перетащите длинную стрелку на 7:42.','¡Pruébalo! Arrastra la manecilla larga hasta las 7:42.','جرّب! اسحب العقرب الطويل لتصبح الساعة 7:42.')}
+ ]},
+{id:'u7', ex:[8,45], digital:true, title:L('שעון דיגיטלי','Digital clock','Электронные часы','Reloj digital','الساعة الرقمية'),
+ sub:L('מספרים ↔ מחוגים','Digits ↔ hands','Цифры ↔ стрелки','Dígitos ↔ manecillas','أرقام ↔ عقارب'),
+ slides:[
+ {owl:'point',c:{h:8,m:45},digi:true,t:L('בשעון דיגיטלי אין מחוגים, יש מספרים. שני השעונים כאן מראים את אותה שעה בדיוק.','A digital clock has no hands — it has digits. Both clocks here show exactly the same time.','У электронных часов нет стрелок — только цифры. Оба циферблата показывают одно и то же время.','Un reloj digital no tiene manecillas, tiene números. Los dos relojes muestran la misma hora.','الساعة الرقمية بلا عقارب، فيها أرقام. الساعتان هنا تُظهران الوقت نفسه تمامًا.')},
+ {owl:'point',c:{h:8,m:45},digi:true,t:L('המספר משמאל לנקודתיים (בכתום) = השעות, כמו המחוג הקצר. המספר מימין (בכחול) = הדקות, כמו המחוג הארוך.','The number left of the colon (orange) = hours, like the short hand. The number on the right (blue) = minutes, like the long hand.','Число слева от двоеточия (оранжевое) = часы, как короткая стрелка. Справа (синее) = минуты, как длинная.','El número a la izquierda de los dos puntos (naranja) = horas, como la corta. El de la derecha (azul) = minutos, como la larga.','الرقم على يسار النقطتين (البرتقالي) = الساعات مثل العقرب القصير. والرقم على اليمين (الأزرق) = الدقائق مثل العقرب الطويل.')},
+ {owl:'think',c:{h:8,m:45},digi:true,t:L('שימו לב: שעון דיגיטלי תמיד נקרא משמאל לימין, גם בעברית!','Note: a digital clock is always read left to right.','Электронные часы всегда читаются слева направо.','Ojo: el reloj digital siempre se lee de izquierda a derecha.','انتبه: تُقرأ الساعة الرقمية دائمًا من اليسار إلى اليمين، حتى بالعربية!')},
+ {owl:'point',c:{h:9,m:5},digi:true,say:true,alt:true,t:L('הדקות תמיד בשתי ספרות: 9:05. האפס רק שומר מקום. קוראים "תשע אפס חמש" או "תשע וחמש".','Minutes always have two digits: 9:05. The zero just holds the place. Say "nine oh five" or "five past nine".','Минуты всегда из двух цифр: 9:05. Ноль просто занимает место. «Девять ноль пять» или «пять минут десятого».','Los minutos siempre tienen dos cifras: 9:05. El cero solo ocupa el lugar. Las nueve y cinco.','الدقائق دائمًا رقمان: 9:05. الصفر يحفظ المكان فقط. نقول: التاسعة وخمس دقائق.')},
+ {owl:'wave',c:{h:8,m:45},digi:true,say:true,t:L('טריק: 8:45 בדיגיטלי = "רבע לתשע" במחוגים. בדיגיטלי רואים את השעה שעוד לא נגמרה: 8.','Tip: 8:45 on a digital clock = "quarter to nine". Digital shows the hour that hasn’t finished yet: 8.','Подсказка: 8:45 = «без четверти девять». На электронных часах видно час, который ещё идёт: 8.','Truco: 8:45 en digital = "las nueve menos cuarto". El digital muestra la hora que aún no terminó: 8.','حيلة: 8:45 رقميًا = "التاسعة إلا ربعًا". الساعة الرقمية تُظهر الساعة التي لم تنتهِ بعد: 8.')},
+ {owl:'happy',c:{h:11,m:0},task:{h:11,m:20,snap:5,showDigital:true},t:L('נסו! הזיזו את המחוגים כך שיראו 11:20.','Try it! Set the hands to show 11:20.','Попробуйте! Поставьте стрелки на 11:20.','¡Pruébalo! Pon las manecillas en las 11:20.','جرّب! اضبط العقارب على 11:20.')}
+ ]},
+{id:'u8', ex:[21,0], digital:true, title:L('בוקר, ערב ושעון 24','Morning, evening & 24h','Утро, вечер и 24 часа','Mañana, noche y 24 h','صباحًا ومساءً ونظام 24'),
+ sub:L('13:00 = אחת בצהריים','13:00 = 1 in the afternoon','13:00 = час дня','13:00 = la una de la tarde','13:00 = الواحدة ظهرًا'),
+ slides:[
+ {owl:'point',c:{h:7,m:0,dayIcon:true},demo:'day',t:L('המחוג הקצר מסתובב פעמיים ביום: פעם בלילה ובבוקר, ופעם בצהריים ובערב. לכן 7:00 יכול להיות בבוקר או בערב!','The short hand goes around twice a day: once through night and morning, once through afternoon and evening. So 7:00 can be morning or evening!','Короткая стрелка делает два круга в сутки: ночью и утром, днём и вечером. Поэтому 7:00 — это может быть утро или вечер!','La manecilla corta da dos vueltas al día: una de noche y mañana, otra de tarde y noche. ¡Por eso las 7:00 pueden ser de mañana o de noche!','يدور العقرب القصير مرّتين في اليوم: مرّة في الليل والصباح، ومرّة في الظهر والمساء. لذلك 7:00 قد تكون صباحًا أو مساءً!')},
+ {owl:'point',c:{h:13,m:0,dayIcon:true},digi:true,d24:true,t:L('ביממה יש 24 שעות. בשעון 24 שעות ממשיכים לספור אחרי 12: 13, 14, 15... עד 23, ואז 00 בחצות.','A day has 24 hours. In 24-hour time we keep counting after 12: 13, 14, 15… up to 23, then 00 at midnight.','В сутках 24 часа. В 24-часовом формате после 12 считаем дальше: 13, 14, 15… до 23, а в полночь — 00.','El día tiene 24 horas. En formato de 24 horas seguimos contando después del 12: 13, 14, 15… hasta 23, y a medianoche 00.','في اليوم 24 ساعة. في نظام 24 ساعة نتابع العدّ بعد 12: 13، 14، 15… حتى 23، ثم 00 عند منتصف الليل.')},
+ {owl:'think',c:{h:15,m:0,dayIcon:true},digi:true,d24:true,say:true,t:L('משעון 24 לשעון רגיל מורידים 12: 15:00 → 15 פחות 12 = 3 → שלוש אחר הצהריים.','From 24-hour to regular time, subtract 12: 15:00 → 15 − 12 = 3 → three in the afternoon.','Из 24-часового в обычный — вычитаем 12: 15:00 → 15 − 12 = 3 → три часа дня.','De 24 horas a normal, resta 12: 15:00 → 15 − 12 = 3 → las tres de la tarde.','من نظام 24 إلى العادي نطرح 12: 15:00 ← 15 − 12 = 3 ← الثالثة عصرًا.')},
+ {owl:'point',c:{h:18,m:0,dayIcon:true},digi:true,d24:true,say:true,t:L('ובכיוון ההפוך מוסיפים 12 לשעות של אחר הצהריים והערב: שש בערב → 6 ועוד 12 = 18:00.','The other way, add 12 for afternoon and evening hours: six in the evening → 6 + 12 = 18:00.','Обратно — прибавляем 12 к дневным и вечерним часам: шесть вечера → 6 + 12 = 18:00.','Al revés, suma 12 a las horas de la tarde y noche: las seis de la tarde → 6 + 12 = 18:00.','وبالعكس نضيف 12 لساعات الظهر والمساء: السادسة مساءً ← 6 + 12 = 18:00.')},
+ {owl:'wave',c:{h:0,m:0,dayIcon:true},digi:true,d24:true,say:true,t:L('00:00 = חצות, שתים עשרה בלילה. ו-12:00 = שתים עשרה בצהריים.','00:00 = midnight. And 12:00 = noon.','00:00 = полночь. А 12:00 = полдень.','00:00 = medianoche. Y 12:00 = mediodía.','00:00 = منتصف الليل. و12:00 = منتصف النهار (الظهر).')}
+ ]},
+{id:'u9', ex:[4,30], title:L('שאלות מהחיים','Real-life time','Время в жизни','La hora en la vida','الوقت في حياتنا'),
+ sub:L('בעוד... · כמה זמן עבר','In… · how long','Через… · сколько прошло','Dentro de… · cuánto pasó','بعد… · كم مضى'),
+ slides:[
+ {owl:'wave',c:{h:4,m:0},t:L('השעון עוזר לדעת מתי דברים קורים וכמה זמן הם לוקחים. בואו נתרגל!','A clock helps us know when things happen and how long they take. Let’s practice!','Часы помогают знать, когда что-то происходит и сколько это длится. Потренируемся!','El reloj nos ayuda a saber cuándo pasan las cosas y cuánto duran. ¡Practiquemos!','تساعدنا الساعة على معرفة متى تحدث الأشياء وكم تستغرق. هيا نتدرّب!')},
+ {owl:'point',c:{h:4,m:0,arc:true},demo:'add30',t:L('"בעוד חצי שעה": המחוג הארוך זז חצי סיבוב. 4:00 → 4:30.','"In half an hour": the long hand moves half a turn. 4:00 → 4:30.','«Через полчаса»: длинная стрелка проходит полкруга. 4:00 → 4:30.','"Dentro de media hora": la larga da media vuelta. 4:00 → 4:30.','"بعد نصف ساعة": يتحرّك العقرب الطويل نصف دورة. 4:00 ← 4:30.')},
+ {owl:'point',c:{h:4,m:30},demo:'add60',t:L('"בעוד שעה": הארוך עושה סיבוב שלם, והקצר זז מספר אחד. 4:30 → 5:30.','"In one hour": the long hand makes a full turn and the short hand moves one number. 4:30 → 5:30.','«Через час»: длинная делает полный круг, короткая сдвигается на одно число. 4:30 → 5:30.','"Dentro de una hora": la larga da una vuelta completa y la corta avanza un número. 4:30 → 5:30.','"بعد ساعة": يدور الطويل دورة كاملة ويتقدّم القصير رقمًا واحدًا. 4:30 ← 5:30.')},
+ {owl:'think',c:{h:3,m:45,quarters:true},t:L('"כמה זמן עבר?" מ-3:00 עד 3:45 הארוך עבר שלושה רבעים, כלומר 45 דקות.','"How long?" From 3:00 to 3:45 the long hand passed three quarters: 45 minutes.','«Сколько прошло?» С 3:00 до 3:45 длинная прошла три четверти — 45 минут.','"¿Cuánto pasó?" De 3:00 a 3:45 la larga recorrió tres cuartos: 45 minutos.','"كم مضى؟" من 3:00 حتى 3:45 قطع الطويل ثلاثة أرباع، أي 45 دقيقة.')},
+ {owl:'point',c:{h:7,m:45},demo:'cross',t:L('עוברים את ה-12? 7:45 ועוד חצי שעה = 8:15. כשהארוך עובר את ה-12, מתחילה שעה חדשה.','Crossing 12? 7:45 plus half an hour = 8:15. When the long hand passes 12, a new hour begins.','Переходим через 12? 7:45 + полчаса = 8:15. Когда длинная проходит 12, начинается новый час.','¿Pasamos el 12? 7:45 + media hora = 8:15. Cuando la larga pasa el 12, empieza una nueva hora.','نتجاوز 12؟ 7:45 + نصف ساعة = 8:15. عندما يتجاوز الطويل 12 تبدأ ساعة جديدة.')}
+ ]}
+];
+
+/* ClockNest · question generators + quiz flow */
+var Q=(function(){
+  function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function h12(h){return TW.h12(h);}
+  function key(h,m){return (h%12)*60+m;}
+  function d12(h,m){return h12(h)+':'+TW.pad(m);}
+  function d24(h,m){return TW.pad(h)+':'+TW.pad(m);}
+  function tb(s){return '<bdi class="t">'+s+'</bdi>';}
+
+  /* ---------- time sets ---------- */
+  var MSET={u1:[0],u2:[0],u3:[0,30],u4:[0,15,30,45],u5:'5',u6:'1',u7:'1',u8:'5',u9:'5'};
+  function allowedM(u,m){ var s=MSET[u]||'5'; if(s==='5')return m%5===0; if(s==='1')return true; return s.indexOf(m)>=0; }
+  function randM(u){ var s=MSET[u]||'5'; if(s==='5')return ri(0,11)*5; if(s==='1'){var m=ri(0,59); if(m%5===0&&Math.random()<.6)m=(m+ri(1,4))%60; return m;} return pick(s); }
+  function randT(u){ return {h:ri(1,12),m:randM(u)}; }
+  function distract(u,h,m,n){
+    var c=[], seen={}; seen[key(h,m)]=1;
+    function add(H,M){ H=((H-1)%12+12)%12+1; if(M<0||M>59||!allowedM(u,M))return; var k=key(H,M); if(seen[k])return; seen[k]=1; c.push({h:H,m:M}); }
+    if(m%5===0){ add(m===0?12:m/5,(h%12)*5); }      // hands swapped
+    add(h+1,m); if(m>=30)add(h+1,m); add(h-1,m);      // hour off by one (classic 8:45 vs 9:45)
+    if(m===15)add(h,45); if(m===45){add(h,15);add(h+1,15);}
+    if(m%30!==0)add(h,(60-m)%60);                     // mirrored minutes
+    if(u==='u6'||u==='u7'){ add(h,(m+5)%60); add(h,(m+55)%60); add(h,(m+1)%60); }
+    c=shuffle(c).slice(0,Math.min(2,c.length));
+    var guard=0; while(c.length<n&&guard++<200){ var t=randT(u); add(t.h,t.m); }
+    return c.slice(0,n);
+  }
+
+  /* ---------- formatting ---------- */
+  function words(h,m){ return TW.tw(App.lang,h,m).main; }
+  function optTime(t,fmt){
+    if(fmt==='digital') return '<span class="t">'+d12(t.h,t.m)+'</span>';
+    if(fmt==='words') return esc(words(t.h,t.m));
+    return '<span class="t">'+d12(t.h,t.m)+'</span><small>'+esc(words(t.h,t.m))+'</small>';
+  }
+  function fmtOf(u){ return (u==='u7')?'digital':'both'; }
+  function explainTime(h,m){
+    var H=h12(h), N=h12(h+1), parts=[];
+    parts.push(m<3? T('ex_hourOn',{h:H}) : T('ex_hourPast',{h:H,n:N}));
+    if(m===0) parts.push(T('ex_min0'));
+    else if(m%5===0) parts.push(T('ex_minOn',{k:m/5,m:m}));
+    else { var k=Math.floor(m/5); parts.push(T('ex_minPast',{r:m%5,k:k===0?12:k,b:k*5,m:m})); }
+    parts.push(T('ex_total',{d:tb(d12(h,m)),w:esc(words(h,m))}));
+    return parts.join('. ')+'.';
+  }
+  function dur(min){
+    var L=App.lang, h=Math.floor(min/60), m=min%60;
+    var D={
+      he:function(){ if(min===15)return 'רבע שעה'; if(min===30)return 'חצי שעה'; if(min===45)return '45 דקות';
+        var hs=h===1?'שעה':h===2?'שעתיים':h+' שעות'; if(!h)return m+' דקות'; if(!m)return hs; if(m===30)return hs+' וחצי'; if(m===15)return hs+' ורבע'; return hs+' ו-'+m+' דקות'; },
+      en:function(){ if(min===15)return 'a quarter of an hour'; if(min===30)return 'half an hour';
+        var hs=h===1?'1 hour':h+' hours'; if(!h)return m+' minutes'; if(!m)return hs; if(m===30)return (h===1?'an hour':h+' hours')+' and a half'; return hs+' '+m+' minutes'; },
+      es:function(){ if(min===15)return 'un cuarto de hora'; if(min===30)return 'media hora';
+        var hs=h===1?'una hora':h+' horas'; if(!h)return m+' minutos'; if(!m)return hs; if(m===30)return hs+' y media'; return hs+' y '+m+' minutos'; },
+      ru:function(){ if(min===30)return 'полчаса'; if(min===15)return 'четверть часа';
+        var hs=h===1?'1 час':h+(h<5?' часа':' часов'); if(!h)return m+' мин'; if(!m)return hs; return hs+' '+m+' мин'; },
+      ar:function(){ if(min===15)return 'ربع ساعة'; if(min===30)return 'نصف ساعة';
+        var hs=h===1?'ساعة':h===2?'ساعتان':h+' ساعات'; if(!h)return m+(m<=10?' دقائق':' دقيقة'); if(!m)return hs; if(m===30)return hs+' ونصف'; return hs+' و'+m+(m<=10?' دقائق':' دقيقة'); }
+    };
+    return (D[L]||D.en)();
+  }
+  function period(h){ return TW.tw(App.lang,h,0).period; }
+  function per12(h,m){ return d12(h,m)+' '+period(h); }
+
+  /* ---------- question builders ---------- */
+  function qRead(u){ var t=randT(u), ds=distract(u,t.h,t.m,3), opts=shuffle([t].concat(ds));
+    return {type:'mc', prompt:T('q_read'), clock:{h:t.h,m:t.m}, hintClock:true, sayT:t,
+      opts:opts.map(function(o){return {html:optTime(o,fmtOf(u)),ok:o===t};}), explain:explainTime(t.h,t.m)}; }
+  function qWords(u){ var t=randT(u), ds=distract(u,t.h,t.m,3), opts=shuffle([t].concat(ds));
+    return {type:'mc', one:true, prompt:T('q_words'), clock:{h:t.h,m:t.m}, hintClock:true,
+      opts:opts.map(function(o){return {html:esc(words(o.h,o.m)),ok:o===t};}), explain:explainTime(t.h,t.m)}; }
+  function qFind(u,useWords){ var t=randT(u), ds=distract(u,t.h,t.m,3), opts=shuffle([t].concat(ds));
+    var w = useWords==null ? (u!=='u7'&&Math.random()<.5) : useWords;
+    return {type:'mc', clocks:true, prompt:T('q_find'), big: w? esc(words(t.h,t.m)) : tb(d12(t.h,t.m)),
+      opts:opts.map(function(o){return {clock:o,ok:o===t};}), explain:explainTime(t.h,t.m)}; }
+  function qListen(u){ var q=qFind(u,true); q.listen=q.opts.filter(function(o){return o.ok;})[0].clock; q.prompt=T('q_listen'); q.bigHidden=true; return q; }
+  function qSet(u){ var t=randT(u), s;
+    do{ s=randT(u); }while(key(s.h,s.m)===key(t.h,t.m));
+    var lockMinute = u==='u2';
+    if(lockMinute){ s.m=0; }
+    var w = (u==='u7')? false : Math.random()<.5;
+    return {type:'set', prompt:T('q_set'), big: w? esc(words(t.h,t.m)) : tb(d12(t.h,t.m)), target:t, start:s,
+      snap:(u==='u6'||u==='u7')?1:5, lockMinute:lockMinute, explain:explainTime(t.h,t.m)}; }
+  function qType(u){ var t=randT(u==='u7'?'u6':u);
+    return {type:'type', prompt:T('q_type'), clock:{h:t.h,m:t.m}, hintClock:true, target:t, explain:explainTime(t.h,t.m)}; }
+
+  // unit 1 — concepts
+  function qConcept(){
+    var bank=[
+      function(){return {p:T('c_hourHand'),o:[T('c_short'),T('c_long'),T('c_thin')],a:0,clock:{h:4,m:10},ex:T('cx_hour')};},
+      function(){return {p:T('c_minHand'),o:[T('c_long'),T('c_short'),T('c_thin')],a:0,clock:{h:4,m:10},ex:T('cx_min')};},
+      function(){return {p:T('c_top'),o:['12','6','3','1'],a:0,ex:T('cx_top')};},
+      function(){return {p:T('c_bottom'),o:['6','12','9','3'],a:0,ex:T('cx_bottom')};},
+      function(){return {p:T('c_count'),o:['12','10','24','60'],a:0,ex:T('cx_count')};},
+      function(){return {p:T('c_turn'),o:[T('c_hour'),T('c_minute'),T('c_day'),T('c_second')],a:0,ex:T('cx_turn')};},
+      function(){return {p:T('c_fast'),o:[T('c_thin'),T('c_long'),T('c_short')],a:0,ex:T('cx_fast')};},
+      function(){var h=ri(1,12);return {p:T('c_wherehour'),o:shuffle([h,(h%12)+1,((h+5)%12)+1,((h+8)%12)+1]).map(String),a:-1,ans:String(h),clock:{h:h,m:0,hideMinute:true},ex:T('cx_wherehour',{h:h})};},
+      function(){var k=ri(1,12);return {p:T('c_wheremin'),o:shuffle([k,(k%12)+1,((k+5)%12)+1,((k+8)%12)+1]).map(String),a:-1,ans:String(k),clock:{h:3,m:(k%12)*5,hideHour:true},ex:T('cx_wheremin',{k:k})};},
+      function(){return {p:T('c_dir'),o:['1 → 2 → 3','3 → 2 → 1'],a:0,clock:{h:12,m:5},ex:T('cx_dir')};}
+    ];
+    return shuffle(bank).map(function(f){ var c=f(); var ans=c.a>=0?c.o[c.a]:c.ans; var o=shuffle(c.o);
+      return {type:'mc', one:o.length<4&&o[0].length>3, prompt:c.p, clock:c.clock, opts:o.map(function(x){return {html:/^\d+$/.test(x)?'<span class="t">'+x+'</span>':esc(x),ok:x===ans};}), explain:c.ex}; });
+  }
+  // unit 8 — 24h, period, scenes
+  function qConv24(){ var h=ri(13,23), m=pick([0,0,15,30,45]);
+    var opts=[{t:per12(h,m),ok:true},{t:per12(h-12,m),ok:false},{t:d12(h-10,m)+' '+period(h),ok:false},{t:d12(h-2,m)+' '+period(h),ok:false}];
+    var u={}; opts=opts.filter(function(o){ if(u[o.t])return false; u[o.t]=1; return true; });
+    return {type:'mc', one:true, prompt:T('q_conv24'), big:tb(d24(h,m)), opts:shuffle(opts).map(function(o){return {html:esc(o.t).replace(/(\d+:\d\d)/,'<bdi class="t">$1</bdi>'),ok:o.ok};}),
+      explain:T('ex_24',{a:h,b:h-12,d24:tb(d24(h,m)),d12:tb(d12(h,m)),p:period(h)})}; }
+  function qConv12(){ var h=ri(13,22), m=pick([0,0,30,15]);
+    var cand=[d24(h,m),d24(h-12,m),d24(h+2>23?h-3:h+2,m),d24(h-10,m)], u={}, opts=[];
+    cand.forEach(function(x,i){ if(!u[x]){u[x]=1;opts.push({t:x,ok:i===0});} });
+    return {type:'mc', prompt:T('q_conv12'), big:esc(per12(h,m)).replace(/(\d+:\d\d)/,'<bdi class="t">$1</bdi>'),
+      opts:shuffle(opts).map(function(o){return {html:'<span class="t">'+o.t+'</span>',ok:o.ok};}),
+      explain:T('ex_12',{a:h-12,b:h,d24:tb(d24(h,m))})}; }
+  var SC=[['wake',6,7],['breakfast',7,8],['school',8,8],['lunch',12,13],['play',16,17],['dinner',18,19],['teeth',20,20],['sleep',21,21]];
+  function qScene(){ var s=pick(SC), h=ri(s[1],s[2]), m=pick([0,15,30,45]);
+    var others=shuffle(SC.filter(function(x){return Math.abs(x[1]-s[1])>=4;})).slice(0,3);
+    var opts=[{h:h,m:m,ok:true}].concat(others.map(function(x){return {h:x[1],m:pick([0,30]),ok:false};}));
+    return {type:'mc', scene:s[0], prompt:T('sc_'+s[0]), opts:shuffle(opts).map(function(o){return {html:'<span class="t">'+d24(o.h,o.m)+'</span><small>'+esc(per12(o.h,o.m))+'</small>',ok:o.ok};}),
+      explain:T('ex_scene',{d:tb(d24(h,m)),p:esc(per12(h,m))})}; }
+  function qPeriod(){ var h=ri(1,11), pm=Math.random()<.5, H=pm?h+12:h; if(!pm&&h<6)H=h+12; var m=pick([0,30]);
+    var opts=[{t:d24(H,m),ok:true},{t:d24(H>=12?H-12:H+12,m),ok:false},{t:d24((H+2)%24,m),ok:false},{t:d24((H+22)%24,m),ok:false}], u={};
+    opts=opts.filter(function(o){ if(u[o.t])return false; u[o.t]=1; return true; });
+    return {type:'mc', prompt:T(H>=6&&H<18?'q_period_day':'q_period_night'), clock:{h:H,m:m,dayIcon:true},
+      opts:shuffle(opts).map(function(o){return {html:'<span class="t">'+o.t+'</span>',ok:o.ok};}),
+      explain:T('ex_period',{d:tb(d24(H,m)),p:period(H)})}; }
+  // unit 9 — elapsed time
+  function qLater(){ var t={h:ri(1,12),m:pick([0,15,30,45,0,30,10,20,40,50])}, add=pick([15,30,30,45,60,60,90,120]);
+    var tot=(t.h*60+t.m+add), r={h:h12(Math.floor(tot/60)),m:tot%60};
+    var cand=[r,{h:h12(r.h+1),m:r.m},{h:h12(r.h-1+12),m:r.m},{h:t.h,m:(t.m+add)%60}], u={}, opts=[];
+    if(add!==30){ var w=t.h*60+t.m+(add===60?30:30+add); cand.push({h:h12(Math.floor(w/60)),m:w%60}); }
+    cand.forEach(function(c,i){ var k=key(c.h,c.m); if(!u[k]&&opts.length<4){u[k]=1;opts.push({t:c,ok:i===0});} });
+    while(opts.length<4){ var x={h:ri(1,12),m:pick([0,15,30,45])}, k=key(x.h,x.m); if(!u[k]){u[k]=1;opts.push({t:x,ok:false});} }
+    return {type:'mc', prompt:T('q_later',{dur:esc(dur(add))}), clock:{h:t.h,m:t.m}, digiSmall:true,
+      opts:shuffle(opts).map(function(o){return {html:optTime(o.t,'both'),ok:o.ok};}),
+      explain:T('ex_later',{a:tb(d12(t.h,t.m)),dur:esc(dur(add)),b:tb(d12(r.h,r.m))})}; }
+  function qHowLong(){ var a={h:ri(1,10),m:pick([0,15,30,45])}, d=pick([15,30,45,60,90,120,30,45]);
+    var tot=a.h*60+a.m+d, b={h:h12(Math.floor(tot/60)),m:tot%60};
+    var pool=[15,30,45,60,90,120,75,105], opts=[d], u={}; u[d]=1;
+    shuffle(pool).forEach(function(x){ if(!u[x]&&opts.length<4){u[x]=1;opts.push(x);} });
+    return {type:'mc', one:true, prompt:T('q_howlong',{a:tb(d12(a.h,a.m)),b:tb(d12(b.h,b.m))}), twoClocks:[a,b],
+      opts:shuffle(opts).map(function(x){return {html:esc(dur(x)),ok:x===d};}),
+      explain:T('ex_howlong',{a:tb(d12(a.h,a.m)),b:tb(d12(b.h,b.m)),dur:esc(dur(d))})}; }
+
+  /* ---------- quiz compositions ---------- */
+  var COMP={
+    u2:['read','read','read','find','find','set','set','listen','read','find'],
+    u3:['read','read','read','find','find','words','words','set','set','listen'],
+    u4:['read','read','words','words','words','find','find','set','set','listen'],
+    u5:['read','read','read','words','words','find','find','set','set','listen'],
+    u6:['read','read','read','type','type','find','find','set','set','listen'],
+    u7:['find','find','find','read','read','read','type','type','set','set'],
+    u8:['conv24','conv24','conv24','conv12','conv12','scene','scene','scene','period','period'],
+    u9:['later','later','later','later','later','later','howlong','howlong','howlong','howlong']
+  };
+  function make(kind,u){
+    switch(kind){
+      case 'read':return qRead(u); case 'words':return qWords(u); case 'find':return qFind(u);
+      case 'listen':return (App.canSpeak()&&App.S.voice)?qListen(u):qFind(u,true);
+      case 'set':return qSet(u); case 'type':return qType(u);
+      case 'conv24':return qConv24(); case 'conv12':return qConv12(); case 'scene':return qScene(); case 'period':return qPeriod();
+      case 'later':return qLater(); case 'howlong':return qHowLong();
+    }
+  }
+  function unitSet(u){ if(u==='u1') return qConcept().slice(0,10); return shuffle(COMP[u]).map(function(k){return make(k,u);}); }
+  function one(u){ if(u==='u1') return qConcept()[0]; return make(pick(COMP[u]),u); }
+  var LEVELS={beg:['u2','u3','u4'],mid:['u4','u5','u7'],adv:['u6','u7','u8','u9']};
+  function exam(level){ var us=LEVELS[level], out=[]; for(var i=0;i<20;i++){ var u=us[i%us.length]; out.push(make(pick(COMP[u]),u)); } return shuffle(out); }
+  function quick(){ return Math.random()<.5? qRead('u5') : qFind('u5',false); }
+
+  return {unitSet:unitSet, one:one, exam:exam, quick:quick, explainTime:explainTime, d12:d12, d24:d24, tb:tb, dur:dur};
+})();
+
+/* ClockNest · app shell */
+var VERSION='1.0.0';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+var App=(function(){
+  var KEY='clocknest_v1';
+  var DEF_S={lang:'he',theme:'gold',day:false,name:'',voice:true,rate:0.9,sfx:true,vib:true,fs:0,h24:false,anim:true,guideSeen:false};
+  var DEF_P={units:{},answered:0,correct:0,lastDay:'',streak:0,chBest:0,exams:{},badges:{},lessons:{}};
+  var mem={};
+  function safeGet(k){try{return localStorage.getItem(k);}catch(e){return mem[k]||null;}}
+  function safeSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){mem[k]=v;toast(T('saveFail'));return false;}}
+  function safeParse(s,fb){try{var o=JSON.parse(s);return o&&typeof o==='object'?o:fb;}catch(e){return fb;}}
+  var D=safeParse(safeGet(KEY),{});
+  var S=Object.assign({},DEF_S,D.S||{}), P=Object.assign({},DEF_P,D.P||{});
+  ['units','exams','badges','lessons'].forEach(function(k){ if(!P[k]||typeof P[k]!=='object')P[k]={}; });
+  if(!LANG[S.lang])S.lang='he';
+  var persisted=false;
+  function save(){ safeSet(KEY,JSON.stringify({v:1,S:S,P:P}));
+    if(!persisted&&navigator.storage&&navigator.storage.persist){persisted=true;try{navigator.storage.persist();}catch(e){}} }
+  return {S:S,P:P,save:save,get lang(){return S.lang;},KEY:KEY,DEF_S:DEF_S,DEF_P:DEF_P,safeParse:safeParse,
+    canSpeak:function(){return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';},
+    reset:function(newP){ Object.keys(P).forEach(function(k){delete P[k];}); Object.assign(P,JSON.parse(JSON.stringify(DEF_P)),newP||{}); save(); },
+    setS:function(newS){ Object.keys(S).forEach(function(k){delete S[k];}); Object.assign(S,DEF_S,newS||{}); save(); }};
+})();
+
+/* ---------- i18n ---------- */
+function T(k,p){ var L=LANG[App.lang]||LANG.en, s=(L&&L[k]!=null)?L[k]:(LANG.en[k]!=null?LANG.en[k]:k);
+  if(p) s=s.replace(/\{(\w+)\}/g,function(_,x){return p[x]!=null?p[x]:'';}); return s; }
+function TL(o){ return o?(o[App.lang]||o.en||o.he):''; }
+var RTL={he:1,ar:1};
+
+/* ---------- themes ---------- */
+var THEMES={
+  gold:{n:'th_gold',c:'#d4af37',v:{'--bg':'#0b0b0d','--bg2':'#121216','--card':'#17171c','--card2':'#1e1e25','--line':'#2c2a22','--accent':'#d4af37','--accent2':'#f0d77a','--rim':'#d4af37'}},
+  ocean:{n:'th_ocean',c:'#3fc1ff',v:{'--bg':'#07131f','--bg2':'#0b1a2a','--card':'#0f2033','--card2':'#14293f','--line':'#1f3a57','--accent':'#3fc1ff','--accent2':'#9be0ff','--rim':'#3fc1ff'}},
+  forest:{n:'th_forest',c:'#7bd88f',v:{'--bg':'#08120c','--bg2':'#0d1a12','--card':'#122119','--card2':'#182b21','--line':'#24402f','--accent':'#7bd88f','--accent2':'#b9f0c5','--rim':'#7bd88f'}},
+  sunset:{n:'th_sunset',c:'#ff9f43',v:{'--bg':'#170f1d','--bg2':'#1e1426','--card':'#251a2f','--card2':'#2e2139','--line':'#3d2b4b','--accent':'#ff9f43','--accent2':'#ffd09e','--rim':'#ff9f43'}},
+  rose:{n:'th_rose',c:'#ff7eb6',v:{'--bg':'#130a11','--bg2':'#1b0f18','--card':'#23131f','--card2':'#2c1828','--line':'#432337','--accent':'#ff7eb6','--accent2':'#ffc2dd','--rim':'#ff7eb6'}}
+};
+function applyTheme(){
+  var th=THEMES[App.S.theme]||THEMES.gold, st=document.body.style;
+  Object.keys(th.v).forEach(function(k){ st.setProperty(k,th.v[k]); });
+  if(App.S.day){ ['--bg','--bg2','--card','--card2','--line'].forEach(function(k){st.removeProperty(k);}); }
+  document.body.classList.toggle('day',!!App.S.day);
+  document.body.classList.toggle('no-anim',!App.S.anim);
+  document.documentElement.className='fs'+(App.S.fs||0);
+  document.documentElement.lang=App.lang; document.documentElement.dir=RTL[App.lang]?'rtl':'ltr';
+  var m=document.querySelector('meta[name=theme-color]'); if(m)m.content=App.S.day?'#f6f3ea':th.v['--bg'];
+}
+
+/* ---------- toast / sound / speech ---------- */
+var toastT;
+function toast(msg,ms){ var t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.add('hidden');},ms||2200); }
+var Snd=(function(){ var ac=null;
+  function ctx(){ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } return ac; }
+  function tone(f,d,type,vol,when){ var c=ctx(); if(!c)return; var o=c.createOscillator(), g=c.createGain(), t=c.currentTime+(when||0);
+    o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.02); }
+  function play(k){ if(!App.S.sfx)return;
+    if(k==='good'){tone(660,.12,'triangle',.14);tone(990,.18,'triangle',.12,.1);}
+    else if(k==='bad'){tone(220,.22,'sawtooth',.06);}
+    else if(k==='tick'){tone(1800,.025,'square',.025);}
+    else if(k==='win'){[523,659,784,1047].forEach(function(f,i){tone(f,.2,'triangle',.12,i*.12);});}
+    else if(k==='tap'){tone(900,.03,'sine',.05);} }
+  return {play:play};
+})();
+function vib(ms){ if(App.S.vib&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}} }
+var Voice=(function(){
+  var CODES={he:['he','iw'],en:['en'],ru:['ru'],es:['es'],ar:['ar']}, LOC={he:'he-IL',en:'en-US',ru:'ru-RU',es:'es-ES',ar:'ar-SA'};
+  function voiceFor(l){ if(!App.canSpeak())return null; var vs=speechSynthesis.getVoices()||[], cs=CODES[l]||[l];
+    var c=vs.filter(function(v){var x=(v.lang||'').toLowerCase().replace('_','-');return cs.some(function(p){return x.indexOf(p)===0;});});
+    return c.filter(function(v){return /google/i.test(v.name);})[0]||c[0]||null; }
+  function say(text){
+    if(!App.S.voice)return false;
+    if(!App.canSpeak()){toast(T('noVoice'));return false;}
+    try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang=LOC[App.lang]||'en-US';
+      var v=voiceFor(App.lang); if(v)u.voice=v; u.rate=App.S.rate||.9; speechSynthesis.speak(u); return true; }catch(e){ toast(T('noVoice')); return false; } }
+  function stop(){ try{ if(App.canSpeak())speechSynthesis.cancel(); }catch(e){} }
+  function sayTime(h,m,withPeriod){ return say(TW.sentence(App.lang,h,m,withPeriod)); }
+  if(App.canSpeak()){ try{speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){};}catch(e){} }
+  return {say:say,stop:stop,sayTime:sayTime,has:function(){return !!voiceFor(App.lang);}};
+})();
+
+/* ---------- digital clock html ---------- */
+function digiHTML(h,m,o){ o=o||{}; var H=o.h24?TW.pad(h):String(TW.h12(h));
+  return '<div class="digi'+(o.sm?' sm':'')+'" aria-label="'+H+':'+TW.pad(m)+'"><span class="dh">'+H+'</span><span class="dc">:</span><span class="dm">'+TW.pad(m)+'</span>'+(o.h24||!o.period?'':'<span class="dp">'+esc(o.period)+'</span>')+'</div>'; }
+function starsHTML(n){ var s=''; for(var i=0;i<3;i++) s+='<span class="'+(i<n?'':'off')+'">★</span>'; return '<span class="stars">'+s+'</span>'; }
+
+/* ---------- navigation + phone back button (AppNest mandatory) ---------- */
+var curSc='home', navStack=[], ovs=[];
+var hist={guard:false,ignore:0}, exitArm=0;
+function syncHistory(){ var need=!exitArm;
+  if(need&&!hist.guard){ history.pushState({g:1},''); hist.guard=true; }
+  else if(!need&&hist.guard){ hist.guard=false; hist.ignore++; history.back(); } }
+function isTab(id){ return id==='home'; }
+function topOverlay(){ return ovs[ovs.length-1]||null; }
+window.addEventListener('popstate',function(){
+  if(hist.ignore>0){ hist.ignore--; return; } hist.guard=false;
+  if(topOverlay()) closeOv(topOverlay(),true);
+  else if(!isTab(curSc)) uiBack();
+  else { toast(T('pressAgainExit'),2000); exitArm=setTimeout(function(){exitArm=0;syncHistory();},2000); return; }
+  syncHistory();
+});
+var SC_NAME={home:'home',units:'path',unit:'',lesson:'',quiz:'',result:'',play:'freeClock',exam:'exam',progress:'progress',settings:'settings',about:'about'};
+function scName(id){ if(id==='unit'||id==='lesson')return TL(curUnit().title); var k=SC_NAME[id]; return k?T(k):T('home'); }
+var leaving={};
+function show(id,opts){ opts=opts||{};
+  if(leaving[curSc]) leaving[curSc]();
+  if(!opts.noPush && curSc!==id) navStack.push(curSc);
+  if(id==='home') navStack=[];
+  while(navStack.length&&navStack[navStack.length-1]===id) navStack.pop();
+  curSc=id;
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.toggle('on',s.id==='sc-'+id);});
+  (RENDER[id]||function(){})(opts);
+  window.scrollTo(0,0); syncHistory();
+}
+function uiBack(){ // one step back inside the app
+  if(curSc==='quiz' && QZ.guardLeave()) return;
+  var prev=navStack.pop()||'home';
+  while((prev==='quiz'||prev==='result')&&navStack.length) prev=navStack.pop();
+  if(prev==='quiz'||prev==='result') prev='home';
+  show(prev,{noPush:true});
+}
+function backBtn(){ var prev=navStack[navStack.length-1]||'home'; if(prev==='quiz'||prev==='result')prev=navStack[navStack.length-2]||'home';
+  return '<button class="back" data-act="back">'+(RTL[App.lang]?'→':'←')+' '+esc(scName(prev))+'</button>'; }
+function hdr(title,extra){ return '<div class="hdr">'+backBtn()+'<h1>'+esc(title)+'</h1>'+(extra||'')+'</div>'; }
+
+/* ---------- overlays ---------- */
+function openOv(html,cls,onClose){
+  var d=document.createElement('div'); d.className='ov '+(cls||''); d.innerHTML='<div class="sheet">'+html+'</div>';
+  d._onClose=onClose; document.body.appendChild(d); ovs.push(d);
+  // ghost-click guard (AppNest standard): swallow clicks in the first 500ms after opening
+  var t0=Date.now(); d.addEventListener('click',function(e){ if(Date.now()-t0<500){e.preventDefault();e.stopPropagation();return;}
+    if(e.target===d) closeOv(d); },true);
+  syncHistory(); return d;
+}
+function closeOv(d,fromPop){ if(!d)return; var i=ovs.indexOf(d); if(i>=0)ovs.splice(i,1); d.remove(); if(d._onClose)d._onClose(); }
+function confirmOv(msg,yes,onYes,danger){
+  var d=openOv('<h2>'+esc(msg)+'</h2><div class="row"><button class="btn" data-act="ovClose">'+esc(T('cancel'))+'</button><button class="btn pri" id="cfYes"'+(danger?' style="background:var(--bad);border-color:var(--bad);color:#fff"':'')+'>'+esc(yes)+'</button></div>','mid');
+  d.querySelector('#cfYes').onclick=function(){ closeOv(d); onYes(); };
+}
+
+/* ---------- units helpers ---------- */
+var curUnitId='u1';
+function curUnit(){ return UNITS.filter(function(u){return u.id===curUnitId;})[0]||UNITS[0]; }
+function unitP(id){ return App.P.units[id]||{}; }
+function nextUnit(){ for(var i=0;i<UNITS.length;i++){ if(!(unitP(UNITS[i].id).stars>0)) return UNITS[i]; } return null; }
+function miniClock(host,h,m,o){ return Clock.create(host,Object.assign({h:h,m:m,mini:true},o||{})); }
+function mountMinis(root){ (root||document).querySelectorAll('[data-mini]').forEach(function(el){ var p=el.getAttribute('data-mini').split(':'); miniClock(el,+p[0],+p[1],{dayIcon:p[2]==='d'}); }); }
+
+/* ---------- screens ---------- */
+var RENDER={}, homeTimer=0, homeClock=null;
+RENDER.home=function(){
+  var nm=App.S.name?esc(App.S.name):'', nu=nextUnit(), hr=new Date().getHours();
+  var greet = hr<5?T('hiNight'):hr<12?T('hiMorning'):hr<18?T('hiDay'):T('hiEvening');
+  var h='<div class="hdr"><div class="brand" style="flex:1"><img class="logo" src="logo.webp" alt=""><div><b>ClockNest</b><small>'+esc(T('tagline'))+'</small></div></div>'+
+    '<button class="ibtn" data-act="theme" aria-label="'+esc(T('theme'))+'">🎨</button><button class="ibtn" data-act="go" data-arg="about" aria-label="'+esc(T('about'))+'">ℹ️</button><button class="ibtn" data-act="go" data-arg="settings" aria-label="'+esc(T('settings'))+'">⚙️</button></div><div class="wrap">';
+  h+='<div class="hero"><button class="holdbox" data-act="playNow" aria-label="'+esc(T('nowTime'))+'"><img src="tiki-hold.webp" alt="" onerror="this.parentNode.classList.add(\'noimg\')"><div class="holdclock" id="homeClock"></div></button>'+
+     '<div class="bubble">'+esc(greet)+(nm?', '+nm:'')+'! 👋<br><span class="muted" id="homeNow"></span></div></div>';
+  if(nu){ var up=unitP(nu.id), idx=UNITS.indexOf(nu)+1;
+    h+='<button class="cont" data-act="openUnit" data-arg="'+nu.id+'"><div class="mini" data-mini="'+nu.ex[0]+':'+nu.ex[1]+'"></div><div><span>'+esc(up.lesson?T('continueQuiz'):T('continueLearn'))+' · '+esc(T('unitN',{n:idx}))+'</span><b>'+esc(TL(nu.title))+'</b><span>'+esc(TL(nu.sub))+'</span></div></button>';
+  } else h+='<button class="cont" data-act="go" data-arg="progress"><i style="font-size:2.6rem;font-style:normal">🏆</i><div><b>'+esc(T('allDone'))+'</b><span>'+esc(T('allDoneSub'))+'</span></div></button>';
+  h+='<div class="grid">'+
+    '<button class="big" data-act="go" data-arg="units"><i>🧭</i>'+esc(T('path'))+'<small>'+esc(T('pathSub'))+'</small></button>'+
+    '<button class="big" data-act="go" data-arg="play"><i>🕰️</i>'+esc(T('freeClock'))+'<small>'+esc(T('freeClockSub'))+'</small></button>'+
+    '<button class="big" data-act="go" data-arg="exam"><i>📝</i>'+esc(T('exam'))+'<small>'+esc(T('examSub'))+'</small></button>'+
+    '<button class="big" data-act="challenge"><i>⚡</i>'+esc(T('challenge'))+'<small>'+esc(T('challengeSub'))+'</small></button>'+
+    '<button class="big" data-act="playNow"><i>⌚</i>'+esc(T('nowTime'))+'<small>'+esc(T('nowTimeSub'))+'</small></button>'+
+    '<button class="big" data-act="go" data-arg="progress"><i>⭐</i>'+esc(T('progress'))+'<small>'+esc(T('progressSub',{n:totalStars(),t:UNITS.length*3}))+'</small></button>'+
+  '</div><div class="foot"><span class="badge">AppNest</span><br>ClockNest v'+VERSION+' · © AppNest 2026</div></div>';
+  $('sc-home').innerHTML=h; mountMinis($('sc-home'));
+  homeClock=Clock.create($('homeClock'),{mini:true,h:0,m:0});
+  function tick(){ var d=new Date(); homeClock.set(d.getHours(),d.getMinutes(),false); var n=$('homeNow'); if(n)n.innerHTML=esc(T('nowIs'))+' '+Q.tb(App.S.h24?Q.d24(d.getHours(),d.getMinutes()):Q.d12(d.getHours(),d.getMinutes())); }
+  tick(); clearInterval(homeTimer); homeTimer=setInterval(tick,15000);
+  if(!App.S.guideSeen) setTimeout(function(){ if(!App.S.guideSeen&&curSc==='home'&&!ovs.length) openGuide(); },400);
+};
+leaving.home=function(){ clearInterval(homeTimer); };
+function totalStars(){ var n=0; UNITS.forEach(function(u){ n+=unitP(u.id).stars||0; }); return n; }
+
+RENDER.units=function(){
+  var nu=nextUnit(), h=hdr(T('path'))+'<div class="wrap"><p class="muted">'+esc(T('pathIntro'))+'</p>';
+  UNITS.forEach(function(u,i){ var p=unitP(u.id);
+    h+='<button class="unit'+(p.stars>0?' done':'')+(nu===u?' next':'')+'" data-act="openUnit" data-arg="'+u.id+'"><span class="num">'+(i+1)+'</span><div class="mini" data-mini="'+u.ex[0]+':'+u.ex[1]+(u.id==='u8'?':d':'')+'"></div><div class="u-t"><b>'+esc(TL(u.title))+'</b><span>'+esc(TL(u.sub))+'</span></div>'+starsHTML(p.stars||0)+'</button>'; });
+  $('sc-units').innerHTML=h+'</div>'; mountMinis($('sc-units'));
+};
+RENDER.unit=function(){
+  var u=curUnit(), p=unitP(u.id), idx=UNITS.indexOf(u)+1;
+  var h=hdr(T('unitN',{n:idx}))+'<div class="wrap"><div class="center" style="margin-top:1rem"><div class="clockbox" style="max-width:11rem" id="unitClock"></div><h2 style="margin:.6rem 0 .1rem">'+esc(TL(u.title))+'</h2><div class="muted">'+esc(TL(u.sub))+'</div><div style="margin:.4rem 0">'+starsHTML(p.stars||0)+(p.best!=null?' <span class="muted">· '+esc(T('bestScore',{n:p.best}))+'</span>':'')+'</div></div>';
+  h+='<button class="cont" data-act="lesson"><i style="font-size:2.2rem;font-style:normal">📖</i><div><b>'+esc(T('lessonBtn'))+(p.lesson?' ✓':'')+'</b><span>'+esc(T('lessonBtnSub',{n:u.slides.length}))+'</span></div></button>';
+  h+='<div class="grid" style="grid-template-columns:1fr 1fr"><button class="big" data-act="practice"><i>🎯</i>'+esc(T('practice'))+'<small>'+esc(T('practiceSub'))+'</small></button>'+
+     '<button class="big" data-act="unitQuiz"><i>✅</i>'+esc(T('quiz'))+'<small>'+esc(T('quizSub'))+'</small></button></div>';
+  if(idx<UNITS.length) h+='<button class="btn wide" style="margin-top:1rem" data-act="openUnit" data-arg="'+UNITS[idx].id+'">'+esc(T('nextUnit'))+' '+(RTL[App.lang]?'←':'→')+'</button>';
+  $('sc-unit').innerHTML=h+'</div>';
+  var c=Clock.create($('unitClock'),{h:u.ex[0],m:u.ex[1],dayIcon:u.id==='u8',animate:true});
+};
+
+/* ---------- lesson player ---------- */
+var LS={i:0,clock:null,timers:[]};
+function clearDemo(){ LS.timers.forEach(function(t){clearTimeout(t);clearInterval(t);}); LS.timers=[]; }
+leaving.lesson=function(){ clearDemo(); Voice.stop(); };
+RENDER.lesson=function(o){ if(!o||!o.keep) LS.i=0; renderSlide(); };
+function renderSlide(){
+  clearDemo(); Voice.stop();
+  var u=curUnit(), s=u.slides[LS.i], c=s.c||{}, last=LS.i===u.slides.length-1;
+  var dots=''; for(var i=0;i<u.slides.length;i++) dots+='<i class="'+(i===LS.i?'on':'')+'"></i>';
+  var h=hdr(TL(u.title))+'<div class="wrap"><div class="dots">'+dots+'</div>';
+  h+='<div class="les-top">'+Owl.html(s.owl||'point')+'<div class="bubble" id="lsText">'+esc(TL(s.t))+' <button class="say" data-act="sayText" aria-label="'+esc(T('listen'))+'">🔊</button></div></div>';
+  h+='<div class="legend"><span><i style="background:var(--hourC)"></i>'+esc(T('hourHand'))+'</span><span><i style="background:var(--minC)"></i>'+esc(T('minHand'))+'</span></div>';
+  h+='<div class="clockbox lg" id="lsClock"></div><div id="lsInfo"></div>';
+  if(s.task) h+='<div class="task" id="lsTask">👆 '+esc(T('taskDrag'))+'</div>';
+  h+='<div class="navrow">'+(LS.i>0?'<button class="btn" data-act="slide" data-arg="-1">'+esc(T('prev'))+'</button>':'')+
+     '<button class="btn pri" data-act="slide" data-arg="1">'+esc(last?T('finishLesson'):T('next'))+'</button></div></div>';
+  $('sc-lesson').innerHTML=h;
+  var task=s.task;
+  var opts=Object.assign({},c,{animate:true});
+  if(task){ opts.interactive=true; opts.snap=task.snap||5; opts.lockMinute=!!task.lockMinute; opts.lockHour=!!task.lockHour;
+    opts.onChange=function(H,M){ Snd.play('tick'); info(H,M); if(H%12===task.h%12&&M===task.m){ var tk=$('lsTask'); if(tk&&!tk.classList.contains('ok')){ tk.classList.add('ok','pop'); tk.textContent='✅ '+T('taskOk'); Snd.play('good'); vib(40); } } }; }
+  LS.clock=Clock.create($('lsClock'),opts);
+  function info(H,M){ var el=$('lsInfo'); if(!el)return; var x='';
+    if(s.digi||task&&task.showDigital) x+=digiHTML(H,M,{h24:!!s.d24});
+    if(s.say||s.alt){ var w=TW.tw(App.lang,H,M); x+='<div class="words">'+esc(w.main)+(s.d24?' '+esc(w.period):'')+' <button class="say" data-act="sayClock">🔊</button></div>'; if(s.alt&&w.alt)x+='<div class="words2">'+esc(T('orSay'))+' '+esc(w.alt)+'</div>'; }
+    el.innerHTML=x; }
+  info(c.h,c.m||0);
+  runDemo(s.demo,c,info);
+}
+function runDemo(d,c,info){
+  var ck=LS.clock; if(!d)return;
+  var T_=function(f,ms){LS.timers.push(setTimeout(f,ms));}, I_=function(f,ms){LS.timers.push(setInterval(f,ms));};
+  if(d==='count'){ var n=0; I_(function(){ n=n%12+1; ck.opt('highlight',[n]); },700); }
+  if(d==='spin'){ var m=0,h=12; I_(function(){ m+=1; if(m>=60){m=0;h=h%12+1;} ck.set(h,m,false); },60); }
+  if(d==='hour'){ var mm=0; T_(function(){ I_(function(){ mm+=1; if(mm>60){mm=0;} var tot=3*60+mm; ck.set(Math.floor(tot/60),tot%60,false); info(Math.floor(tot/60),tot%60); },70); },800); }
+  if(d==='live'){ var f=function(){ var x=new Date(); ck.set(x.getHours(),x.getMinutes(),false,x.getSeconds()); }; f(); I_(f,1000); }
+  if(d==='count5'){ var k=0; I_(function(){ k=(k+1)%13; ck.set(2,(k%12)*5,true); if(k===12) ck.set(3,0,true); },1100); }
+  if(d==='day'){ var pm=false; I_(function(){ pm=!pm; ck.set(pm?19:7,0,false); },2200); }
+  if(d==='add30'){ T_(function(){ ck.set(4,30,true); info(4,30); Snd.play('tap'); },1400); }
+  if(d==='add60'){ T_(function(){ ck.set(5,30,true); info(5,30); Snd.play('tap'); },1400); }
+  if(d==='cross'){ T_(function(){ var mm=45; var iv=setInterval(function(){ mm+=1; var tot=7*60+mm; ck.set(Math.floor(tot/60),tot%60,false); if(mm>=75){clearInterval(iv);Snd.play('tap');} },80); LS.timers.push(iv); },1200); }
+}
+
+/* ---------- quiz screen ---------- */
+var QZ=(function(){
+  var st=null, tmr=0;
+  function start(mode,arg){
+    st={mode:mode,arg:arg,i:0,ok:0,done:0,qs:[],answered:false,hint:false,t0:Date.now(),left:60};
+    if(mode==='unit') st.qs=Q.unitSet(arg);
+    else if(mode==='exam') st.qs=Q.exam(arg);
+    st.total = mode==='unit'?st.qs.length: mode==='exam'?st.qs.length: 0;
+    show('quiz',{noPush:curSc==='result'||curSc==='quiz'});
+    if(mode==='challenge'){ clearInterval(tmr); tmr=setInterval(function(){ st.left--; var e=$('qTimer'); if(e)e.textContent=st.left+'s'; if(st.left<=0){ clearInterval(tmr); finish(); } },1000); }
+  }
+  function cur(){ if(!st.qs[st.i]) st.qs[st.i]= st.mode==='challenge'?Q.quick(): Q.one(st.arg); return st.qs[st.i]; }
+  function render(){
+    if(!st){ show('home'); return; }
+    var q=cur(); st.answered=false; st.hint=false; st.typed='';
+    var title= st.mode==='unit'?T('quiz')+' · '+TL(curUnit().title): st.mode==='practice'?T('practice')+' · '+TL(curUnit().title): st.mode==='exam'?T('exam'):T('challenge');
+    var right = st.mode==='challenge'? '<span class="timer" id="qTimer">'+st.left+'s</span>' : st.mode==='practice'? '<button class="btn sm" data-act="qFinish">'+esc(T('finish'))+'</button>':'';
+    var h=hdr(title,right)+'<div class="wrap">';
+    if(st.total){ h+='<div class="qhead"><div class="qbar"><i style="width:'+(st.i/st.total*100)+'%"></i></div><span class="sc-n">'+(st.i+1)+'/'+st.total+'</span></div>'; }
+    else h+='<div class="qhead"><span class="sc-n">✓ '+st.ok+(st.mode==='practice'?' / '+st.done:'')+'</span></div>';
+    h+='<div class="qtext">'+q.prompt+(q.big&&!q.bigHidden?'<span class="big-t">'+q.big+'</span>':'')+'</div>';
+    if(q.scene) h+=Owl.scene(q.scene);
+    if(q.listen) h+='<div class="center"><button class="btn pri" data-act="qListen" style="font-size:1.3rem">🔊 '+esc(T('playAgain'))+'</button></div>';
+    if(q.clock) h+='<div class="clockbox" id="qClock"></div>';
+    if(q.twoClocks) h+='<div class="row" style="justify-content:center;gap:1.5rem"><div class="center"><div class="clockbox" style="width:8.5rem" id="qA"></div><div class="muted">'+esc(T('start'))+'</div></div><div class="center"><div class="clockbox" style="width:8.5rem" id="qB"></div><div class="muted">'+esc(T('end'))+'</div></div></div>';
+    if(q.type==='set') h+='<div class="clockbox lg" id="qClock"></div><div class="center"><button class="btn pri wide" id="qCheck" data-act="qCheck">'+esc(T('check'))+'</button></div>';
+    if(q.type==='type') h+='<div class="typed" id="qTyped"></div><div class="keypad">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button data-act="key" data-arg="'+n+'">'+n+'</button>';}).join('')+'<button data-act="key" data-arg="del">⌫</button><button data-act="key" data-arg="0">0</button><button data-act="qCheck" style="background:var(--accent);color:var(--onacc)">✓</button></div>';
+    if(q.opts) h+='<div class="opts'+(q.one?' one':'')+'" id="qOpts">'+q.opts.map(function(o,i){ return o.clock? '<button class="opt ck" data-act="qAns" data-arg="'+i+'"><div class="mini" data-mini="'+o.clock.h+':'+o.clock.m+'"></div></button>' : '<button class="opt" data-act="qAns" data-arg="'+i+'">'+o.html+'</button>'; }).join('')+'</div>';
+    if(st.mode!=='challenge' && (q.hintClock||q.clocks||q.type==='set'||q.listen)) h+='<div class="center"><button class="hintbtn" id="qHint" data-act="qHint">💡 '+esc(T('hint'))+'</button></div>';
+    h+='<div id="qFb"></div></div>';
+    $('sc-quiz').innerHTML=h;
+    mountMinis($('sc-quiz'));
+    if(q.clock) st.clock=Clock.create($('qClock'),Object.assign({},q.clock,{animate:true}));
+    if(q.twoClocks){ Clock.create($('qA'),{h:q.twoClocks[0].h,m:q.twoClocks[0].m,mini:true}); Clock.create($('qB'),{h:q.twoClocks[1].h,m:q.twoClocks[1].m,mini:true}); }
+    if(q.type==='set') st.clock=Clock.create($('qClock'),{h:q.start.h,m:q.start.m,interactive:true,snap:q.snap,lockMinute:q.lockMinute,onChange:function(){Snd.play('tick');}});
+    if(q.type==='type') typed();
+    if(q.listen) setTimeout(function(){ if(st&&cur()===q) Voice.sayTime(q.listen.h,q.listen.m); },350);
+  }
+  function typed(){ var s=st.typed||'', out;
+    if(s.length<=2){ var mm=('__'+s).slice(-2); out='<span class="ph">_</span>:'+mm.replace(/_/g,'<span class="ph">_</span>'); }
+    else out=s.slice(0,s.length-2)+':'+s.slice(-2);
+    $('qTyped').innerHTML=out; }
+  function key(k){ if(st.answered)return; Snd.play('tap'); if(k==='del') st.typed=(st.typed||'').slice(0,-1); else if((st.typed||'').length<4) st.typed=(st.typed||'')+k; typed(); }
+  function record(ok){ st.done++; if(ok)st.ok++; var P=App.P; P.answered++; if(ok)P.correct++;
+    var d=new Date(), day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    if(P.lastDay!==day){ var y=new Date(d.getTime()-864e5), yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate(); P.streak = P.lastDay===yd ? (P.streak||0)+1 : 1; P.lastDay=day; }
+    App.save(); checkBadges(); }
+  function feedback(ok,q,extra){
+    st.answered=true; Snd.play(ok?'good':'bad'); vib(ok?30:[60,40,60]);
+    if(st.mode==='challenge'){ setTimeout(next, ok?450:900); return; }
+    var praise=pickArr(T(ok?'praise':'oops').split('|'));
+    var sayBtn = q.sayT||q.target||q.listen ? ' <button class="say" data-act="qSay">🔊</button>' : '';
+    var fb='<div class="fb '+(ok?'ok':'no')+' pop">'+Owl.html(ok?'happy':'think')+'<div><b>'+esc(praise)+'</b>'+((!ok||st.mode==='practice'||q.type==='set')?'<div>'+(extra||'')+q.explain+sayBtn+'</div>':'')+'</div></div>'+
+      '<button class="btn pri wide" data-act="qNext">'+esc(st.total&&st.i+1>=st.total?T('seeResult'):T('next'))+'</button>';
+    $('qFb').innerHTML=fb; var c=$('qCheck'); if(c)c.disabled=true; var hb=$('qHint'); if(hb)hb.disabled=true;
+    setTimeout(function(){ var e=$('qFb'); if(e) e.scrollIntoView({behavior:'smooth',block:'nearest'}); },60);
+  }
+  function pickArr(a){return a[Math.floor(Math.random()*a.length)];}
+  function answer(i){ if(st.answered)return; var q=cur(), o=q.opts[i], ok=!!o.ok;
+    var box=$('qOpts'); box.classList.add('locked'); var bs=box.querySelectorAll('.opt');
+    bs[i].classList.add(ok?'ok':'no'); if(!ok){ bs[i].classList.add('shake'); q.opts.forEach(function(x,j){ if(x.ok)bs[j].classList.add('ok'); }); }
+    record(ok); feedback(ok,q);
+  }
+  function check(){ if(st.answered)return; var q=cur(), ok;
+    if(q.type==='set'){ var g=st.clock.get(); ok=(g.h%12===q.target.h%12)&&g.m===q.target.m; if(ok)App.P.setOk=(App.P.setOk||0)+1;
+      record(ok); var extra=''; if(!ok){ extra='<div class="muted">'+esc(T('youSet'))+' '+Q.tb(Q.d12(g.h,g.m))+'</div>'; st.clock.set(q.target.h,q.target.m,true); }
+      feedback(ok,q,extra); }
+    else if(q.type==='type'){ var s=st.typed||''; if(s.length<3){ toast(T('typeMore')); return; }
+      var hh=+s.slice(0,s.length-2), mm=+s.slice(-2); ok=(hh%12===q.target.h%12)&&mm===q.target.m&&hh>=1&&hh<=12&&mm<60;
+      record(ok); feedback(ok,q, ok?'':'<div class="muted">'+esc(T('youTyped'))+' '+Q.tb(hh+':'+TW.pad(mm))+'</div>'); }
+  }
+  function hint(){ var q=cur(); if(st.answered||st.hint)return; st.hint=true; var hb=$('qHint'); if(hb)hb.disabled=true;
+    if(q.hintClock&&st.clock){ st.clock.opt('minuteRing',true); st.clock.opt('arc',true); }
+    if(q.type==='set'&&st.clock){ st.clock.opt('minuteRing',true); }
+    if(q.clocks){ document.querySelectorAll('#qOpts [data-mini]').forEach(function(el){ var p=el.getAttribute('data-mini').split(':'); Clock.create(el,{h:+p[0],m:+p[1],mini:true,minuteRing:true}); }); }
+    if(q.listen){ var t=document.querySelector('.qtext'); if(t) t.innerHTML+='<span class="big-t">'+q.big+'</span>'; }
+  }
+  function sayQ(){ var q=cur(), t=q.sayT||q.target||q.listen; if(t) Voice.sayTime(t.h,t.m); }
+  function next(){ if(!st)return; st.i++; if(st.total&&st.i>=st.total){ finish(); return; } render(); }
+  function finish(){ clearInterval(tmr); Voice.stop(); var r={mode:st.mode,arg:st.arg,ok:st.ok,done:st.done,total:st.total};
+    var P=App.P;
+    if(st.mode==='unit'){ var pct=st.ok/st.total, stars=pct>=.9?3:pct>=.7?2:pct>=.5?1:0, up=P.units[st.arg]||{};
+      r.stars=stars; r.newBest = up.best==null||st.ok>up.best; up.best=Math.max(up.best||0,st.ok); up.stars=Math.max(up.stars||0,stars); up.quizzes=(up.quizzes||0)+1; P.units[st.arg]=up; }
+    if(st.mode==='exam'){ r.newBest=!(P.exams[st.arg]>=st.ok); P.exams[st.arg]=Math.max(P.exams[st.arg]||0,st.ok); }
+    if(st.mode==='challenge'){ r.newBest=st.ok>(P.chBest||0); P.chBest=Math.max(P.chBest||0,st.ok); }
+    App.save(); st=null; QZ.result=r; checkBadges();
+    show('result',{fromQuiz:true}); if(navStack[navStack.length-1]==='quiz') navStack.pop();
+  }
+  function guardLeave(){ if(!st||st.mode==='challenge'||st.mode==='practice'||st.done===0) { clearInterval(tmr); st=null; Voice.stop(); return false; }
+    confirmOv(T('leaveQuiz'),T('leave'),function(){ clearInterval(tmr); st=null; Voice.stop(); var p=navStack.pop()||'home'; show(p,{noPush:true}); },true); return true; }
+  return {start:start,render:render,answer:answer,check:check,hint:hint,key:key,next:next,finish:finish,sayQ:sayQ,guardLeave:guardLeave,
+    listen:function(){ var q=cur(); if(q.listen) Voice.sayTime(q.listen.h,q.listen.m); }, result:null, active:function(){return !!st;}};
+})();
+RENDER.quiz=function(){ QZ.render(); };
+leaving.quiz=function(){ Voice.stop(); };
+RENDER.result=function(){
+  var r=QZ.result; if(!r){ show('home',{noPush:true}); return; }
+  var h=hdr(T('result'))+'<div class="wrap res">', pose='happy', title, sub='';
+  if(r.mode==='unit'){ pose=r.stars>=3?'medal':r.stars>0?'happy':'think';
+    title=r.stars>=3?T('resPerfect'):r.stars>0?T('resGood'):T('resTry');
+    h+=Owl.html(pose,'pop')+'<div class="bigstars">'+[0,1,2].map(function(i){return '<span class="'+(i<r.stars?'':'off')+'">★</span>';}).join('')+'</div>';
+    sub=T('resScore',{n:r.ok,t:r.total}); }
+  else if(r.mode==='exam'){ var pc=r.ok/r.total; pose=pc>=.8?'medal':pc>=.5?'happy':'think'; title=pc>=.8?T('resPerfect'):pc>=.5?T('resGood'):T('resTry'); h+=Owl.html(pose,'pop'); sub=T('resScore',{n:r.ok,t:r.total}); }
+  else if(r.mode==='challenge'){ h+=Owl.html(r.newBest&&r.ok>0?'medal':'happy','pop'); title=T('chDone'); sub=T('chScore',{n:r.ok})+' · '+T('chBest',{n:App.P.chBest}); }
+  else { h+=Owl.html('happy','pop'); title=T('practiceDone'); sub=T('resScore',{n:r.ok,t:r.done}); }
+  h+='<h2>'+esc(title)+'</h2><p class="muted">'+esc(sub)+(r.newBest&&r.mode!=='practice'?' · 🎉 '+esc(T('newBest')):'')+'</p>';
+  h+='<div class="navrow"><button class="btn" data-act="again">'+esc(T('again'))+'</button>';
+  if(r.mode==='unit'){ var idx=UNITS.findIndex(function(u){return u.id===r.arg;}); if(r.stars>0&&idx<UNITS.length-1) h+='<button class="btn pri" data-act="openUnit" data-arg="'+UNITS[idx+1].id+'">'+esc(T('nextUnit'))+'</button>'; else if(!r.stars) h+='<button class="btn pri" data-act="lesson">'+esc(T('reviewLesson'))+'</button>'; }
+  h+='</div><button class="btn wide" data-act="go" data-arg="home" style="margin-top:.2rem">'+esc(T('home'))+'</button></div>';
+  $('sc-result').innerHTML=h; if(r.mode==='unit'&&r.stars>0||r.newBest) Snd.play('win');
+};
+
+/* ---------- free clock ---------- */
+var PL={h:10,m:10,live:false,ring:true,sec:false,digi:true,words:true,auto:false,clock:null,timer:0,sayT:0};
+leaving.play=function(){ clearInterval(PL.timer); Voice.stop(); };
+RENDER.play=function(o){
+  if(o&&o.now){ PL.live=true; }
+  var chips=[['ring','minuteHelper'],['digi','showDigital'],['words','showWords'],['auto','autoSay']];
+  var h=hdr(T('freeClock'))+'<div class="wrap"><p class="muted center" style="margin:.6rem 0 .2rem">'+esc(T('playIntro'))+'</p>'+
+    '<div class="clockbox lg" id="plClock"></div><div id="plInfo"></div>'+
+    '<div class="ctrls"><button data-act="pl" data-arg="-60">−1h</button><button data-act="pl" data-arg="-5">−5m</button><button data-act="pl" data-arg="5">+5m</button><button data-act="pl" data-arg="60">+1h</button>'+
+    '<button data-act="pl" data-arg="-1">−1m</button><button data-act="pl" data-arg="1">+1m</button><button data-act="plRand">🎲</button><button data-act="plNow" class="'+(PL.live?'on':'')+'">⌚</button></div>'+
+    '<div class="toggles">'+chips.map(function(c){return '<button class="chip'+(PL[c[0]]?' on':'')+'" data-act="plTog" data-arg="'+c[0]+'">'+esc(T(c[1]))+'</button>';}).join('')+
+    '<button class="chip'+(App.S.h24?' on':'')+'" data-act="plTog" data-arg="h24">24h</button></div></div>';
+  $('sc-play').innerHTML=h;
+  PL.clock=Clock.create($('plClock'),{h:PL.h,m:PL.m,interactive:true,snap:1,minuteRing:PL.ring,seconds:PL.live,dayIcon:true,animate:true,
+    onChange:function(H,M){ if(PL.live){PL.live=false;clearInterval(PL.timer);PL.clock.opt('seconds',false);} PL.h=H;PL.m=M; Snd.play('tick'); plInfo(); },
+    onEnd:function(){ if(PL.auto) Voice.sayTime(PL.h,PL.m,true); }});
+  clearInterval(PL.timer);
+  if(PL.live){ var f=function(){ var d=new Date(); PL.h=d.getHours(); PL.m=d.getMinutes(); PL.clock.set(PL.h,PL.m,false,d.getSeconds()); plInfo(true); }; f(); PL.timer=setInterval(f,1000);
+    if(o&&o.now) setTimeout(function(){ Voice.sayTime(PL.h,PL.m,true); },400); }
+  plInfo();
+};
+var plLast='';
+function plInfo(quiet){ var w=TW.tw(App.lang,PL.h,PL.m), x='', k=PL.h+':'+PL.m; if(quiet&&k===plLast)return; plLast=k;
+  if(PL.digi) x+=digiHTML(PL.h,PL.m,{h24:App.S.h24,period:App.S.h24?'':w.period});
+  if(PL.words) x+='<div class="words">'+esc(w.main)+' '+esc(w.period)+'</div>'+(w.alt?'<div class="words2">'+esc(T('orSay'))+' '+esc(w.alt)+'</div>':'');
+  x+='<div class="center" style="margin:.5rem 0"><button class="btn sm" data-act="plSay">🔊 '+esc(T('listen'))+'</button></div>';
+  var el=$('plInfo'); if(el) el.innerHTML=x; }
+function plMove(d){ if(PL.live){PL.live=false;clearInterval(PL.timer);PL.clock.opt('seconds',false);}
+  var t=((PL.h*60+PL.m+d)%1440+1440)%1440; PL.h=Math.floor(t/60); PL.m=t%60; PL.clock.set(PL.h,PL.m,true); Snd.play('tap'); plInfo();
+  if(PL.auto){ clearTimeout(PL.sayT); PL.sayT=setTimeout(function(){Voice.sayTime(PL.h,PL.m,true);},600); } }
+
+/* ---------- exam picker ---------- */
+RENDER.exam=function(){
+  var L=[['beg','lvBeg','lvBegSub','🌱'],['mid','lvMid','lvMidSub','🌿'],['adv','lvAdv','lvAdvSub','🌳']];
+  var h=hdr(T('exam'))+'<div class="wrap"><p class="muted">'+esc(T('examIntro'))+'</p>';
+  L.forEach(function(l){ var b=App.P.exams[l[0]]; h+='<button class="unit" data-act="examGo" data-arg="'+l[0]+'"><span style="font-size:2rem">'+l[3]+'</span><div class="u-t"><b>'+esc(T(l[1]))+'</b><span>'+esc(T(l[2]))+'</span></div>'+(b!=null?'<span class="stars">'+b+'/20</span>':'')+'</button>'; });
+  $('sc-exam').innerHTML=h+'</div>';
+};
+
+/* ---------- progress, badges, certificate ---------- */
+var BADGES=[['first_lesson','📖'],['first_quiz','✅'],['three_stars','⭐'],['half_path','🧭'],['all_units','🏆'],['answers100','💯'],['challenge20','⚡'],['streak7','🔥'],['exam_adv','🎓'],['night_owl','🦉'],['set_master','🕰️'],['all_stars','👑']];
+function checkBadges(){ var P=App.P, b=P.badges, got=[];
+  var passed=UNITS.filter(function(u){return (unitP(u.id).stars||0)>0;}).length, three=UNITS.filter(function(u){return unitP(u.id).stars===3;}).length;
+  var cond={first_lesson:Object.keys(P.lessons).length>0, first_quiz:UNITS.some(function(u){return unitP(u.id).quizzes>0;}), three_stars:three>0, half_path:passed>=5,
+    all_units:passed===UNITS.length, answers100:P.correct>=100, challenge20:(P.chBest||0)>=20, streak7:(P.streak||0)>=7, exam_adv:(P.exams.adv||0)>=16,
+    night_owl:new Date().getHours()>=22&&P.answered>0, set_master:(P.setOk||0)>=25, all_stars:three===UNITS.length};
+  BADGES.forEach(function(x){ if(cond[x[0]]&&!b[x[0]]){ b[x[0]]=Date.now(); got.push(x); } });
+  if(got.length){ App.save(); setTimeout(function(){ got.forEach(function(x){ var d=openOv('<div class="center">'+Owl.html('medal','pop')+'<div style="font-size:3rem">'+x[1]+'</div><h2>'+esc(T('newBadge'))+'</h2><p><b>'+esc(T('b_'+x[0]))+'</b><br><span class="muted">'+esc(T('bd_'+x[0]))+'</span></p><button class="btn pri wide" data-act="ovClose">'+esc(T('great'))+'</button></div>','mid'); d.querySelector('.owl').style.cssText='width:7rem;margin:0 auto'; }); },700); }
+}
+RENDER.progress=function(){
+  var P=App.P, acc=P.answered?Math.round(P.correct/P.answered*100):0, all=UNITS.every(function(u){return (unitP(u.id).stars||0)>0;});
+  var h=hdr(T('progress'))+'<div class="wrap"><div class="stat" style="margin-top:1rem"><div><b>'+totalStars()+'</b><span>'+esc(T('stStars'))+'</span></div><div><b>'+P.correct+'</b><span>'+esc(T('stCorrect'))+'</span></div><div><b>'+acc+'%</b><span>'+esc(T('stAcc'))+'</span></div><div><b>'+(P.streak||0)+'</b><span>'+esc(T('stStreak'))+'</span></div><div><b>'+(P.chBest||0)+'</b><span>'+esc(T('stCh'))+'</span></div><div><b>'+Object.keys(P.badges).length+'/'+BADGES.length+'</b><span>'+esc(T('stBadges'))+'</span></div></div>';
+  h+='<div class="card"><h3>'+esc(T('path'))+'</h3>'+UNITS.map(function(u,i){var p=unitP(u.id);return '<div class="kv"><span>'+(i+1)+'. '+esc(TL(u.title))+'</span>'+starsHTML(p.stars||0)+'</div>';}).join('')+'</div>';
+  h+='<div class="card"><h3>'+esc(T('badges'))+'</h3><div class="badges">'+BADGES.map(function(x){var on=!!P.badges[x[0]];return '<div class="bdg'+(on?' on':'')+'" title="'+esc(T('bd_'+x[0]))+'"><i>'+x[1]+'</i>'+esc(T('b_'+x[0]))+'</div>';}).join('')+'</div></div>';
+  h+='<div class="card"><h3>🎓 '+esc(T('certificate'))+'</h3><p class="muted">'+esc(all?T('certReady'):T('certLocked',{n:UNITS.length}))+'</p><button class="btn wide" data-act="cert"'+(all?'':' disabled')+'>'+esc(T('printCert'))+'</button></div>';
+  $('sc-progress').innerHTML=h+'</div>';
+};
+function printHTML(html){ var f=document.createElement('iframe'); f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+  var d=f.contentWindow.document; d.open(); d.write(html); d.close(); setTimeout(function(){ try{f.contentWindow.focus();f.contentWindow.print();}catch(e){toast(T('printFail'));} setTimeout(function(){f.remove();},2000); },500); }
+function certificate(){ var nm=App.S.name||T('learner'), dt=new Date().toLocaleDateString(App.lang==='he'?'he-IL':App.lang);
+  var dir=RTL[App.lang]?'rtl':'ltr', img=new URL('tiki-medal.webp',location.href).href;
+  printHTML('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>ClockNest</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;text-align:center;color:#1d2433}.b{border:10px double #d4af37;padding:28px;height:170mm;box-sizing:border-box}h1{font-size:46px;margin:6px 0;color:#b8860b}h2{font-size:34px;margin:10px 0}p{font-size:20px}img{width:120px}small{color:#777}</style></head><body><div class="b"><img src="'+img+'"><h1>'+esc(T('certTitle'))+'</h1><p>'+esc(T('certGiven'))+'</p><h2>'+esc(nm)+'</h2><p>'+esc(T('certText'))+'</p><p>★ '+totalStars()+' / '+(UNITS.length*3)+'</p><p><small>'+esc(T('certBy'))+' · '+esc(dt)+' · ClockNest · AppNest</small></p></div></body></html>'); }
+
+/* ---------- settings ---------- */
+function sw(on,act){ return '<button class="sw'+(on?' on':'')+'" data-act="'+act+'" role="switch" aria-checked="'+(on?'true':'false')+'"></button>'; }
+RENDER.settings=function(){
+  var S=App.S, h=hdr(T('settings'))+'<div class="wrap">';
+  h+='<div class="card"><div class="set-row"><label for="stName">'+esc(T('userName'))+'<small>'+esc(T('userNameSub'))+'</small></label><input type="text" id="stName" maxlength="30" value="'+esc(S.name)+'" style="width:10rem"></div>';
+  h+='<div class="set-row"><label for="stLang">'+esc(T('language'))+'</label><select id="stLang">'+[['he','עברית'],['en','English'],['ru','Русский'],['es','Español'],['ar','العربية']].map(function(l){return '<option value="'+l[0]+'"'+(S.lang===l[0]?' selected':'')+'>'+l[1]+'</option>';}).join('')+'</select></div>';
+  h+='<div class="set-row"><label>'+esc(T('theme'))+'</label><button class="btn sm" data-act="theme">🎨 '+esc(T(THEMES[S.theme].n))+'</button></div>';
+  h+='<div class="set-row"><label>'+esc(T('dayMode'))+'</label>'+sw(S.day,'tgDay')+'</div></div>';
+  h+='<div class="card"><h3>🔊 '+esc(T('sound'))+'</h3><div class="set-row"><label>'+esc(T('voiceOn'))+'<small>'+esc(T('voiceOnSub'))+'</small></label>'+sw(S.voice,'tgVoice')+'</div>';
+  h+='<div class="set-row"><label for="stRate">'+esc(T('voiceRate'))+'</label><input type="range" id="stRate" min="0.6" max="1.3" step="0.1" value="'+S.rate+'"></div>';
+  h+='<div class="set-row"><label>'+esc(T('voiceTest'))+'<small id="vInfo">'+esc(App.canSpeak()?(Voice.has()?T('voiceFound'):T('voiceMissing')):T('noVoice'))+'</small></label><button class="btn sm" data-act="testVoice">▶</button></div>';
+  h+='<div class="set-row"><label>'+esc(T('sfx'))+'</label>'+sw(S.sfx,'tgSfx')+'</div><div class="set-row"><label>'+esc(T('vibration'))+'</label>'+sw(S.vib,'tgVib')+'</div></div>';
+  h+='<div class="card"><h3>👁️ '+esc(T('display'))+'</h3><div class="set-row"><label>'+esc(T('textSize'))+'</label><div class="seg">'+['A','A+','A++','A+++'].map(function(x,i){return '<button class="'+((S.fs||0)===i?'on':'')+'" data-act="fs" data-arg="'+i+'">'+x+'</button>';}).join('')+'</div></div>';
+  h+='<div class="set-row"><label>'+esc(T('h24'))+'<small>'+esc(T('h24Sub'))+'</small></label>'+sw(S.h24,'tgH24')+'</div>';
+  h+='<div class="set-row"><label>'+esc(T('animations'))+'</label>'+sw(S.anim,'tgAnim')+'</div></div>';
+  h+='<div class="card"><h3>💾 '+esc(T('backup'))+'</h3><p class="muted" style="margin-top:0">'+esc(T('backupSub'))+'</p><div class="row"><button class="btn" data-act="export">⬇ '+esc(T('exportBtn'))+'</button><button class="btn" data-act="import">⬆ '+esc(T('importBtn'))+'</button></div><input type="file" id="impFile" accept=".json,application/json" class="hidden"></div>';
+  h+='<div class="card"><div class="links"><button class="btn" data-act="guide">🧭 '+esc(T('guide'))+'</button><button class="btn" data-act="go" data-arg="about">ℹ️ '+esc(T('about'))+'</button><a class="btn" href="privacy_policy.html" target="_blank" rel="noopener" style="text-decoration:none">🔒 '+esc(T('privacy'))+'</a><button class="btn" data-act="resetAll" style="border-color:var(--bad);color:var(--bad)">🗑 '+esc(T('resetAll'))+'</button></div></div>';
+  h+='<div class="foot">ClockNest v'+VERSION+'</div></div>';
+  $('sc-settings').innerHTML=h;
+  $('stName').addEventListener('input',function(e){ App.S.name=e.target.value.trim().slice(0,30); App.save(); });
+  $('stLang').addEventListener('change',function(e){ App.S.lang=e.target.value; App.save(); applyTheme(); show('settings',{noPush:true}); });
+  $('stRate').addEventListener('change',function(e){ App.S.rate=+e.target.value; App.save(); Voice.sayTime(10,15); });
+  $('impFile').addEventListener('change',importFile);
+};
+RENDER.about=function(){
+  var h=hdr(T('about'))+'<div class="wrap center" style="padding-top:1rem"><img class="about-logo" src="icon-192.png" alt=""><h2 style="margin:.4rem 0 0">ClockNest</h2><div class="muted">'+esc(T('tagline'))+' · v'+VERSION+'</div>';
+  h+='<div class="card" style="text-align:start"><div class="kv"><span>'+esc(T('version'))+'</span><b>'+VERSION+'</b></div><div class="kv"><span>'+esc(T('developer'))+'</span><b>Barak Aflalo</b></div><div class="kv"><span>'+esc(T('platform'))+'</span><b>PWA · HTML5</b></div><div class="kv"><span>'+esc(T('storage'))+'</span><b>'+esc(T('storageLocal'))+'</b></div><div class="kv"><span>'+esc(T('price'))+'</span><b>'+esc(T('free'))+'</b></div><div class="kv"><span>'+esc(T('license'))+'</span><b>© AppNest 2026</b></div></div>';
+  h+='<div class="links"><a class="btn" href="https://appnest-store.pages.dev" target="_blank" rel="noopener" style="text-decoration:none">🏪 '+esc(T('store'))+'</a><button class="btn" data-act="share">📤 '+esc(T('shareApp'))+'</button><a class="btn" href="mailto:appnest55@gmail.com?subject=ClockNest" style="text-decoration:none">✉️ '+esc(T('feedback'))+'</a><button class="btn" data-act="guide">🧭 '+esc(T('guide'))+'</button><a class="btn" href="privacy_policy.html" target="_blank" rel="noopener" style="text-decoration:none">🔒 '+esc(T('privacy'))+'</a></div>';
+  h+='<p class="muted" style="font-size:.85rem;margin-top:1rem">'+esc(T('disclaimer'))+'</p><p class="muted" style="font-size:.8rem">'+esc(T('credits'))+'</p><div class="foot"><span class="badge">AppNest</span></div></div>';
+  $('sc-about').innerHTML=h;
+};
+
+/* ---------- theme picker / guide ---------- */
+function openTheme(){
+  var h='<h2>🎨 '+esc(T('theme'))+'</h2><div class="themes">'+Object.keys(THEMES).map(function(k){return '<button class="th'+(App.S.theme===k?' on':'')+'" data-act="setTheme" data-arg="'+k+'"><i style="background:'+THEMES[k].c+'"></i>'+esc(T(THEMES[k].n))+'</button>';}).join('')+'</div>'+
+    '<div class="set-row" style="margin-top:.6rem"><label>'+esc(T('dayMode'))+'</label>'+sw(App.S.day,'tgDay')+'</div><button class="btn pri wide" data-act="ovClose">'+esc(T('done'))+'</button>';
+  openOv(h);
+}
+var GUIDE=[['wave','g1'],['point','g2'],['happy','g3'],['think','g4'],['medal','g5'],['wave','g6']], gi=0;
+function openGuide(){ gi=0; var d=openOv('<div class="guide" id="guideBox"></div>','mid',function(){ App.S.guideSeen=true; App.save(); }); guideStep(); }
+function guideStep(){ var b=$('guideBox'); if(!b)return; var g=GUIDE[gi], last=gi===GUIDE.length-1;
+  b.innerHTML=Owl.html(g[0])+'<p>'+esc(T(g[1]))+'</p><div class="dots">'+GUIDE.map(function(_,i){return '<i class="'+(i===gi?'on':'')+'"></i>';}).join('')+'</div><div class="row"><button class="btn" data-act="guideSkip">'+esc(T('skip'))+'</button><button class="btn pri" data-act="guideNext">'+esc(last?T('letsGo'):T('next'))+'</button></div>'; }
+
+/* ---------- backup ---------- */
+function exportData(){ var data={app:'ClockNest',version:VERSION,date:new Date().toISOString(),user:App.S.name||'',S:App.S,P:App.P};
+  var b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}), a=document.createElement('a'), d=new Date();
+  a.href=URL.createObjectURL(b); a.download='clocknest-backup-'+(App.S.name?App.S.name.replace(/[^\w֐-׿]+/g,'_')+'-':'')+d.getFullYear()+'-'+TW.pad(d.getMonth()+1)+'-'+TW.pad(d.getDate())+'.json';
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500); toast(T('exported')); }
+function importFile(e){ var f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f)return;
+  var r=new FileReader(); r.onload=function(){ var o=App.safeParse(r.result,null);
+    if(!o||o.app!=='ClockNest'||!o.P||typeof o.P!=='object'){ toast(T('importBad')); return; }
+    confirmOv(T('importConfirm'),T('importBtn'),function(){ App.reset(o.P); App.setS(Object.assign({},o.S||{},{guideSeen:true})); applyTheme(); toast(T('imported')); show('home'); }); };
+  r.readAsText(f); }
+
+/* ---------- actions (one delegated listener) ---------- */
+var ACT={
+  back:function(){ uiBack(); },
+  go:function(a){ show(a); },
+  ovClose:function(){ closeOv(topOverlay()); },
+  theme:openTheme,
+  setTheme:function(k){ App.S.theme=k; App.save(); applyTheme(); document.querySelectorAll('.th').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-arg')===k);}); },
+  tgDay:function(_,el){ App.S.day=!App.S.day; App.save(); applyTheme(); el.classList.toggle('on',App.S.day); },
+  tgVoice:function(_,el){ App.S.voice=!App.S.voice; App.save(); el.classList.toggle('on',App.S.voice); if(!App.S.voice)Voice.stop(); },
+  tgSfx:function(_,el){ App.S.sfx=!App.S.sfx; App.save(); el.classList.toggle('on',App.S.sfx); Snd.play('good'); },
+  tgVib:function(_,el){ App.S.vib=!App.S.vib; App.save(); el.classList.toggle('on',App.S.vib); vib(60); },
+  tgH24:function(_,el){ App.S.h24=!App.S.h24; App.save(); el.classList.toggle('on',App.S.h24); },
+  tgAnim:function(_,el){ App.S.anim=!App.S.anim; App.save(); applyTheme(); el.classList.toggle('on',App.S.anim); },
+  fs:function(i){ App.S.fs=+i; App.save(); applyTheme(); document.querySelectorAll('.seg [data-act=fs]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-arg')===String(i));}); },
+  testVoice:function(){ if(!App.S.voice){toast(T('voiceOff'));return;} var d=new Date(); Voice.sayTime(d.getHours(),d.getMinutes(),true); },
+  openUnit:function(id){ curUnitId=id; Snd.play('tap'); show('unit'); },
+  lesson:function(){ show('lesson'); },
+  slide:function(d){ var u=curUnit(); d=+d; if(d>0&&LS.i===u.slides.length-1){ App.P.lessons[u.id]=1; var up=App.P.units[u.id]||{}; up.lesson=1; App.P.units[u.id]=up; App.save(); checkBadges(); Snd.play('win'); toast(T('lessonDone')); show('unit',{noPush:true}); navStack.pop(); return; }
+    LS.i=Math.max(0,Math.min(u.slides.length-1,LS.i+d)); Snd.play('tap'); renderSlide(); window.scrollTo(0,0); },
+  sayText:function(){ Voice.say(TL(curUnit().slides[LS.i].t)); },
+  sayClock:function(){ var g=LS.clock.get(); Voice.sayTime(g.h,g.m,!!curUnit().slides[LS.i].d24); },
+  practice:function(){ QZ.start('practice',curUnitId); },
+  unitQuiz:function(){ QZ.start('unit',curUnitId); },
+  examGo:function(l){ QZ.start('exam',l); },
+  challenge:function(){ QZ.start('challenge'); },
+  qAns:function(i){ QZ.answer(+i); }, qCheck:function(){ QZ.check(); }, qNext:function(){ QZ.next(); }, qHint:function(){ QZ.hint(); },
+  qSay:function(){ QZ.sayQ(); }, qListen:function(){ QZ.listen(); }, key:function(k){ QZ.key(k); }, qFinish:function(){ QZ.finish(); },
+  again:function(){ var r=QZ.result; if(!r)return; if(r.mode==='challenge')QZ.start('challenge'); else QZ.start(r.mode,r.arg); },
+  playNow:function(){ show('play',{now:true}); },
+  pl:function(d){ plMove(+d); }, plRand:function(){ PL.live=false; clearInterval(PL.timer); PL.clock.opt('seconds',false); PL.h=Math.floor(Math.random()*24); PL.m=Math.floor(Math.random()*12)*5; PL.clock.set(PL.h,PL.m,true); plInfo(); if(PL.auto)Voice.sayTime(PL.h,PL.m,true); },
+  plNow:function(){ RENDER.play({now:true}); },
+  plSay:function(){ Voice.sayTime(PL.h,PL.m,true); },
+  plTog:function(k){ if(k==='h24'){ App.S.h24=!App.S.h24; App.save(); } else PL[k]=!PL[k]; RENDER.play(); },
+  cert:certificate,
+  export:exportData, import:function(){ $('impFile').click(); },
+  resetAll:function(){ confirmOv(T('resetQ1'),T('continue'),function(){ setTimeout(function(){ confirmOv(T('resetQ2'),T('deleteAll'),function(){ App.reset(); toast(T('resetDone')); show('home'); },true); },550); },true); },
+  guide:openGuide, guideNext:function(){ if(gi<GUIDE.length-1){gi++;guideStep();} else closeOv(topOverlay()); }, guideSkip:function(){ closeOv(topOverlay()); },
+  share:function(){ var url=location.href.split('#')[0], txt=T('shareText')+(App.S.name?' — '+App.S.name:'');
+    if(navigator.share) navigator.share({title:'ClockNest',text:txt,url:url}).catch(function(){});
+    else if(navigator.clipboard) navigator.clipboard.writeText(txt+' '+url).then(function(){toast(T('copied'));}); }
+};
+document.addEventListener('click',function(e){ var el=e.target.closest('[data-act]'); if(!el||el.disabled)return; var f=ACT[el.getAttribute('data-act')]; if(f){ e.preventDefault(); f(el.getAttribute('data-arg'),el); } });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(topOverlay())closeOv(topOverlay()); else if(!isTab(curSc))uiBack(); } });
+
+/* ---------- boot ---------- */
+applyTheme();
+show('home',{noPush:true});
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }); }
+
+
+</script>
+</body>
+</html>

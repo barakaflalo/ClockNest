@@ -1,0 +1,33 @@
+{
+ "name": "ClockNest · לומדים לקרוא שעון",
+ "short_name": "ClockNest",
+ "description": "לומדים לקרוא שעון מחוגים ודיגיטלי עם טיקי הינשוף",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b0b0d",
+ "theme_color": "#0b0b0d",
+ "lang": "he",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
